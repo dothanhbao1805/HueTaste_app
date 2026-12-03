@@ -46,3 +46,6 @@ data class TrangBaoCaoDto(
     val page: Int?,
     val size: Int?,
 )
+
+/** Body of `POST /anh/bao-hong`. */
+data class BaoAnhHongBody(val url: String)

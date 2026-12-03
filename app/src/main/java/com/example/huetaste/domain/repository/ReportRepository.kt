@@ -9,4 +9,7 @@ interface ReportRepository {
 
     /** The signed-in user's reports, one page of [ReportPage.PAGE_SIZE] at a time. */
     suspend fun getMyReports(page: Int): ReportPage
+
+    /** Tells the backend a photo did not load, so it can check and delete it. */
+    suspend fun reportBrokenImage(url: String)
 }

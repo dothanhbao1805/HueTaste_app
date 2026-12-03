@@ -58,6 +58,18 @@ data class SearchFilters(
         SearchTab.PLACES -> nearMe || area != null
     }
 
+    /** The number on the filter button; the radius only matters through "Gần tôi", so it is not counted. */
+    fun activeCount(tab: SearchTab): Int = when (tab) {
+        SearchTab.DISHES -> listOf(categoryId != null, ingredients.isNotEmpty(), sort != DishSort.POPULAR)
+        SearchTab.PLACES -> listOf(nearMe, area != null)
+    }.count { it }
+
+    /** The filters of [tab] back to their defaults; the other tab keeps its own. */
+    fun clearedFor(tab: SearchTab): SearchFilters = when (tab) {
+        SearchTab.DISHES -> copy(categoryId = null, ingredients = emptyList(), sort = DishSort.POPULAR)
+        SearchTab.PLACES -> copy(nearMe = false, radiusKm = DEFAULT_RADIUS_KM, area = null)
+    }
+
     companion object {
         const val DEFAULT_RADIUS_KM = 5
         const val MAX_RADIUS_KM = 50
@@ -77,6 +89,8 @@ data class SearchUiState(
     val tab: SearchTab = SearchTab.DISHES,
     val query: String = "",
     val filters: SearchFilters = SearchFilters(),
+    /** What the filter sheet is editing; it replaces [filters] only when the user taps "Áp dụng". */
+    val draftFilters: SearchFilters = SearchFilters(),
     val categories: List<DishCategory> = emptyList(),
     val recent: List<String> = emptyList(),
     val content: SearchContent = SearchContent.Initial,
@@ -182,38 +196,29 @@ class SearchViewModel @Inject constructor(
         search(debounce = false)
     }
 
-    fun selectCategory(categoryId: String?) = updateFilters { it.copy(categoryId = categoryId) }
-
-    fun setIngredients(names: List<String>) = updateFilters { it.copy(ingredients = names) }
-
-    fun setSort(sort: DishSort) = updateFilters { it.copy(sort = sort) }
-
-    fun setRadius(km: Int) = updateFilters { it.copy(radiusKm = km.coerceIn(1, SearchFilters.MAX_RADIUS_KM)) }
-
-    fun selectArea(area: PlaceArea?) = updateFilters { it.copy(area = area) }
-
-    fun toggleNearMe() {
-        if (_uiState.value.filters.nearMe || wantsNearMe) {
-            wantsNearMe = false
-            updateFilters { it.copy(nearMe = false) }
-            return
-        }
-        wantsNearMe = true
-        askedForNearMe = false
-        val area = _uiState.value.location ?: return // still locating: the arriving area finishes the job
-        viewModelScope.launch { onArea(area, settingsOpening = false) }
+    /** The filter sheet starts from what is applied; a "Gần tôi" still waiting for the position shows as on. */
+    fun openFilters() {
+        val filters = _uiState.value.filters
+        setDraft(filters.copy(nearMe = filters.nearMe || wantsNearMe))
     }
 
-    /** Clears the filters of the tab on screen and keeps the other tab's. */
-    fun clearFilters() {
-        val tab = _uiState.value.tab
+    fun editDraft(change: (SearchFilters) -> SearchFilters) = setDraft(change(_uiState.value.draftFilters))
+
+    fun resetDraft() = editDraft { it.clearedFor(_uiState.value.tab) }
+
+    /** "Áp dụng": searches with the draft. A newly switched on "Gần tôi" first needs the device position. */
+    fun applyDraft() {
+        val draft = _uiState.value.draftFilters
+        val needsPosition = draft.nearMe && !_uiState.value.filters.nearMe
         wantsNearMe = false
-        updateFilters { filters ->
-            when (tab) {
-                SearchTab.DISHES -> filters.copy(categoryId = null, ingredients = emptyList())
-                SearchTab.PLACES -> filters.copy(nearMe = false, area = null)
-            }
-        }
+        updateFilters { draft.copy(nearMe = draft.nearMe && !needsPosition) }
+        if (needsPosition) startNearMe()
+    }
+
+    /** The empty result's "Xóa bộ lọc": clears the filters of the tab on screen and keeps the other tab's. */
+    fun clearFilters() {
+        wantsNearMe = false
+        updateFilters { it.clearedFor(_uiState.value.tab) }
     }
 
     fun retry() = search(debounce = false)
@@ -394,6 +399,20 @@ class SearchViewModel @Inject constructor(
         }
     }
 
+    private fun setDraft(filters: SearchFilters) {
+        saveFilters(filters, DRAFT_PREFIX)
+        _uiState.update { it.copy(draftFilters = filters) }
+    }
+
+    /** Waits for the device position before "Gần tôi" is applied. */
+    private fun startNearMe() {
+        wantsNearMe = true
+        askedForNearMe = false
+        saveFilters(_uiState.value.filters)
+        val area = _uiState.value.location ?: return // still locating: the arriving area finishes the job
+        viewModelScope.launch { onArea(area, settingsOpening = false) }
+    }
+
     /** Turns "Gần tôi" on once a position is known, or takes the user to the one step that is missing. */
     private suspend fun onArea(area: DeviceArea, settingsOpening: Boolean) {
         if (area.point != null) {
@@ -450,28 +469,33 @@ class SearchViewModel @Inject constructor(
     private val DeviceArea?.point: GeoPoint?
         get() = (this as? DeviceArea.Found)?.point
 
-    private fun saveFilters(filters: SearchFilters) {
-        savedState[KEY_CATEGORY] = filters.categoryId
-        savedState[KEY_INGREDIENTS] = ArrayList(filters.ingredients)
-        savedState[KEY_SORT] = filters.sort.name
-        savedState[KEY_NEAR_ME] = filters.nearMe || wantsNearMe
-        savedState[KEY_RADIUS] = filters.radiusKm
-        savedState[KEY_AREA] = filters.area?.name
+    /** [prefix] is empty for the applied filters and [DRAFT_PREFIX] for the sheet's draft. */
+    private fun saveFilters(filters: SearchFilters, prefix: String = "") {
+        savedState[prefix + KEY_CATEGORY] = filters.categoryId
+        savedState[prefix + KEY_INGREDIENTS] = ArrayList(filters.ingredients)
+        savedState[prefix + KEY_SORT] = filters.sort.name
+        savedState[prefix + KEY_NEAR_ME] = filters.nearMe || (prefix.isEmpty() && wantsNearMe)
+        savedState[prefix + KEY_RADIUS] = filters.radiusKm
+        savedState[prefix + KEY_AREA] = filters.area?.name
     }
 
-    /** "Gần tôi" comes back off and waits in [wantsNearMe] until the position is read again. */
     private fun restoredState(): SearchUiState = SearchUiState(
         tab = savedState.get<String>(KEY_TAB)?.let { name -> SearchTab.entries.firstOrNull { it.name == name } }
             ?: SearchTab.DISHES,
         query = savedState.get<String>(KEY_QUERY).orEmpty(),
-        filters = SearchFilters(
-            categoryId = savedState.get<String>(KEY_CATEGORY),
-            ingredients = savedState.get<ArrayList<String>>(KEY_INGREDIENTS).orEmpty(),
-            sort = savedState.get<String>(KEY_SORT)?.let { name -> DishSort.entries.firstOrNull { it.name == name } }
-                ?: DishSort.POPULAR,
-            radiusKm = savedState.get<Int>(KEY_RADIUS) ?: SearchFilters.DEFAULT_RADIUS_KM,
-            area = savedState.get<String>(KEY_AREA)?.let { name -> PlaceArea.entries.firstOrNull { it.name == name } },
-        ),
+        filters = restoredFilters(""),
+        draftFilters = restoredFilters(DRAFT_PREFIX),
+    )
+
+    /** The applied "Gần tôi" comes back off and waits in [wantsNearMe]; the draft keeps its switch as it was. */
+    private fun restoredFilters(prefix: String) = SearchFilters(
+        categoryId = savedState.get<String>(prefix + KEY_CATEGORY),
+        ingredients = savedState.get<ArrayList<String>>(prefix + KEY_INGREDIENTS).orEmpty(),
+        sort = savedState.get<String>(prefix + KEY_SORT)?.let { name -> DishSort.entries.firstOrNull { it.name == name } }
+            ?: DishSort.POPULAR,
+        nearMe = prefix == DRAFT_PREFIX && savedState.get<Boolean>(prefix + KEY_NEAR_ME) == true,
+        radiusKm = savedState.get<Int>(prefix + KEY_RADIUS) ?: SearchFilters.DEFAULT_RADIUS_KM,
+        area = savedState.get<String>(prefix + KEY_AREA)?.let { name -> PlaceArea.entries.firstOrNull { it.name == name } },
     )
 
     private sealed interface Request {
@@ -489,5 +513,6 @@ class SearchViewModel @Inject constructor(
         const val KEY_NEAR_ME = "search_near_me"
         const val KEY_RADIUS = "search_radius"
         const val KEY_AREA = "search_area"
+        const val DRAFT_PREFIX = "draft_"
     }
 }

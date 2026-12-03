@@ -46,7 +46,12 @@ import java.util.Locale
     private var content: DishDetailContent? = null
     // Hero page to return to after recreation; applied once the gallery has been submitted.
     private var pendingHeroPage: Int? = null
-    private val heroAdapter = GalleryPagerAdapter(pressTarget = { binding.heroCard }, onImageClick = ::openImageViewer)
+    private val heroAdapter = GalleryPagerAdapter(
+        pressTarget = { binding.heroCard },
+        onImageClick = ::openImageViewer,
+        onImageBroken = { viewModel.reportBrokenImage(it) },
+        onImageRemoved = ::showHeroState,
+    )
     private val heroPageCallback = object : ViewPager2.OnPageChangeCallback() {
         override fun onPageSelected(position: Int) = showHeroCounter(position)
     }
@@ -155,27 +160,34 @@ import java.util.Locale
 
     private fun showHeroImages(dish: DishDetailContent) {
         val images = dish.images
-        heroAdapter.submitList(images) {
+        // Every page loads right away, so broken photos leave the list before the user swipes to them.
+        binding.heroPager.offscreenPageLimit = images.size.coerceAtLeast(1)
+        binding.heroImage.contentDescription = dish.name
+        heroAdapter.submitImages(images) {
             pendingHeroPage?.takeIf { it in 0 until heroAdapter.itemCount }
                 ?.let { binding.heroPager.setCurrentItem(it, false) }
             pendingHeroPage = null
-            showHeroCounter(binding.heroPager.currentItem)
+            showHeroState()
         }
+    }
+
+    private fun showHeroState() {
+        val empty = heroAdapter.itemCount == 0
         // The sample photo only stays while the screen is opened without a dish.
-        binding.heroPager.isVisible = images.isNotEmpty()
-        binding.heroImage.isVisible = images.isEmpty()
-        binding.heroImage.contentDescription = dish.name
-        if (images.isEmpty()) binding.heroImage.setImageDrawable(null)
+        binding.heroPager.isVisible = !empty
+        binding.heroImage.isVisible = empty
+        if (empty) binding.heroImage.setImageDrawable(null)
+        showHeroCounter(binding.heroPager.currentItem)
     }
 
     private fun showHeroCounter(position: Int) {
         val total = heroAdapter.itemCount
         binding.heroCounter.isVisible = total > 1
-        binding.heroCounter.text = getString(R.string.dish_image_counter, position + 1, total)
+        binding.heroCounter.text = getString(R.string.dish_image_counter, minOf(position + 1, total), total)
     }
 
     private fun openImageViewer(position: Int) {
-        val urls = heroAdapter.currentList.map { it.url }
+        val urls = heroAdapter.shownUrls
         if (urls.isNotEmpty()) ImageViewerDialog.show(supportFragmentManager, urls, position)
     }
 

@@ -1,5 +1,6 @@
 package com.example.huetaste.data.remote
 
+import com.example.huetaste.data.remote.dto.BaoAnhHongBody
 import com.example.huetaste.data.remote.dto.BaoCaoDto
 import com.example.huetaste.data.remote.dto.CapNhatThongTinBody
 import com.example.huetaste.data.remote.dto.CapNhatCheDoAnBody
@@ -115,6 +116,10 @@ interface HueTasteApi {
 
     @POST("danh-gia")
     suspend fun submitReview(@Body body: VietDanhGiaBody): DanhGiaDto
+
+    /** The backend checks the photo itself before deleting it. */
+    @POST("anh/bao-hong")
+    suspend fun reportBrokenImage(@Body body: BaoAnhHongBody)
 
     @POST("bao-cao")
     suspend fun submitReport(@Body body: GuiBaoCaoBody): BaoCaoDto

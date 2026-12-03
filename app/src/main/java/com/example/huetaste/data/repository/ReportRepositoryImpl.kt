@@ -3,6 +3,7 @@ package com.example.huetaste.data.repository
 import com.example.huetaste.data.mapper.toDomain
 import com.example.huetaste.data.remote.HueTasteApi
 import com.example.huetaste.data.remote.apiCall
+import com.example.huetaste.data.remote.dto.BaoAnhHongBody
 import com.example.huetaste.data.remote.dto.GuiBaoCaoBody
 import com.example.huetaste.di.IoDispatcher
 import com.example.huetaste.domain.model.PlaceReport
@@ -34,5 +35,9 @@ class ReportRepositoryImpl @Inject constructor(
 
     override suspend fun getMyReports(page: Int): ReportPage = withContext(ioDispatcher) {
         apiCall(gson) { api.getMyReports(page, ReportPage.PAGE_SIZE).toDomain() }
+    }
+
+    override suspend fun reportBrokenImage(url: String) {
+        withContext(ioDispatcher) { apiCall(gson) { api.reportBrokenImage(BaoAnhHongBody(url)) } }
     }
 }

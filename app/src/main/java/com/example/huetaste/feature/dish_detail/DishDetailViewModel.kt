@@ -12,6 +12,7 @@ import com.example.huetaste.domain.model.ScanResult
 import com.example.huetaste.domain.model.ScanStatus
 import com.example.huetaste.domain.usecase.GetDishDetailUseCase
 import com.example.huetaste.domain.usecase.GetScanResultUseCase
+import com.example.huetaste.domain.usecase.ReportBrokenImageUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,6 +53,7 @@ class DishDetailViewModel @Inject constructor(
     savedState: SavedStateHandle,
     private val getScanResult: GetScanResultUseCase,
     private val getDishDetail: GetDishDetailUseCase,
+    private val reportBrokenImageUseCase: ReportBrokenImageUseCase,
 ) : ViewModel() {
 
     // Intent extras arrive as the Activity's default arguments.
@@ -67,6 +69,17 @@ class DishDetailViewModel @Inject constructor(
 
     init {
         load()
+    }
+
+    /** Best effort: if the report is lost, the photo is reported again the next time it fails. */
+    fun reportBrokenImage(url: String) {
+        viewModelScope.launch {
+            try {
+                reportBrokenImageUseCase(url)
+            } catch (e: AppError) {
+                // Nothing to show: the photo is already gone from the screen.
+            }
+        }
     }
 
     fun load() {

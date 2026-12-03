@@ -21,7 +21,6 @@ import com.example.huetaste.common.extension.weatherLabel
 import com.example.huetaste.databinding.ItemSearchDishBinding
 import com.example.huetaste.databinding.ItemSearchLoadingBinding
 import com.example.huetaste.databinding.ItemSearchPlaceBinding
-import com.example.huetaste.databinding.ItemSearchTagBinding
 import com.example.huetaste.domain.model.DishSearchItem
 import com.example.huetaste.domain.model.PlaceArea
 import com.example.huetaste.domain.model.PlaceSearchItem
@@ -88,14 +87,10 @@ class SearchResultAdapter(
 
         val tags = dish.mealTimes.mapNotNull(::mealLabel) + listOfNotNull(weatherLabel(dish.weatherTags))
         dishTags.isVisible = tags.isNotEmpty()
-        dishTags.removeAllViews()
-        val inflater = LayoutInflater.from(context)
-        tags.forEach { label ->
-            dishTags.addView(ItemSearchTagBinding.inflate(inflater, dishTags, false).root.apply { setText(label) })
-        }
+        dishTags.text = tags.joinToString(TAG_SEPARATOR) { context.getString(it) }
 
         val price = context.formatPriceRange(dish.priceFrom, dish.priceTo)
-        // The weight keeps the place count at the end even without a price.
+        // The price takes the free width, so the place count stays at the end even without a price.
         dishPrice.text = price.orEmpty()
         val count = row.item.placeCount
         dishPlaceIcon.isVisible = count > 0
@@ -177,6 +172,7 @@ class SearchResultAdapter(
         const val TYPE_LOADING = 2
         const val PRICE_SYMBOL = "₫"
         const val MAX_PRICE_LEVEL = 4
+        const val TAG_SEPARATOR = " · "
         const val CHIP_ALPHA = 31 // about 12% of the status color behind its text
     }
 

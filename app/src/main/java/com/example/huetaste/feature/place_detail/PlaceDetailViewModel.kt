@@ -12,6 +12,7 @@ import com.example.huetaste.domain.usecase.GetPlaceReviewsUseCase
 import com.example.huetaste.domain.usecase.SetPlaceFavoriteUseCase
 import com.example.huetaste.domain.usecase.SubmitPlaceReportUseCase
 import com.example.huetaste.domain.usecase.SubmitPlaceReviewUseCase
+import com.example.huetaste.domain.usecase.ReportBrokenImageUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -75,6 +76,7 @@ class PlaceDetailViewModel @Inject constructor(
     private val submitPlaceReview: SubmitPlaceReviewUseCase,
     private val setPlaceFavorite: SetPlaceFavoriteUseCase,
     private val submitPlaceReport: SubmitPlaceReportUseCase,
+    private val reportBrokenImageUseCase: ReportBrokenImageUseCase,
 ) : ViewModel() {
 
     // Intent extras arrive as the Activity's default arguments.
@@ -102,6 +104,17 @@ class PlaceDetailViewModel @Inject constructor(
 
     init {
         load()
+    }
+
+    /** Best effort: if the report is lost, the photo is reported again the next time it fails. */
+    fun reportBrokenImage(url: String) {
+        viewModelScope.launch {
+            try {
+                reportBrokenImageUseCase(url)
+            } catch (e: AppError) {
+                // Nothing to show: the photo is already gone from the screen.
+            }
+        }
     }
 
     fun load() {

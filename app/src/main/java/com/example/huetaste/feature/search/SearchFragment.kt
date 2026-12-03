@@ -2,7 +2,6 @@ package com.example.huetaste.feature.search
 
 import android.view.LayoutInflater
 import android.view.inputmethod.EditorInfo
-import android.widget.PopupMenu
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.view.isVisible
@@ -19,27 +18,24 @@ import com.base.common.extension.hideKeyboard
 import com.base.common.extension.makeToast
 import com.example.huetaste.R
 import com.example.huetaste.common.extension.openMap
-import com.example.huetaste.common.extension.startAiChatActivity
 import com.example.huetaste.common.extension.startDishDetailActivity
 import com.example.huetaste.common.extension.startPlaceDetailActivity
 import com.example.huetaste.common.ui.ListSpacingDecoration
 import com.example.huetaste.common.ui.bindNotificationBell
 import com.example.huetaste.common.ui.LocationAccess
-import com.example.huetaste.common.ui.bindChips
 import com.example.huetaste.common.ui.showArea
 import com.example.huetaste.common.ui.showAvatar
 import com.example.huetaste.databinding.FragmentSearchBinding
 import com.example.huetaste.databinding.ItemSearchRecentBinding
 import com.example.huetaste.domain.model.AppError
-import com.example.huetaste.domain.model.DishSort
-import com.example.huetaste.domain.model.PlaceArea
 import com.example.huetaste.domain.model.UserProfile
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
 /**
- * The search tab (Stitch "Tìm Kiếm - HueTaste"): dishes from `GET /mon-an` and places from `GET /dia-diem`, with the
- * filters the backend supports. The ViewModel owns every query and filter, so switching tabs or rotating keeps them.
+ * The search tab: a search box with one filter button, dishes from `GET /mon-an` and places from `GET /dia-diem`.
+ * Every filter lives in [SearchFilterSheet]. The ViewModel owns every query and filter, so switching tabs or rotating
+ * keeps them.
  */
 @AndroidEntryPoint
 class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::inflate) {
@@ -74,9 +70,8 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
         }
     }
 
-    /** What the empty or error block's buttons do right now. */
+    /** What the empty or error block's button does right now. */
     private var primaryAction: (() -> Unit)? = null
-    private var secondaryAction: (() -> Unit)? = null
 
     private var shownUser: UserProfile? = null
     private var shownRecent: List<String>? = null
@@ -102,33 +97,16 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
                 true
             }
             searchClear.clicks { searchInput.setText("") }
+            filterButton.clicks {
+                viewModel.openFilters()
+                SearchFilterSheet.show(childFragmentManager)
+            }
 
             tabDishes.clicks { viewModel.selectTab(SearchTab.DISHES) }
             tabPlaces.clicks { viewModel.selectTab(SearchTab.PLACES) }
-            ingredientChip.clicks {
-                IngredientFilterSheet.show(childFragmentManager, viewModel.uiState.value.filters.ingredients)
-            }
-            nearMeChip.clicks { viewModel.toggleNearMe() }
-            radiusChip.clicks { RadiusSheet.show(childFragmentManager, viewModel.uiState.value.filters.radiusKm) }
-            sortButton.clicks { showSortMenu() }
 
             recentClear.clicks { viewModel.clearRecentSearches() }
-            aiSuggestButton.clicks { requireContext().startAiChatActivity() }
-            suggestionGroup.bindChips(
-                resources.getStringArray(R.array.search_suggestions).toList(),
-                { it },
-                { it },
-                { false },
-            ) { term -> searchFor(term) }
             messagePrimary.clicks { primaryAction?.invoke() }
-            messageSecondary.clicks { secondaryAction?.invoke() }
-        }
-
-        childFragmentManager.setFragmentResultListener(IngredientFilterSheet.RESULT_KEY, viewLifecycleOwner) { _, result ->
-            viewModel.setIngredients(result.getStringArrayList(IngredientFilterSheet.RESULT_INGREDIENTS).orEmpty())
-        }
-        childFragmentManager.setFragmentResultListener(RadiusSheet.RESULT_KEY, viewLifecycleOwner) { _, result ->
-            viewModel.setRadius(result.getInt(RadiusSheet.RESULT_RADIUS, SearchFilters.DEFAULT_RADIUS_KM))
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -166,25 +144,28 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
             header.showAvatar(state.user.avatarUrl)
         }
 
-        // Typing changes the state first, so only an outside change (a suggestion, a restore) rewrites the box.
+        // Typing changes the state first, so only an outside change (a recent search, a restore) rewrites the box.
         if (searchInput.text?.toString() != state.query) {
             searchInput.setText(state.query)
             searchInput.setSelection(state.query.length)
         }
         searchClear.isVisible = state.query.isNotEmpty()
 
+        val activeFilters = state.filters.activeCount(state.tab)
+        filterButton.isSelected = activeFilters > 0
+        filterButton.text = if (activeFilters > 0) {
+            getString(R.string.search_filter_button_count, activeFilters)
+        } else {
+            getString(R.string.search_filter_button)
+        }
+
         val onDishes = state.tab == SearchTab.DISHES
         tabDishes.isSelected = onDishes
         tabPlaces.isSelected = !onDishes
-        dishFilterRow.isVisible = onDishes
-        placeFilterRow.isVisible = !onDishes
-        showFilters(state)
 
         val content = state.content
         resultBar.isVisible = content == SearchContent.Results
         resultCount.text = getString(R.string.search_result_count, state.total)
-        sortButton.isVisible = onDishes
-        sortButton.text = getString(R.string.search_sort_label, getString(state.filters.sort.label))
 
         resultList.isVisible = content == SearchContent.Results
         stateScroll.isVisible = content != SearchContent.Results
@@ -193,34 +174,19 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
         messageBlock.isVisible = content == SearchContent.Empty || content is SearchContent.Error
         when (content) {
             SearchContent.Initial -> showRecent(state.recent)
-            SearchContent.Empty -> showEmpty()
+            SearchContent.Empty -> showMessage(
+                icon = R.drawable.ic_soup_kitchen,
+                title = R.string.search_empty_title,
+                message = getString(R.string.search_empty_message),
+                action = getString(R.string.search_clear_filters),
+                actionIcon = R.drawable.ic_restart_alt,
+                onAction = { viewModel.clearFilters() },
+            )
             is SearchContent.Error -> showError(content.error)
             else -> Unit
         }
 
         resultAdapter.submitList(resultItems(state))
-    }
-
-    private fun showFilters(state: SearchUiState) = with(binding) {
-        val filters = state.filters
-        val categories = listOf(null to getString(R.string.search_filter_all)) +
-            state.categories.map { it.id to it.name }
-        categoryGroup.bindChips(categories, { it.first ?: ALL_KEY }, { it.second }, { it.first == filters.categoryId }) {
-            viewModel.selectCategory(it.first)
-        }
-        ingredientChip.isSelected = filters.ingredients.isNotEmpty()
-        ingredientChip.text = if (filters.ingredients.isEmpty()) {
-            getString(R.string.search_ingredient_chip)
-        } else {
-            getString(R.string.search_ingredient_chip_count, filters.ingredients.size)
-        }
-
-        nearMeChip.isSelected = filters.nearMe
-        radiusChip.text = getString(R.string.search_radius_chip, filters.radiusKm)
-        val areas = listOf<PlaceArea?>(null) + PlaceArea.entries
-        areaGroup.bindChips(areas, { it?.name ?: ALL_KEY }, { getString(it.label) }, { it == filters.area }) {
-            viewModel.selectArea(it)
-        }
     }
 
     /** The recent searches are rebuilt only when the list changes; the card hides when there are none. */
@@ -240,20 +206,6 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
         }
     }
 
-    private fun showEmpty() {
-        val suggestion = resources.getStringArray(R.array.search_suggestions).first()
-        showMessage(
-            icon = R.drawable.ic_soup_kitchen,
-            title = R.string.search_empty_title,
-            message = getString(R.string.search_empty_message),
-            primary = getString(R.string.search_clear_filters),
-            primaryIcon = R.drawable.ic_restart_alt,
-            onPrimary = { viewModel.clearFilters() },
-            secondary = getString(R.string.search_try_term, suggestion),
-            onSecondary = { searchFor(suggestion) },
-        )
-    }
-
     private fun showError(error: AppError) {
         showMessage(
             icon = R.drawable.ic_cloud_off,
@@ -261,34 +213,26 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
             message = getString(
                 if (error.code == AppError.NETWORK) R.string.ai_chat_error_network else R.string.search_error_message,
             ),
-            primary = getString(R.string.search_retry),
-            primaryIcon = R.drawable.ic_refresh,
-            onPrimary = { viewModel.retry() },
-            secondary = null,
-            onSecondary = null,
+            action = getString(R.string.search_retry),
+            actionIcon = R.drawable.ic_refresh,
+            onAction = { viewModel.retry() },
         )
     }
 
-    @Suppress("LongParameterList")
     private fun showMessage(
         @DrawableRes icon: Int,
         @StringRes title: Int,
         message: String,
-        primary: String,
-        @DrawableRes primaryIcon: Int,
-        onPrimary: () -> Unit,
-        secondary: String?,
-        onSecondary: (() -> Unit)?,
+        action: String,
+        @DrawableRes actionIcon: Int,
+        onAction: () -> Unit,
     ) = with(binding) {
         messageIcon.setImageResource(icon)
         messageTitle.setText(title)
         messageText.text = message
-        messagePrimary.text = primary
-        messagePrimary.setCompoundDrawablesRelativeWithIntrinsicBounds(primaryIcon, 0, 0, 0)
-        primaryAction = onPrimary
-        messageSecondary.isVisible = secondary != null
-        messageSecondary.text = secondary
-        secondaryAction = onSecondary
+        messagePrimary.text = action
+        messagePrimary.setCompoundDrawablesRelativeWithIntrinsicBounds(actionIcon, 0, 0, 0)
+        primaryAction = onAction
     }
 
     private fun resultItems(state: SearchUiState): List<SearchResultItem> {
@@ -304,38 +248,10 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
         return if (state.isLoadingMore) rows + SearchResultItem.LoadingMore else rows
     }
 
-    private fun showSortMenu() {
-        val popup = PopupMenu(requireContext(), binding.sortButton)
-        DishSort.entries.forEachIndexed { index, sort -> popup.menu.add(0, index, index, sort.label) }
-        popup.setOnMenuItemClickListener { item ->
-            viewModel.setSort(DishSort.entries[item.itemId])
-            true
-        }
-        popup.show()
-    }
-
-    @get:StringRes
-    private val DishSort.label
-        get() = when (this) {
-            DishSort.POPULAR -> R.string.search_sort_popular
-            DishSort.NAME -> R.string.search_sort_name
-            DishSort.PRICE_LOW -> R.string.search_sort_price
-        }
-
-    @get:StringRes
-    private val PlaceArea?.label
-        get() = when (this) {
-            null -> R.string.search_filter_all
-            PlaceArea.CO_DO -> R.string.search_area_co_do
-            PlaceArea.BO_BAC -> R.string.search_area_bo_bac
-            PlaceArea.BO_NAM -> R.string.search_area_bo_nam
-        }
-
     override fun onDestroyView() {
         binding.resultList.removeOnScrollListener(loadMoreListener)
         binding.resultList.adapter = null
         primaryAction = null
-        secondaryAction = null
         shownUser = null
         shownRecent = null
         super.onDestroyView()
@@ -343,6 +259,5 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
 
     private companion object {
         const val LOAD_MORE_AHEAD = 4
-        const val ALL_KEY = "all"
     }
 }
