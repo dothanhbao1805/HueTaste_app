@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.activity.viewModels
 import androidx.annotation.ColorRes
@@ -160,6 +161,7 @@ import java.util.Locale
 
     private fun showHeroImages(dish: DishDetailContent) {
         val images = dish.images
+        Log.d("HueImage", "dish '${dish.name}': ${images.size} images, first=${images.firstOrNull()?.url}")
         // Every page loads right away, so broken photos leave the list before the user swipes to them.
         binding.heroPager.offscreenPageLimit = images.size.coerceAtLeast(1)
         binding.heroImage.contentDescription = dish.name

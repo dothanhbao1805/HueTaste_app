@@ -1,5 +1,7 @@
 package com.example.huetaste.common.ui.gallery
 
+import android.os.SystemClock
+import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import android.view.animation.DecelerateInterpolator
@@ -57,22 +59,30 @@ class GalleryPagerAdapter(
 
     private fun load(view: ImageView, item: GalleryImage) {
         val source = sourceOf(item)
+        val startedAt = SystemClock.elapsedRealtime()
+        fun took() = SystemClock.elapsedRealtime() - startedAt
         view.loadWithShimmer(source) {
             crossfade(true)
             // The viewer reuses this bitmap as its placeholder while the full-size image loads.
             memoryCacheKey(source)
             // A broken photo is removed, so no default picture is shown for it.
             error(0)
-            listener(onError = { _, _ ->
-                // Links to other sites can die after they were collected; the smaller copy usually still loads.
-                val thumbnail = item.thumbnailUrl
-                if (thumbnail != null && thumbnail != source) {
-                    thumbnailUrls += item.url
-                    load(view, item)
-                } else {
-                    remove(item.url)
-                }
-            })
+            listener(
+                onStart = { Log.d(LOG_TAG, "start   $source") },
+                onCancel = { Log.w(LOG_TAG, "cancel  after ${took()}ms $source") },
+                onSuccess = { _, result -> Log.d(LOG_TAG, "success ${took()}ms ${result.dataSource} $source") },
+                onError = { _, result ->
+                    Log.e(LOG_TAG, "error   after ${took()}ms $source", result.throwable)
+                    // Links to other sites can die after they were collected; the smaller copy usually still loads.
+                    val thumbnail = item.thumbnailUrl
+                    if (thumbnail != null && thumbnail != source) {
+                        thumbnailUrls += item.url
+                        load(view, item)
+                    } else {
+                        remove(item.url)
+                    }
+                },
+            )
         }
     }
 
@@ -92,6 +102,8 @@ class GalleryPagerAdapter(
     }
 
     private companion object {
+        // Temporary: logcat filter for finding why a photo loads forever; remove once solved.
+        const val LOG_TAG = "HueImage"
         const val PRESSED_SCALE = 0.97f
         const val PRESS_MS = 100L
         const val RELEASE_MS = 150L
