@@ -481,37 +481,6 @@
 
                     </com.base.common.widget.LsLinearView>
 
-                    <com.base.common.widget.LsLinearView
-                        android:id="@+id/mapLink"
-                        android:foreground="@drawable/fg_ripple_round_8"
-                        android:paddingHorizontal="@dimen/_8dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_8dp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center_vertical"
-                        android:minHeight="@dimen/_48dp"
-                        android:orientation="horizontal">
-
-                        <com.base.common.widget.LsTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/home_map_link"
-                            android:textColor="@color/hue_primary"
-                            android:textSize="@dimen/text_12sp"
-                            app:textFont="semi" />
-
-                        <com.base.common.widget.LsImageView
-                            android:layout_width="@dimen/_16dp"
-                            android:layout_height="@dimen/_16dp"
-                            android:layout_marginStart="@dimen/_2dp"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_map_folded"
-                            android:tint="@color/hue_primary" />
-
-                    </com.base.common.widget.LsLinearView>
-
                 </com.base.common.widget.LsLinearView>
 
                 <com.base.common.widget.LsFrameView

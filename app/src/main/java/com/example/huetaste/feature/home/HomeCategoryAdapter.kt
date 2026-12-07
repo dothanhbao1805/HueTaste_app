@@ -6,14 +6,16 @@ import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import com.base.common.base.LsListAdapter
+import com.base.common.extension.clicks
 import com.example.huetaste.R
-import com.example.huetaste.common.extension.clicksComingSoon
 import com.example.huetaste.databinding.ItemHomeCategoryBinding
 import com.example.huetaste.domain.model.DishCategory
 import java.util.Locale
 
 /** The backend categories. The admin can rename them, so the icon follows words in the name and has a default. */
-class HomeCategoryAdapter : LsListAdapter<DishCategory, ItemHomeCategoryBinding>(
+class HomeCategoryAdapter(
+    private val onCategoryClick: (DishCategory) -> Unit,
+) : LsListAdapter<DishCategory, ItemHomeCategoryBinding>(
     DiffCallback,
     ItemHomeCategoryBinding::inflate,
 ) {
@@ -24,8 +26,7 @@ class HomeCategoryAdapter : LsListAdapter<DishCategory, ItemHomeCategoryBinding>
         categoryIcon.setImageResource(iconFor(item.name))
         categoryIcon.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(root.context, style.tint))
         categoryName.text = item.name
-        // Search by category has no screen yet.
-        root.clicksComingSoon()
+        root.clicks { onCategoryClick(item) }
     }
 
     @DrawableRes

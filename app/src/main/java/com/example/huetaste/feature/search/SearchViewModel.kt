@@ -196,6 +196,21 @@ class SearchViewModel @Inject constructor(
         search(debounce = false)
     }
 
+    /**
+     * A category tapped on Home: the dish tab with only that category and nothing typed. It searches even when the
+     * filters are already the same, since the tab or the text may have changed; the place tab keeps its filters.
+     */
+    fun showCategory(categoryId: String) {
+        val filters = _uiState.value.filters.clearedFor(SearchTab.DISHES).copy(categoryId = categoryId)
+        savedState[KEY_TAB] = SearchTab.DISHES.name
+        savedState[KEY_QUERY] = ""
+        saveFilters(filters)
+        _uiState.update {
+            it.copy(tab = SearchTab.DISHES, query = "", filters = filters, dishes = emptyList(), places = emptyList())
+        }
+        search(debounce = false)
+    }
+
     /** The filter sheet starts from what is applied; a "Gần tôi" still waiting for the position shows as on. */
     fun openFilters() {
         val filters = _uiState.value.filters
@@ -213,12 +228,6 @@ class SearchViewModel @Inject constructor(
         wantsNearMe = false
         updateFilters { draft.copy(nearMe = draft.nearMe && !needsPosition) }
         if (needsPosition) startNearMe()
-    }
-
-    /** The empty result's "Xóa bộ lọc": clears the filters of the tab on screen and keeps the other tab's. */
-    fun clearFilters() {
-        wantsNearMe = false
-        updateFilters { it.clearedFor(_uiState.value.tab) }
     }
 
     fun retry() = search(debounce = false)

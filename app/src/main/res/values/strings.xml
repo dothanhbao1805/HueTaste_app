@@ -69,7 +69,6 @@
     <string name="home_places_error">Chưa tải được danh sách quán, bạn thử lại nhé</string>
     <string name="home_place_distance_about">khoảng %1$s</string>
     <string name="home_place_meta_separator">•</string>
-    <string name="home_map_link">Bản đồ</string>
     <string name="home_open_now">Đang mở cửa</string>
     <string name="home_place_photo">Hình ảnh quán</string>
     <string name="home_place_tuyet_name">Bún bò Bà Tuyết</string>
@@ -269,11 +268,7 @@
     <string name="place_hours_today">Hôm nay: %1$s</string>
     <string name="place_rating_count">(%1$d đánh giá)</string>
     <string name="place_call_now">Gọi ngay</string>
-    <string name="place_call">Gọi quán</string>
     <string name="place_directions">Chỉ đường</string>
-    <string name="place_location">Vị trí</string>
-    <string name="place_save">Lưu quán</string>
-    <string name="place_saved">Đã lưu</string>
     <string name="place_menu_title">Thực đơn đặc sản quán</string>
     <string name="place_menu_signature">Đặc trưng</string>
     <string name="place_map_title">Vị trí bản đồ</string>
@@ -800,7 +795,9 @@
     <string name="search_recent_remove_cd">Xóa \"%1$s\" khỏi lịch sử tìm kiếm</string>
     <string name="search_empty_title">Không tìm thấy kết quả</string>
     <string name="search_empty_message">Không có món ăn hoặc quán nào khớp. Bạn kiểm tra lại chính tả hoặc bỏ bớt bộ lọc nhé.</string>
-    <string name="search_clear_filters">Xóa bộ lọc</string>
+    <string name="search_empty_query_message">Không có món ăn hoặc quán nào khớp với \"%1$s\". Bạn thử từ khóa khác, kiểm tra chính tả hoặc bỏ bớt bộ lọc nhé.</string>
+    <string name="search_initial_title">Bạn muốn ăn gì hôm nay?</string>
+    <string name="search_initial_message">Nhập tên món ăn hoặc quán ăn Cố Đô Huế để bắt đầu tìm kiếm.</string>
     <string name="search_error_title">Không thể tải dữ liệu ẩm thực</string>
     <string name="search_error_message">Đã có lỗi khi tìm kiếm. Bạn thử lại sau ít phút nhé.</string>
     <string name="search_retry">Thử lại ngay</string>

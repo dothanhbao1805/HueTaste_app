@@ -77,12 +77,8 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
         binding.retryButton.clicks { viewModel.load() }
 
         binding.headerFavoriteButton.clicks { viewModel.toggleFavorite() }
-        binding.actionSave.clicks { viewModel.toggleFavorite() }
         binding.directionsButton.clicks { currentPlace?.let { openMap(it.place) } }
-        binding.actionDirections.clicks { currentPlace?.let { openMap(it.place) } }
         binding.openMapButton.clicks { currentPlace?.let { openMap(it.place) } }
-        binding.actionLocation.clicks { binding.placeScroll.smoothScrollTo(0, binding.mapSection.top) }
-        binding.actionCall.clicks { currentPlace?.phone?.let(::dial) }
         binding.callNowButton.clicks { currentPlace?.phone?.let(::dial) }
         binding.writeReviewButton.clicks { ReviewSheet.show(supportFragmentManager) }
         binding.loadMoreReviewsButton.clicks { viewModel.loadMoreReviews() }
@@ -162,12 +158,10 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
         showHours(detail)
         binding.phoneRow.isVisible = detail.phone != null
         binding.placePhone.text = detail.phone
-        binding.actionCall.isVisible = detail.phone != null
         binding.infoCard.isVisible = binding.addressRow.isVisible || binding.hoursRow.isVisible || binding.phoneRow.isVisible
 
         val hasLocation = !place.address.isNullOrBlank() || (place.latitude != null && place.longitude != null)
         binding.mapSection.isVisible = hasLocation
-        binding.actionLocation.isVisible = hasLocation
         binding.mapAddress.text = place.address ?: place.name
 
         showMenu(detail)
@@ -275,8 +269,6 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
 
     private fun showFavorite(favorite: Boolean) {
         binding.headerFavoriteButton.isSelected = favorite
-        binding.actionSaveIcon.isSelected = favorite
-        binding.actionSaveLabel.setText(if (favorite) R.string.place_saved else R.string.place_save)
     }
 
     private fun showReviews(content: PlaceDetailContent) {

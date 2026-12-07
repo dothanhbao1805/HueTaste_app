@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import androidx.core.os.bundleOf
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.updatePadding
@@ -28,6 +29,7 @@ import com.example.huetaste.domain.model.AuthState
 import com.example.huetaste.domain.usecase.ClaimNotificationPromptUseCase
 import com.example.huetaste.domain.usecase.GetAuthStateUseCase
 import com.example.huetaste.feature.notifications.NotificationScheduler
+import com.example.huetaste.feature.search.SearchFragment
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -124,6 +126,15 @@ class MainActivity : LsActivity<ActivityMainBinding>(ActivityMainBinding::inflat
     /** Shows [tab] as if its bottom bar item was tapped, for screens that lead to another tab. */
     fun selectTab(tab: MainTab) {
         binding.bottomNavigation.selectedItemId = tab.menuItemId
+    }
+
+    /** A category tapped on Home: the Search tab shows that category's dishes. */
+    fun showSearchCategory(categoryId: String) {
+        supportFragmentManager.setFragmentResult(
+            SearchFragment.REQUEST_CATEGORY,
+            bundleOf(SearchFragment.RESULT_CATEGORY_ID to categoryId),
+        )
+        selectTab(MainTab.SEARCH)
     }
 
     /** A screen above asked for a tab through [newTabIntent]; CLEAR_TOP has already closed it. */

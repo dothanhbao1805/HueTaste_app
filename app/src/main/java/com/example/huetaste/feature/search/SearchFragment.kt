@@ -59,6 +59,7 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
         fragment = this,
         onPermissionResult = { granted -> viewModel.refreshLocation(openSettingsIfOff = granted) },
         onSettingsClosed = { viewModel.refreshLocation() },
+        onChangedElsewhere = { viewModel.refreshLocation() },
     )
 
     private val loadMoreListener = object : RecyclerView.OnScrollListener() {
@@ -107,6 +108,11 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
 
             recentClear.clicks { viewModel.clearRecentSearches() }
             messagePrimary.clicks { primaryAction?.invoke() }
+        }
+
+        // Kept by the fragment manager until this tab can take it, so a category tapped before it is ready still lands.
+        parentFragmentManager.setFragmentResultListener(REQUEST_CATEGORY, viewLifecycleOwner) { _, result ->
+            result.getString(RESULT_CATEGORY_ID)?.let(viewModel::showCategory)
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -171,16 +177,28 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
         stateScroll.isVisible = content != SearchContent.Results
         initialBlock.isVisible = content == SearchContent.Initial
         skeletonBlock.isVisible = content == SearchContent.Loading
-        messageBlock.isVisible = content == SearchContent.Empty || content is SearchContent.Error
+        // With no recent searches the start screen would be blank, so it shows a hint instead.
+        val showHint = content == SearchContent.Initial && state.recent.isEmpty()
+        messageBlock.isVisible = content == SearchContent.Empty || content is SearchContent.Error || showHint
         when (content) {
-            SearchContent.Initial -> showRecent(state.recent)
+            SearchContent.Initial -> {
+                showRecent(state.recent)
+                if (showHint) {
+                    showMessage(
+                        icon = R.drawable.ic_search,
+                        title = R.string.search_initial_title,
+                        message = getString(R.string.search_initial_message),
+                        action = null,
+                    )
+                }
+            }
             SearchContent.Empty -> showMessage(
                 icon = R.drawable.ic_soup_kitchen,
                 title = R.string.search_empty_title,
-                message = getString(R.string.search_empty_message),
-                action = getString(R.string.search_clear_filters),
-                actionIcon = R.drawable.ic_restart_alt,
-                onAction = { viewModel.clearFilters() },
+                message = state.query.trim().takeIf { it.isNotEmpty() }
+                    ?.let { getString(R.string.search_empty_query_message, it) }
+                    ?: getString(R.string.search_empty_message),
+                action = null,
             )
             is SearchContent.Error -> showError(content.error)
             else -> Unit
@@ -223,13 +241,14 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
         @DrawableRes icon: Int,
         @StringRes title: Int,
         message: String,
-        action: String,
-        @DrawableRes actionIcon: Int,
-        onAction: () -> Unit,
+        action: String?,
+        @DrawableRes actionIcon: Int = 0,
+        onAction: (() -> Unit)? = null,
     ) = with(binding) {
         messageIcon.setImageResource(icon)
         messageTitle.setText(title)
         messageText.text = message
+        messagePrimary.isVisible = action != null
         messagePrimary.text = action
         messagePrimary.setCompoundDrawablesRelativeWithIntrinsicBounds(actionIcon, 0, 0, 0)
         primaryAction = onAction
@@ -257,7 +276,10 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
         super.onDestroyView()
     }
 
-    private companion object {
-        const val LOAD_MORE_AHEAD = 4
+    companion object {
+        /** Sent by the main screen with [RESULT_CATEGORY_ID]: show the dishes of that category. */
+        const val REQUEST_CATEGORY = "search_show_category"
+        const val RESULT_CATEGORY_ID = "category_id"
+        private const val LOAD_MORE_AHEAD = 4
     }
 }

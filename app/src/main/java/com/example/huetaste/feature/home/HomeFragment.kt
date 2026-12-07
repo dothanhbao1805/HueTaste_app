@@ -29,6 +29,7 @@ import com.example.huetaste.domain.model.DeviceArea
 import com.example.huetaste.domain.model.HomePlacesKind
 import com.example.huetaste.domain.model.SuggestionContext
 import com.example.huetaste.domain.model.UserProfile
+import com.example.huetaste.feature.main.MainActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import java.util.Calendar
@@ -43,7 +44,9 @@ class HomeFragment : LsFragment<FragmentHomeBinding>(FragmentHomeBinding::inflat
         onDishClick = { item -> requireActivity().startDishDetailActivity(item.dish.id) },
         onFavoriteClick = { item -> viewModel.toggleFavorite(item.dish.id) },
     )
-    private val categoryAdapter = HomeCategoryAdapter()
+    private val categoryAdapter = HomeCategoryAdapter(
+        onCategoryClick = { category -> (requireActivity() as? MainActivity)?.showSearchCategory(category.id) },
+    )
     private val placeAdapter = HomePlaceAdapter(
         onPlaceClick = { item -> requireActivity().startPlaceDetailActivity(item.place.id) },
     )
@@ -54,6 +57,7 @@ class HomeFragment : LsFragment<FragmentHomeBinding>(FragmentHomeBinding::inflat
         fragment = this,
         onPermissionResult = { granted -> viewModel.refreshLocation(openSettingsIfOff = granted) },
         onSettingsClosed = { viewModel.refreshLocation() },
+        onChangedElsewhere = { viewModel.refreshLocation() },
     )
 
     override fun onViewCreated() {
@@ -69,11 +73,9 @@ class HomeFragment : LsFragment<FragmentHomeBinding>(FragmentHomeBinding::inflat
             locationAccess.onAreaClicked(viewModel.uiState.value.location) { viewModel.refreshLocation() }
         }
 
-        // These entries have no destination yet; they still give the standard ripple and press animation.
-        with(binding) {
-            listOf(seeAllDishes, mapLink).forEach { it.clicksComingSoon() }
-            bindNotificationBell(header)
-        }
+        // "Xem tất cả" has no destination yet; it still gives the standard ripple and press animation.
+        binding.seeAllDishes.clicksComingSoon()
+        bindNotificationBell(binding.header)
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {

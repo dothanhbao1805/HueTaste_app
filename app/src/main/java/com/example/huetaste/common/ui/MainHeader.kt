@@ -52,6 +52,7 @@ class MainHeader(private val fragment: Fragment, @StringRes private val subtitle
         fragment = fragment,
         onPermissionResult = { granted -> viewModel.refreshLocation(openSettingsIfOff = granted) },
         onSettingsClosed = { viewModel.refreshLocation() },
+        onChangedElsewhere = { viewModel.refreshLocation() },
     )
 
     fun bind(header: ViewMainHeaderBinding) {
