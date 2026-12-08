@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tick of the checkbox/radio boxes: only drawn when selected, so nothing shows while unchecked. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_auth_check" android:state_selected="true" />
+    <item>
+        <shape android:shape="rectangle">
+            <size android:width="@dimen/_24dp" android:height="@dimen/_24dp" />
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+</selector>

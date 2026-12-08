@@ -21,6 +21,7 @@ import com.example.huetaste.common.extension.startSuggestionReviewActivity
 import com.example.huetaste.common.extension.weatherText
 import com.example.huetaste.common.ui.LocationAccess
 import com.example.huetaste.common.ui.bindNotificationBell
+import com.example.huetaste.common.ui.bindProfileAvatar
 import com.example.huetaste.common.ui.showArea
 import com.example.huetaste.common.ui.showAvatar
 import com.example.huetaste.databinding.FragmentHomeBinding
@@ -76,6 +77,7 @@ class HomeFragment : LsFragment<FragmentHomeBinding>(FragmentHomeBinding::inflat
         // "Xem tất cả" has no destination yet; it still gives the standard ripple and press animation.
         binding.seeAllDishes.clicksComingSoon()
         bindNotificationBell(binding.header)
+        bindProfileAvatar(binding.header)
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {

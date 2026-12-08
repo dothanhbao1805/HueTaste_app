@@ -22,6 +22,7 @@ import com.example.huetaste.common.extension.startDishDetailActivity
 import com.example.huetaste.common.extension.startPlaceDetailActivity
 import com.example.huetaste.common.ui.ListSpacingDecoration
 import com.example.huetaste.common.ui.bindNotificationBell
+import com.example.huetaste.common.ui.bindProfileAvatar
 import com.example.huetaste.common.ui.LocationAccess
 import com.example.huetaste.common.ui.showArea
 import com.example.huetaste.common.ui.showAvatar
@@ -88,6 +89,7 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
                 locationAccess.onAreaClicked(viewModel.uiState.value.location) { viewModel.refreshLocation() }
             }
             bindNotificationBell(header)
+            bindProfileAvatar(header)
 
             searchInput.doAfterTextChanged { viewModel.setQuery(it?.toString().orEmpty()) }
             searchInput.setOnEditorActionListener { view, actionId, _ ->

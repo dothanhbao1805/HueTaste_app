@@ -56,8 +56,8 @@ class ProfileFragment : LsFragment<FragmentProfileBinding>(FragmentProfileBindin
             rowLogout.rowTitle.setTextColor(ContextCompat.getColor(requireContext(), R.color.hue_error))
             rowLogout.rowChevron.isVisible = false
 
-            editButton.clicks { requireContext().startEditProfileActivity() }
-            rowPassword.root.clicks { requireContext().startChangePasswordActivity() }
+            editButton.clicks(withAnim = false) { requireContext().startEditProfileActivity() }
+            rowPassword.root.clicks(withAnim = false) { requireContext().startChangePasswordActivity() }
             rowTaste.root.clicks(withAnim = false) { requireContext().startTastePreferencesActivity() }
             rowDiet.root.clicks(withAnim = false) { requireContext().startDietPreferencesActivity() }
             rowNeed.root.clicks(withAnim = false) { requireContext().startDailyNeedsActivity() }
@@ -65,7 +65,7 @@ class ProfileFragment : LsFragment<FragmentProfileBinding>(FragmentProfileBindin
             rowReports.root.clicks(withAnim = false) { requireContext().startMyReportsActivity() }
             rowLogout.root.clicks(withAnim = false) { LogoutDialog.show(childFragmentManager) }
             rowLanguage.root.clicks(withAnim = false) { requireContext().startLanguageActivity() }
-            guestLoginButton.clicks { requireActivity().startLoginActivity() }
+            guestLoginButton.clicks(withAnim = false) { requireActivity().startLoginActivity() }
         }
 
         // MainActivity watches the session and opens the login once it is cleared.

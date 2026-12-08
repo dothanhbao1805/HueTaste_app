@@ -118,7 +118,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/img_dish_bun_bo"
+                        android:src="@drawable/img_banner_hue"
                         android:contentDescription="@string/login_hero_photo" />
 
                     <com.base.common.widget.LsView

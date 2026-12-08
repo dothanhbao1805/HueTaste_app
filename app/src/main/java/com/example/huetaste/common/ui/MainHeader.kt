@@ -11,6 +11,14 @@ import com.example.huetaste.domain.model.UserProfile
 import kotlinx.coroutines.launch
 import com.example.huetaste.R
 import com.example.huetaste.common.extension.loadWithShimmer
+import com.example.huetaste.common.extension.startEditProfileActivity
+import com.example.huetaste.common.extension.startLoginActivity
+import com.example.huetaste.domain.model.AuthState
+import com.example.huetaste.domain.usecase.GetAuthStateUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.huetaste.databinding.ViewMainHeaderBinding
 import com.example.huetaste.domain.model.DeviceArea
 
@@ -40,6 +48,23 @@ fun ViewMainHeaderBinding.showAvatar(url: String?) {
     }
 }
 
+/** Tells whether someone is signed in, for the header photo. */
+@HiltViewModel
+class ProfileAvatarViewModel @Inject constructor(private val getAuthState: GetAuthStateUseCase) : ViewModel() {
+    fun onAvatarClicked(onSignedIn: () -> Unit, onGuest: () -> Unit) {
+        viewModelScope.launch { if (getAuthState() == AuthState.SIGNED_IN) onSignedIn() else onGuest() }
+    }
+}
+
+/** The header photo opens the edit-profile screen, or the login for a guest. */
+fun Fragment.bindProfileAvatar(header: ViewMainHeaderBinding) {
+    val viewModel = ViewModelProvider(this)[ProfileAvatarViewModel::class.java]
+    header.profileAvatar.clicks {
+        val context = requireActivity()
+        viewModel.onAvatarClicked(onSignedIn = { context.startEditProfileActivity() }, onGuest = { context.startLoginActivity() })
+    }
+}
+
 /**
  * The top bar of a tab that has no model of its own for it (Favorites, Profile): the area, the notifications and the
  * photo, as on Home and Search. Create it as a property of the Fragment, so the location launchers are registered in
@@ -58,6 +83,7 @@ class MainHeader(private val fragment: Fragment, @StringRes private val subtitle
     fun bind(header: ViewMainHeaderBinding) {
         header.locationGroup.clicks { locationAccess.onAreaClicked(viewModel.uiState.value.area) { viewModel.refreshLocation() } }
         fragment.bindNotificationBell(header)
+        fragment.bindProfileAvatar(header)
 
         val owner = fragment.viewLifecycleOwner
         var shownUser: UserProfile? = null

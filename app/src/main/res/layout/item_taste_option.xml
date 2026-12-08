@@ -71,8 +71,7 @@
         android:background="@drawable/bg_auth_checkbox"
         android:importantForAccessibility="no"
         android:padding="@dimen/_2dp"
-        android:src="@drawable/ic_check"
-        android:tint="@color/auth_check_tint"
+        android:src="@drawable/sel_auth_check"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />

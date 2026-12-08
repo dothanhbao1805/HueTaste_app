@@ -612,8 +612,7 @@
                         android:layout_gravity="center"
                         android:background="@drawable/bg_auth_checkbox"
                         android:padding="@dimen/_2dp"
-                        android:src="@drawable/ic_check"
-                        android:tint="@color/auth_check_tint"
+                        android:src="@drawable/sel_auth_check"
                         android:importantForAccessibility="no" />
 
                 </com.base.common.widget.LsFrameView>
