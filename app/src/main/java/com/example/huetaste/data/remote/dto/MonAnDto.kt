@@ -14,6 +14,8 @@ data class MonAnDto(
     /** Only `GET /mon-an` sends these two. */
     val soQuan: Int? = null,
     val laMonTieuBieu: Boolean? = null,
+    val tenHienThi: String? = null,
+    val moTaHienThi: String? = null,
 )
 
 data class TrangMonAnDto(
@@ -50,6 +52,8 @@ data class MonAnChiTietDto(
     val diaDiem: List<MonAnDiaDiemDto>?,
     val daYeuThich: Boolean?,
     val anh: List<AnhDto>?,
+    val tenHienThi: String? = null,
+    val moTaHienThi: String? = null,
 )
 
 data class AnhDto(

@@ -18,14 +18,15 @@ import com.example.huetaste.domain.model.PlaceSearchItem
 
 fun MonAnDto.toDomain() = Dish(
     id = idMonAn,
-    name = tenMon,
-    description = moTa,
+    name = tenHienThi?.takeIf { it.isNotBlank() } ?: tenMon,
+    description = moTaHienThi?.takeIf { it.isNotBlank() } ?: moTa,
     imageUrl = hinhAnh,
     mealTimes = buoiPhuHop.orEmpty(),
     priceFrom = giaThamKhaoTu,
     priceTo = giaThamKhaoDen,
     categoryId = idDanhMucMonAn,
     weatherTags = thoiTietPhuHop.orEmpty(),
+    originalName = tenMon,
 )
 
 fun DanhMucOutDto.toDomain() = DishCategory(id = idDanhMucMonAn, name = tenDanhMuc)
@@ -33,13 +34,14 @@ fun DanhMucOutDto.toDomain() = DishCategory(id = idDanhMucMonAn, name = tenDanhM
 fun MonAnChiTietDto.toDomain() = DishDetail(
     dish = Dish(
         id = idMonAn,
-        name = tenMon,
-        description = moTa,
+        name = tenHienThi?.takeIf { it.isNotBlank() } ?: tenMon,
+        description = moTaHienThi?.takeIf { it.isNotBlank() } ?: moTa,
         imageUrl = hinhAnh,
         mealTimes = buoiPhuHop.orEmpty(),
         priceFrom = giaThamKhaoTu,
         priceTo = giaThamKhaoDen,
         weatherTags = thoiTietPhuHop.orEmpty(),
+        originalName = tenMon,
     ),
     categoryName = danhMuc?.tenDanhMuc,
     ingredients = nguyenLieu.orEmpty().map {

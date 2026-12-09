@@ -828,6 +828,7 @@
     <string name="language_confirm">Áp dụng ngôn ngữ</string>
     <string name="language_vietnamese" translatable="false">Tiếng Việt</string>
     <string name="language_english" translatable="false">English</string>
+    <string name="dish_detail_localized_name" translatable="false">%1$s (%2$s)</string>
     <string name="language_french" translatable="false">Français</string>
     <string name="language_japanese" translatable="false">日本語</string>
     <string name="language_korean" translatable="false">한국어</string>

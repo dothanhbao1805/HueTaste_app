@@ -9,13 +9,11 @@ import androidx.core.view.isVisible
 import com.base.common.base.LsActivity
 import com.base.common.extension.clicks
 import com.base.data.Prefs
+import com.example.huetaste.common.extension.appLanguageCode
 import com.example.huetaste.databinding.ActivityLanguageBinding
 import dagger.hilt.android.AndroidEntryPoint
 
-/**
- * Picks the app language, as in the newplantiap project: the choice is saved in [Prefs.language] and applied as the
- * app locale. Only Vietnamese texts exist for now, so the screens keep showing Vietnamese whatever is picked.
- */
+/** Saves the user's choice for both Android resources and backend content. */
 @AndroidEntryPoint
 class LanguageActivity : LsActivity<ActivityLanguageBinding>(ActivityLanguageBinding::inflate) {
 
@@ -27,7 +25,8 @@ class LanguageActivity : LsActivity<ActivityLanguageBinding>(ActivityLanguageBin
     private var restored: AppLanguage? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        restored = savedInstanceState?.getString(KEY_SELECTED)?.let(AppLanguage::valueOf)
+        val selected = savedInstanceState?.getString(KEY_SELECTED)
+        restored = AppLanguage.entries.firstOrNull { it.languageCode == selected || it.name == selected }
         super.onCreate(savedInstanceState)
     }
 
@@ -55,7 +54,7 @@ class LanguageActivity : LsActivity<ActivityLanguageBinding>(ActivityLanguageBin
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putString(KEY_SELECTED, adapter.selected.name)
+        outState.putString(KEY_SELECTED, adapter.selected.languageCode)
     }
 
     companion object {
@@ -66,5 +65,4 @@ class LanguageActivity : LsActivity<ActivityLanguageBinding>(ActivityLanguageBin
 }
 
 /** [Prefs.language] defaults to "en" in the base module, but this app is Vietnamese until the user picks a language. */
-fun Prefs.savedLanguage(): AppLanguage =
-    if (language.isSet) AppLanguage.fromCode(language.get()) else AppLanguage.VIETNAMESE
+fun Prefs.savedLanguage(): AppLanguage = AppLanguage.fromCode(appLanguageCode())

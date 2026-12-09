@@ -11,6 +11,7 @@ data class Dish(
     val categoryId: String? = null,
     /** The backend `thoiTietPhuHop` codes, such as `mua` or `nong`. */
     val weatherTags: List<String> = emptyList(),
+    val originalName: String = name,
 )
 
 data class DishDetail(

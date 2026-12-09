@@ -1,6 +1,8 @@
 package com.example.huetaste.di
 
+import com.base.data.Prefs
 import com.example.huetaste.BuildConfig
+import com.example.huetaste.common.extension.appLanguageCode
 import com.example.huetaste.data.remote.AuthInterceptor
 import com.example.huetaste.data.remote.ChatTimeoutInterceptor
 import com.example.huetaste.data.remote.TokenAuthenticator
@@ -31,7 +33,14 @@ object NetworkModule {
         authInterceptor: AuthInterceptor,
         chatTimeoutInterceptor: ChatTimeoutInterceptor,
         tokenAuthenticator: TokenAuthenticator,
+        prefs: Prefs,
     ): OkHttpClient = OkHttpClient.Builder()
+        .addInterceptor { chain ->
+            val request = chain.request().newBuilder()
+                .header("Accept-Language", prefs.appLanguageCode())
+                .build()
+            chain.proceed(request)
+        }
         .addInterceptor(authInterceptor)
         .addInterceptor(chatTimeoutInterceptor)
         .authenticator(tokenAuthenticator)

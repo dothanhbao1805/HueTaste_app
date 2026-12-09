@@ -132,8 +132,12 @@ import java.util.Locale
             if (dish.scanStatus == ScanStatus.NOT_SAVED) R.string.dish_status_not_hue else R.string.dish_status_unverified,
         )
 
-        // Name and price; the backend has no dish-level rating or English name.
-        binding.dishNameText.text = dish.name
+        // Show the original name alongside the translated name when they differ.
+        binding.dishNameText.text = if (dish.name == dish.originalName) {
+            dish.name
+        } else {
+            getString(R.string.dish_detail_localized_name, dish.name, dish.originalName)
+        }
         binding.authenticBadge.isVisible = dish.isCatalogDish
         binding.englishNameText.visibility = View.GONE
         binding.ratingRow.visibility = View.INVISIBLE

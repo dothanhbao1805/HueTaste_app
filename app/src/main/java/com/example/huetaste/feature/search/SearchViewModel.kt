@@ -3,6 +3,8 @@ package com.example.huetaste.feature.search
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.base.data.Prefs
+import com.example.huetaste.common.extension.appLanguageCode
 import com.example.huetaste.domain.model.AppError
 import com.example.huetaste.domain.model.AuthState
 import com.example.huetaste.domain.model.DeviceArea
@@ -136,6 +138,7 @@ class SearchViewModel @Inject constructor(
     private val getFavorites: GetFavoritesUseCase,
     private val setDishFavorite: SetDishFavoriteUseCase,
     private val setPlaceFavorite: SetPlaceFavoriteUseCase,
+    private val prefs: Prefs,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(restoredState())
@@ -145,6 +148,7 @@ class SearchViewModel @Inject constructor(
     val events = _events.receiveAsFlow()
 
     private var searchJob: Job? = null
+    private var searchLanguage: String? = null
     private var locationJob: Job? = null
     private var nextPage = 1
 
@@ -235,8 +239,13 @@ class SearchViewModel @Inject constructor(
     /** @param openSettingsIfOff true right after the permission was granted, when device location is the last step. */
     fun refreshLocation(openSettingsIfOff: Boolean = false) = loadLocation(openSettingsIfOff)
 
-    /** Each time the tab comes back: a dish or place may have been saved or removed on another screen. */
-    fun refreshFavorites() {
+    /** Refresh stale dish results and favorite IDs when the tab comes back. */
+    fun onScreenResumed() {
+        if (_uiState.value.tab == SearchTab.DISHES &&
+            searchLanguage != null && searchLanguage != prefs.appLanguageCode()
+        ) {
+            search(debounce = false)
+        }
         viewModelScope.launch {
             if (getAuthState() == AuthState.SIGNED_IN) loadFavorites()
         }
@@ -322,6 +331,7 @@ class SearchViewModel @Inject constructor(
 
     private fun search(debounce: Boolean) {
         searchJob?.cancel()
+        searchLanguage = prefs.appLanguageCode()
         val state = _uiState.value
         if (state.query.isBlank() && !state.filters.narrows(state.tab)) {
             _uiState.update {

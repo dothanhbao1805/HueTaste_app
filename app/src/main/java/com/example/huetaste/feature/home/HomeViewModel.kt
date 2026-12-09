@@ -3,6 +3,8 @@ package com.example.huetaste.feature.home
 import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.base.data.Prefs
+import com.example.huetaste.common.extension.appLanguageCode
 import com.example.huetaste.common.navigation.SuggestionArgs
 import com.example.huetaste.domain.model.AppError
 import com.example.huetaste.domain.model.AuthState
@@ -113,8 +115,8 @@ sealed interface HomeEvent {
 }
 
 /**
- * Loads the home data once, so rotating or switching tabs neither reloads it nor records another suggestion on the
- * backend. Dishes, categories and favorites load independently: one failing leaves the other sections on screen.
+ * Keeps the home data across rotation and tab switches. A language change refreshes the dishes.
+ * Dishes, categories and favorites load independently.
  */
 @HiltViewModel
 class HomeViewModel @Inject constructor(
@@ -128,6 +130,7 @@ class HomeViewModel @Inject constructor(
     private val getCurrentArea: GetCurrentAreaUseCase,
     private val claimLocationPrompt: ClaimLocationPromptUseCase,
     private val getHomePlaces: GetHomePlacesUseCase,
+    private val prefs: Prefs,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -137,6 +140,7 @@ class HomeViewModel @Inject constructor(
     val events = _events.receiveAsFlow()
 
     private var dishesJob: Job? = null
+    private var dishesLanguage: String? = null
     private var locationJob: Job? = null
     private var placesJob: Job? = null
 
@@ -167,6 +171,7 @@ class HomeViewModel @Inject constructor(
 
     /** A session starts with a new ViewModel, or when the app comes back after being away for a long while. */
     fun onScreenStarted() {
+        if (dishesLanguage != null && dishesLanguage != prefs.appLanguageCode()) loadDishes()
         if (locatedAt != 0L && SystemClock.elapsedRealtime() - locatedAt >= SESSION_GAP_MS) loadLocation()
     }
 
@@ -269,6 +274,7 @@ class HomeViewModel @Inject constructor(
 
     private fun loadDishes() {
         dishesJob?.cancel()
+        dishesLanguage = prefs.appLanguageCode()
         _uiState.update { it.copy(dishes = HomeDishesState.Loading) }
         dishesJob = viewModelScope.launch {
             try {

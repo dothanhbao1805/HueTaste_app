@@ -3,7 +3,6 @@ package com.example.huetaste.data.mapper
 import com.example.huetaste.data.remote.dto.DanhGiaDto
 import com.example.huetaste.data.remote.dto.DiaDiemChiTietDto
 import com.example.huetaste.data.remote.dto.TrangDanhGiaDto
-import com.example.huetaste.domain.model.Dish
 import com.example.huetaste.domain.model.GalleryImage
 import com.example.huetaste.domain.model.Place
 import com.example.huetaste.domain.model.PlaceDetail
@@ -35,15 +34,7 @@ fun DiaDiemChiTietDto.toDomain(): PlaceDetail {
         images = images,
         menu = monAn.orEmpty().map {
             PlaceMenuItem(
-                dish = Dish(
-                    id = it.monAn.idMonAn,
-                    name = it.monAn.tenMon,
-                    description = it.monAn.moTa,
-                    imageUrl = it.monAn.hinhAnh,
-                    mealTimes = it.monAn.buoiPhuHop.orEmpty(),
-                    priceFrom = it.monAn.giaThamKhaoTu,
-                    priceTo = it.monAn.giaThamKhaoDen,
-                ),
+                dish = it.monAn.toDomain(),
                 price = it.giaBan,
                 isSignature = it.laMonDacTrung == true,
             )

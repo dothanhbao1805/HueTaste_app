@@ -125,7 +125,7 @@ class SearchFragment : LsFragment<FragmentSearchBinding>(FragmentSearchBinding::
         }
         viewLifecycleOwner.lifecycleScope.launch {
             // Hearts change on other screens, so every return to this tab reads them again.
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.refreshFavorites() }
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.onScreenResumed() }
         }
     }
 

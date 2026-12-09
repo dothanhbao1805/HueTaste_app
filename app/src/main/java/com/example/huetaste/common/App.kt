@@ -1,5 +1,8 @@
 package com.example.huetaste.common
 
+import android.app.LocaleManager
+import android.os.Build
+import android.os.LocaleList
 import android.os.SystemClock
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
@@ -9,6 +12,7 @@ import coil.ImageLoaderFactory
 import com.base.common.base.LsApplication
 import com.base.common.util.theme.UIManager
 import com.base.data.Prefs
+import com.example.huetaste.common.extension.appLanguageCode
 import dagger.hilt.android.HiltAndroidApp
 import okhttp3.Call
 import okhttp3.Dispatcher
@@ -94,10 +98,15 @@ class App : LsApplication(), ImageLoaderFactory {
                 else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
             }
         )
-        // Only a language the user picked; the base default "en" would override the app's Vietnamese.
-        if (prefs.language.isSet) {
-            val saved = LocaleListCompat.forLanguageTags(prefs.language.get())
-            if (AppCompatDelegate.getApplicationLocales() != saved) AppCompatDelegate.setApplicationLocales(saved)
+        val language = prefs.appLanguageCode()
+        if (prefs.language.isSet && prefs.language.get() != language) prefs.language.set(language)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val manager = getSystemService(LocaleManager::class.java)
+            val locales = LocaleList.forLanguageTags(language)
+            if (manager != null && manager.applicationLocales != locales) manager.applicationLocales = locales
+        } else {
+            val locales = LocaleListCompat.forLanguageTags(language)
+            if (AppCompatDelegate.getApplicationLocales() != locales) AppCompatDelegate.setApplicationLocales(locales)
         }
     }
 }

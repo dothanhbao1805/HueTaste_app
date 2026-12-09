@@ -36,6 +36,7 @@ data class DishDetailContent(
     val similarDishes: List<Dish>,
     val isFavorite: Boolean,
     val scanStatus: ScanStatus?,
+    val originalName: String = name,
 ) {
     val isCatalogDish get() = scanStatus == null || scanStatus == ScanStatus.IN_CATALOG
 }
@@ -152,6 +153,7 @@ class DishDetailViewModel @Inject constructor(
         scanStatus: ScanStatus? = null,
     ) = DishDetailContent(
         name = name,
+        originalName = originalName,
         // The photo the user took stands in when the catalog has no picture of the dish.
         images = images.ifEmpty {
             listOfNotNull((imageUrl ?: fallbackImage)?.let { GalleryImage(url = it, thumbnailUrl = null, source = null) })

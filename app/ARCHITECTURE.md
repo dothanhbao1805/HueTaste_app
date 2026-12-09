@@ -56,6 +56,10 @@ The session lives in `SecureSessionStore`: the access and refresh tokens are enc
 
 The Activity hosts a ViewPager2 (`LsPageAdapter`, swipe disabled) of four `LsFragment` pages that share the Activity's `TasteSetupViewModel` (as `ReviewSheet` does); the header shows the step and "Bỏ qua", the footer the main and secondary buttons. Each "Tiếp tục" saves its page before moving on: diets with `PUT /users/me/che-do-an` (none selected means "Ăn bình thường"), liked flavours and dish styles with `PUT /users/me/so-thich` (level 4, with spiciness mapped to the level of the backend "Cay" flavour), and today's meals, budget and ingredients to avoid with one `PUT /users/me/nhu-cau` per meal (no `ngay`, so the backend uses today). Catalogs come from `GET /che-do-an`, `GET /so-thich` and a debounced `GET /nguyen-lieu?q=` that starts only on the third page. Choices and the current page live in `SavedStateHandle`. Parts of the design the backend cannot store (fast-day calendar and reminder, calorie target, dining companions) are not built. Back steps through the pages; on the first page it skips like "Bỏ qua".
 
+## App and dish language
+
+The language picker saves Vietnamese or English in `Prefs.language`. The app applies that locale to Android resources and the API client sends it with `Accept-Language`. Dish mappers use the API's localized display name and description, with the Vietnamese fields as a fallback for older API responses. Home and Search refresh their existing dish results when the saved locale changes.
+
 ## Dependency direction
 
 - `domain` must not import Android UI, network, database, or `data` types.

@@ -47,7 +47,7 @@ object FavoritesFilter {
         val needle = query.fold()
         val filtered = dishes.filter { dish ->
             (meal.code == null || meal.code in dish.mealTimes) &&
-                (needle.isEmpty() || dish.name.fold().contains(needle))
+                (needle.isEmpty() || dish.name.fold().contains(needle) || dish.originalName.fold().contains(needle))
         }
         val sorted = when (sort) {
             DishSort.RECENT -> filtered
