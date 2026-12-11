@@ -23,6 +23,16 @@ data class DishDetail(
     val places: List<DishPlace>,
     val isFavorite: Boolean,
     val images: List<GalleryImage>,
+    val nutrition: DishNutrition? = null,
+)
+
+/** Nutrient values per 100 g of the prepared dish. */
+data class DishNutrition(
+    val energyKcal: Double?,
+    val proteinGrams: Double?,
+    val carbohydrateGrams: Double?,
+    val fatGrams: Double?,
+    val isAiEstimate: Boolean,
 )
 
 data class GalleryImage(

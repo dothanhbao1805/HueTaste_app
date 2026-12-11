@@ -130,8 +130,6 @@
     <string name="dish_name">Bún Bò Huế Đặc Biệt</string>
     <string name="dish_authentic_badge">Chuẩn vị Cố Đô</string>
     <string name="dish_english_name">Imperial Spicy Beef Noodle Soup</string>
-    <string name="dish_rating">4.9</string>
-    <string name="dish_rating_count">(1.850+ đánh giá)</string>
     <string name="dish_price_label">Mức giá tham khảo</string>
     <string name="dish_price">35.000đ - 65.000đ</string>
     <string name="dish_pill_noodles">Bún &amp; Mì nước</string>
@@ -144,7 +142,14 @@
     <string name="dish_story_tip">Mẹo ngon: Thêm một thìa ớt sa tế Huế chưng dầu hạt điều để bùng nổ hương sắc!</string>
 
     <string name="dish_ingredients_title">Thành Phần &amp; Dinh Dưỡng</string>
-    <string name="dish_nutrition">~520 kcal • 32g Đạm</string>
+    <string name="dish_nutrition_title">Dinh dưỡng trên 100 g</string>
+    <string name="dish_nutrition_ai_estimate">Ước tính AI</string>
+    <string name="dish_nutrition_energy">Năng lượng</string>
+    <string name="dish_nutrition_kcal_value">%1$s kcal</string>
+    <string name="dish_nutrition_protein">Đạm</string>
+    <string name="dish_nutrition_carbohydrate">Carbohydrate</string>
+    <string name="dish_nutrition_fat">Chất béo</string>
+    <string name="dish_nutrition_gram_value">%1$s g</string>
     <string name="dish_ingredient_beef">Thịt bắp hoa bò tươi</string>
     <string name="dish_ingredient_beef_desc">Thái lát mỏng, giòn gân sần sật</string>
     <string name="dish_ingredient_crab">Chả cua Huế quết tươi</string>
@@ -183,28 +188,9 @@
     <string name="dish_place_diep_note">Thịt bắp giòn</string>
     <string name="dish_separator">•</string>
 
-    <string name="dish_reviews_title">Thực Khách Nói Gì?</string>
-    <string name="dish_write_review">Viết cảm nhận</string>
-    <string name="dish_review_total">1.850 vị khách</string>
-    <string name="dish_stars_5">5</string>
-    <string name="dish_stars_4">4</string>
-    <string name="dish_stars_3">3</string>
-    <string name="dish_stars_5_share">92%</string>
-    <string name="dish_stars_4_share">6%</string>
-    <string name="dish_stars_3_share">2%</string>
-    <string name="dish_review_1_initials">HN</string>
-    <string name="dish_review_1_name">Trần Hải Nam</string>
-    <string name="dish_review_1_role">Thực khách sành ăn Huế</string>
-    <string name="dish_review_1_date">Hôm qua</string>
-    <string name="dish_review_1_body">“Nước dùng thơm lừng mùi ruốc sả không hề bị nồng gắt, bắp hoa bò giòn sần sật và chả cua quết rất thơm ngọt tự nhiên. Đúng chuẩn phong vị Huế không lai tạp.”</string>
-    <string name="dish_review_2_initials">TT</string>
-    <string name="dish_review_2_name">Lê Thu Thảo</string>
-    <string name="dish_review_2_role">Du khách Hà Nội</string>
-    <string name="dish_review_2_date">3 ngày trước</string>
-    <string name="dish_review_2_body">“Ăn một tô sáng sớm se lạnh bên bờ sông Hương đúng là mỹ vị trần gian. Mọi người nhớ gọi thêm một đĩa chả cua ăn riêng nhé, ngon xuất sắc!”</string>
 
     <string name="dish_ai_title">Hỏi Trợ Lý Ẩm Thực</string>
-    <string name="dish_ai_body">Tìm quán bún bò chuẩn vị không cay / ít dầu?</string>
+    <string name="dish_ai_body">Món %1$s thường có những nguyên liệu gì?</string>
     <string name="dish_ai_chat">Trò chuyện</string>
     <string name="dish_bottom_label">Gợi ý thưởng thức</string>
     <string name="dish_bottom_title">Khám phá ngay</string>

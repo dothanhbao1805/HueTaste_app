@@ -17,11 +17,12 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewpager2.widget.ViewPager2
 import com.base.common.base.LsActivity
 import com.base.common.extension.clicks
+import com.base.common.extension.makeToast
 import com.example.huetaste.R
-import com.example.huetaste.common.extension.clicksComingSoon
 import com.example.huetaste.common.extension.googleMapsShareUrl
 import com.example.huetaste.common.extension.loadWithShimmer
 import com.example.huetaste.common.extension.openMap
+import com.example.huetaste.common.extension.startAiChatWithDraft
 import com.example.huetaste.common.extension.startDishDetailActivity
 import com.example.huetaste.common.extension.startPlaceDetailActivity
 import com.example.huetaste.common.ui.SharePreviewSheet
@@ -29,9 +30,11 @@ import com.example.huetaste.common.ui.gallery.GalleryPagerAdapter
 import com.example.huetaste.common.ui.gallery.ImageViewerDialog
 import com.example.huetaste.databinding.ActivityDishDetailBinding
 import com.example.huetaste.databinding.ItemDishIngredientBinding
+import com.example.huetaste.databinding.ItemDishNutrientBinding
 import com.example.huetaste.databinding.ItemDishPillBinding
 import com.example.huetaste.databinding.ItemDishPlaceBinding
 import com.example.huetaste.databinding.ItemDishSimilarBinding
+import com.example.huetaste.domain.model.DishNutrition
 import com.example.huetaste.domain.model.ScanStatus
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -39,12 +42,9 @@ import java.text.NumberFormat
 import java.util.Locale
 
 @AndroidEntryPoint
-    class DishDetailActivity : LsActivity<ActivityDishDetailBinding>(ActivityDishDetailBinding::inflate) {
+class DishDetailActivity : LsActivity<ActivityDishDetailBinding>(ActivityDishDetailBinding::inflate) {
     private val viewModel: DishDetailViewModel by viewModels()
 
-    private var isFavorite = true
-    // Once the user has a favorite state (restored or toggled), loaded data no longer overrides it.
-    private var hasOwnFavorite = false
     private var content: DishDetailContent? = null
     // Hero page to return to after recreation; applied once the gallery has been submitted.
     private var pendingHeroPage: Int? = null
@@ -58,13 +58,14 @@ import java.util.Locale
         override fun onPageSelected(position: Int) = showHeroCounter(position)
     }
     private val priceFormat = NumberFormat.getIntegerInstance(Locale("vi", "VN"))
+    private val nutritionFormat by lazy {
+        NumberFormat.getNumberInstance(resources.configuration.locales[0]).apply {
+            maximumFractionDigits = 3
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        savedInstanceState?.let {
-            isFavorite = it.getBoolean(KEY_FAVORITE, true)
-            hasOwnFavorite = it.getBoolean(KEY_HAS_OWN_FAVORITE)
-            pendingHeroPage = it.getInt(KEY_HERO_PAGE)
-        }
+        pendingHeroPage = savedInstanceState?.getInt(KEY_HERO_PAGE)
         // viewCreated() runs inside LsActivity.onCreate, so restored state must be read first.
         super.onCreate(savedInstanceState)
     }
@@ -75,13 +76,12 @@ import java.util.Locale
         binding.shareButton.clicks { shareDish() }
         binding.shareButton.isEnabled = false
         binding.retryButton.clicks { viewModel.load() }
-        // These entries have no destination yet; they still give the standard ripple and press animation.
-        listOf(binding.placeMenuButton, binding.writeReviewButton, binding.aiChatButton).forEach { it.clicksComingSoon() }
+        binding.aiChatButton.clicks { startAiChatWithDraft(binding.aiQuestion.text.toString()) }
 
         // The header and hero hearts show the same favorite state.
-        showFavorite()
-        binding.headerFavoriteButton.clicks { toggleFavorite() }
-        binding.heroFavoriteButton.clicks { toggleFavorite() }
+        showFavorite(favorite = false, enabled = false)
+        binding.headerFavoriteButton.clicks { viewModel.toggleFavorite() }
+        binding.heroFavoriteButton.clicks { viewModel.toggleFavorite() }
 
         binding.heroPager.adapter = heroAdapter
         binding.heroPager.registerOnPageChangeCallback(heroPageCallback)
@@ -93,12 +93,20 @@ import java.util.Locale
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.uiState.collect(::render)
+                launch { viewModel.uiState.collect(::render) }
+                launch {
+                    viewModel.favoriteEvents.collect(::showFavoriteEvent)
+                }
             }
         }
     }
 
     private fun render(state: DishDetailUiState) {
+        val loaded = state as? DishDetailUiState.Content
+        showFavorite(
+            favorite = loaded?.isFavorite == true,
+            enabled = loaded != null && loaded.content.dishId != null && !loaded.isSavingFavorite,
+        )
         binding.shareButton.isEnabled = state is DishDetailUiState.Content
         binding.stateOverlay.isVisible = state is DishDetailUiState.Loading || state is DishDetailUiState.Error
         binding.loadingIndicator.isVisible = state is DishDetailUiState.Loading
@@ -114,10 +122,6 @@ import java.util.Locale
 
     private fun showContent(dish: DishDetailContent) {
         content = dish
-        if (!hasOwnFavorite) {
-            isFavorite = dish.isFavorite
-            showFavorite()
-        }
 
         // Hero
         showHeroImages(dish)
@@ -136,14 +140,14 @@ import java.util.Locale
         )
 
         // Show the original name alongside the translated name when they differ.
-        binding.dishNameText.text = if (dish.name == dish.originalName) {
+        val dishName = if (dish.name == dish.originalName || dish.originalName.isBlank()) {
             dish.name
         } else {
             getString(R.string.dish_detail_localized_name, dish.name, dish.originalName)
         }
+        binding.dishNameText.text = dishName
         binding.authenticBadge.isVisible = dish.isCatalogDish
         binding.englishNameText.visibility = View.GONE
-        binding.ratingRow.visibility = View.INVISIBLE
         val price = formatPrice(dish.priceFrom, dish.priceTo)
         binding.priceBox.isVisible = price != null
         binding.priceText.text = price
@@ -154,12 +158,12 @@ import java.util.Locale
         binding.storyTipBox.visibility = View.GONE
 
         showIngredients(dish)
+        showNutrition(dish.nutrition)
         showPlaces(dish)
         showSimilarDishes(dish)
 
-        // Sample-only sections without backend data yet.
-        binding.reviewsCard.visibility = View.GONE
-        binding.aiCard.visibility = View.GONE
+        binding.aiCard.isVisible = dishName.isNotBlank()
+        binding.aiQuestion.text = getString(R.string.dish_ai_body, dishName)
         val firstPlace = dish.places.firstOrNull()?.place
         binding.directionsButton.isVisible = firstPlace != null
         binding.directionsButton.clicks { firstPlace?.let { openMap(it) } }
@@ -220,7 +224,6 @@ import java.util.Locale
 
     private fun showIngredients(dish: DishDetailContent) {
         binding.ingredientsCard.isVisible = dish.ingredients.isNotEmpty()
-        binding.nutritionText.visibility = View.GONE
         binding.ingredientsList.removeAllViews()
         dish.ingredients.sortedByDescending { it.isMain }.forEach { ingredient ->
             val item = ItemDishIngredientBinding.inflate(layoutInflater, binding.ingredientsList, true)
@@ -238,6 +241,31 @@ import java.util.Locale
                 item.ingredientRole.setTextColor(ContextCompat.getColor(this, R.color.hue_on_surface))
             }
         }
+    }
+
+    private fun showNutrition(nutrition: DishNutrition?) {
+        val energy = nutrition?.energyKcal
+        binding.nutritionEnergy.isVisible = energy != null
+        binding.nutritionEnergyValue.text = energy?.let {
+            getString(R.string.dish_nutrition_kcal_value, nutritionFormat.format(it))
+        }
+
+        val macros = listOf(
+            R.string.dish_nutrition_protein to nutrition?.proteinGrams,
+            R.string.dish_nutrition_carbohydrate to nutrition?.carbohydrateGrams,
+            R.string.dish_nutrition_fat to nutrition?.fatGrams,
+        ).mapNotNull { (label, value) ->
+            value?.let { label to it }
+        }
+        binding.nutritionMacros.removeAllViews()
+        for ((label, grams) in macros) {
+            val row = ItemDishNutrientBinding.inflate(layoutInflater, binding.nutritionMacros, true)
+            row.nutrientLabel.setText(label)
+            row.nutrientValue.text = getString(R.string.dish_nutrition_gram_value, nutritionFormat.format(grams))
+        }
+        binding.nutritionMacros.isVisible = macros.isNotEmpty()
+        binding.nutritionCard.isVisible = energy != null || macros.isNotEmpty()
+        binding.nutritionEstimate.isVisible = nutrition?.isAiEstimate == true
     }
 
     private fun showPlaces(dish: DishDetailContent) {
@@ -258,7 +286,6 @@ import java.util.Locale
             item.placePrice.text = price
             item.placeHours.text = place.openingHours.joinToString(", ")
             item.placeSignature.isVisible = dishPlace.isSignature
-            item.placeDirectionsButton.clicks { openMap(place) }
             item.root.clicks { startPlaceDetailActivity(place.id) }
         }
     }
@@ -286,15 +313,19 @@ import java.util.Locale
 
     private fun colorList(@ColorRes color: Int) = ColorStateList.valueOf(ContextCompat.getColor(this, color))
 
-    private fun toggleFavorite() {
-        isFavorite = !isFavorite
-        hasOwnFavorite = true
-        showFavorite()
+    private fun showFavorite(favorite: Boolean, enabled: Boolean) {
+        binding.headerFavoriteButton.isSelected = favorite
+        binding.heroFavoriteButton.isSelected = favorite
+        binding.headerFavoriteButton.isEnabled = enabled
+        binding.heroFavoriteButton.isEnabled = enabled
     }
 
-    private fun showFavorite() {
-        binding.headerFavoriteButton.isSelected = isFavorite
-        binding.heroFavoriteButton.isSelected = isFavorite
+    private fun showFavoriteEvent(event: DishFavoriteEvent) {
+        val message = when (event) {
+            DishFavoriteEvent.SIGN_IN_REQUIRED -> R.string.favorites_guest_title
+            DishFavoriteEvent.SAVE_FAILED -> R.string.home_favorite_failed
+        }
+        makeToast(message)
     }
 
     private fun shareDish() {
@@ -338,16 +369,12 @@ import java.util.Locale
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putBoolean(KEY_FAVORITE, isFavorite)
-        outState.putBoolean(KEY_HAS_OWN_FAVORITE, hasOwnFavorite || content != null)
         outState.putInt(KEY_HERO_PAGE, binding.heroPager.currentItem)
     }
 
     companion object {
         const val EXTRA_SCAN_ID = "scan_id"
         const val EXTRA_DISH_ID = "dish_id"
-        private const val KEY_FAVORITE = "dish_favorite"
-        private const val KEY_HAS_OWN_FAVORITE = "dish_has_own_favorite"
         private const val KEY_HERO_PAGE = "dish_hero_page"
         private const val SHARE_DESCRIPTION_LIMIT = 240
         private val SHARE_WHITESPACE = Regex("\\s+")

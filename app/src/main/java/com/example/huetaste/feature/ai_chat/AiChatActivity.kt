@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.os.Build
+import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
@@ -52,6 +53,13 @@ class AiChatActivity : LsActivity<ActivityAiChatBinding>(ActivityAiChatBinding::
 
     private var shownItemCount = 0
     private var isSending = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) {
+            intent.getStringExtra(EXTRA_DRAFT)?.let(::fillInput)
+        }
+    }
 
     override fun viewCreated() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -157,6 +165,7 @@ class AiChatActivity : LsActivity<ActivityAiChatBinding>(ActivityAiChatBinding::
 
     companion object {
         const val EXTRA_CONVERSATION_ID = "conversation_id"
+        private const val EXTRA_DRAFT = "draft_question"
         private const val DISABLED_ALPHA = 0.4f
 
         /**
@@ -167,5 +176,9 @@ class AiChatActivity : LsActivity<ActivityAiChatBinding>(ActivityAiChatBinding::
             Intent(context, AiChatActivity::class.java)
                 .putExtra(EXTRA_CONVERSATION_ID, conversationId)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+
+        /** Keeps the source screen on the back stack, including when the dish was opened from another chat. */
+        fun newDraftIntent(context: Context, question: String): Intent =
+            Intent(context, AiChatActivity::class.java).putExtra(EXTRA_DRAFT, question)
     }
 }

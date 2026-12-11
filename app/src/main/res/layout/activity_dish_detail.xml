@@ -349,7 +349,7 @@
 
             </com.base.common.widget.LsLinearView>
 
-            <!-- 2. Name, rating and price -->
+            <!-- 2. Name and price -->
             <com.base.common.widget.LsCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -420,49 +420,12 @@
                         android:backgroundTint="@color/hue_surface_container_low"
                         android:paddingHorizontal="@dimen/_16dp"
                         android:paddingVertical="@dimen/_8dp"
-                        android:gravity="center_vertical"
+                        android:gravity="end|center_vertical"
                         android:orientation="horizontal">
-
-                        <com.base.common.widget.LsLinearView
-                            android:id="@+id/ratingRow"
-                            android:layout_width="@dimen/_0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <com.base.common.widget.LsImageView
-                                android:layout_width="@dimen/_20dp"
-                                android:layout_height="@dimen/_20dp"
-                                android:importantForAccessibility="no"
-                                android:src="@drawable/ic_star"
-                                android:tint="@color/hue_secondary" />
-
-                            <com.base.common.widget.LsTextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_4dp"
-                                android:text="@string/dish_rating"
-                                android:textColor="@color/hue_on_surface"
-                                android:textSize="@dimen/text_16sp"
-                                app:textFont="bold" />
-
-                            <com.base.common.widget.LsTextView
-                                android:layout_width="@dimen/_0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:layout_marginStart="@dimen/_8dp"
-                                android:text="@string/dish_rating_count"
-                                android:textColor="@color/hue_on_surface_variant"
-                                android:textSize="@dimen/text_12sp"
-                                app:textFont="regular" />
-
-                        </com.base.common.widget.LsLinearView>
 
                         <com.base.common.widget.LsLinearView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/_8dp"
                             android:gravity="end"
                             android:orientation="vertical">
 
@@ -696,20 +659,6 @@
                             android:textColor="@color/hue_on_surface"
                             android:textSize="@dimen/text_16sp"
                             app:textFont="bold" />
-
-                        <com.base.common.widget.LsTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/_8dp"
-                            android:background="@drawable/bg_shape_round_6"
-                            android:backgroundTint="@color/hue_secondary_fixed_50"
-                            android:paddingHorizontal="@dimen/_8dp"
-                            android:paddingVertical="@dimen/_2dp"
-                            android:id="@+id/nutritionText"
-                            android:text="@string/dish_nutrition"
-                            android:textColor="@color/hue_on_secondary_fixed_variant"
-                            android:textSize="@dimen/text_11sp"
-                            app:textFont="semi" />
 
                     </com.base.common.widget.LsLinearView>
 
@@ -1055,6 +1004,108 @@
 
             </com.base.common.widget.LsCardView>
 
+            <com.base.common.widget.LsCardView
+                android:id="@+id/nutritionCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_10dp"
+                android:layout_marginTop="@dimen/_16dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/hue_surface_lowest"
+                app:cardCornerRadius="@dimen/_16dp"
+                app:cardElevation="@dimen/_1dp">
+
+                <com.base.common.widget.LsLinearView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_16dp">
+
+                    <com.base.common.widget.LsTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityHeading="true"
+                        android:text="@string/dish_nutrition_title"
+                        android:textColor="@color/hue_on_surface"
+                        android:textSize="@dimen/text_16sp"
+                        app:textFont="bold" />
+
+                    <com.base.common.widget.LsTextView
+                        android:id="@+id/nutritionEstimate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_8dp"
+                        android:background="@drawable/bg_shape_pill"
+                        android:backgroundTint="@color/hue_secondary_fixed_50"
+                        android:paddingHorizontal="@dimen/_8dp"
+                        android:paddingVertical="@dimen/_4dp"
+                        android:text="@string/dish_nutrition_ai_estimate"
+                        android:textColor="@color/hue_on_secondary_fixed_variant"
+                        android:textSize="@dimen/text_12sp"
+                        android:visibility="gone"
+                        app:textFont="semi" />
+
+                    <com.base.common.widget.LsLinearView
+                        android:id="@+id/nutritionEnergy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_12dp"
+                        android:background="@drawable/bg_shape_round_12"
+                        android:backgroundTint="@color/hue_primary_fixed_40"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/_12dp"
+                        android:visibility="gone">
+
+                        <com.base.common.widget.LsImageView
+                            android:layout_width="@dimen/_40dp"
+                            android:layout_height="@dimen/_40dp"
+                            android:background="@drawable/bg_shape_circle"
+                            android:backgroundTint="@color/hue_primary_fixed"
+                            android:importantForAccessibility="no"
+                            android:padding="@dimen/_10dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_fire"
+                            android:tint="@color/hue_tertiary" />
+
+                        <com.base.common.widget.LsLinearView
+                            android:layout_width="@dimen/_0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <com.base.common.widget.LsTextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/dish_nutrition_energy"
+                                android:textColor="@color/hue_tertiary"
+                                android:textSize="@dimen/text_12sp"
+                                app:textFont="semi" />
+
+                            <com.base.common.widget.LsTextView
+                                android:id="@+id/nutritionEnergyValue"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/hue_on_primary_fixed"
+                                android:textSize="@dimen/text_24sp"
+                                app:textFont="bold" />
+
+                        </com.base.common.widget.LsLinearView>
+
+                    </com.base.common.widget.LsLinearView>
+
+                    <com.base.common.widget.LsLinearView
+                        android:id="@+id/nutritionMacros"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone" />
+
+                </com.base.common.widget.LsLinearView>
+
+            </com.base.common.widget.LsCardView>
+
             <!-- 5. Places serving this dish -->
             <com.base.common.widget.LsCardView
                 android:id="@+id/placesCard"
@@ -1255,24 +1306,6 @@
                                 </com.base.common.widget.LsLinearView>
 
                             </com.base.common.widget.LsLinearView>
-
-                            <com.base.common.widget.LsTextView
-                                android:foreground="@drawable/fg_ripple_pill"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:id="@+id/placeMenuButton"
-                                android:layout_gravity="end"
-                                android:layout_marginTop="@dimen/_8dp"
-                                android:background="@drawable/bg_shape_pill"
-                                android:backgroundTint="@color/hue_primary"
-                                android:paddingHorizontal="@dimen/_12dp"
-                                android:paddingVertical="@dimen/_6dp"
-                                android:clickable="true"
-                                android:focusable="true"
-                                android:text="@string/dish_place_menu"
-                                android:textColor="@color/hue_on_primary"
-                                android:textSize="@dimen/text_12sp"
-                                app:textFont="medium" />
 
                         </com.base.common.widget.LsLinearView>
 
@@ -1610,462 +1643,7 @@
 
             </com.base.common.widget.LsCardView>
 
-            <!-- 6. Reviews -->
-            <com.base.common.widget.LsCardView
-                android:id="@+id/reviewsCard"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/_10dp"
-                android:layout_marginTop="@dimen/_16dp"
-                android:outlineAmbientShadowColor="@color/hue_card_shadow"
-                android:outlineSpotShadowColor="@color/hue_card_shadow"
-                app:cardBackgroundColor="@color/hue_surface_lowest"
-                app:cardCornerRadius="@dimen/_16dp"
-                app:cardElevation="@dimen/_1dp">
-
-                <com.base.common.widget.LsLinearView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="@dimen/_16dp"
-                    android:orientation="vertical">
-
-                    <com.base.common.widget.LsLinearView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <com.base.common.widget.LsImageView
-                            android:layout_width="@dimen/_22dp"
-                            android:layout_height="@dimen/_22dp"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_rate_review"
-                            android:tint="@color/hue_primary" />
-
-                        <com.base.common.widget.LsTextView
-                            android:layout_width="@dimen/_0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginStart="@dimen/_8dp"
-                            android:text="@string/dish_reviews_title"
-                            android:textColor="@color/hue_on_surface"
-                            android:textSize="@dimen/text_16sp"
-                            app:textFont="bold" />
-
-                        <com.base.common.widget.LsTextView
-                            android:foreground="@drawable/fg_ripple_pill"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:id="@+id/writeReviewButton"
-                            android:layout_marginStart="@dimen/_8dp"
-                            android:background="@drawable/bg_shape_pill"
-                            android:backgroundTint="@color/hue_secondary_fixed_50"
-                            android:paddingHorizontal="@dimen/_12dp"
-                            android:paddingVertical="@dimen/_6dp"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:text="@string/dish_write_review"
-                            android:textColor="@color/hue_on_secondary_fixed_variant"
-                            android:textSize="@dimen/text_12sp"
-                            app:textFont="semi" />
-
-                    </com.base.common.widget.LsLinearView>
-
-                    <com.base.common.widget.LsLinearView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_12dp"
-                        android:background="@drawable/bg_shape_round_12"
-                        android:backgroundTint="@color/hue_surface_container_low"
-                        android:padding="@dimen/_12dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <com.base.common.widget.LsLinearView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_horizontal"
-                            android:paddingEnd="@dimen/_8dp"
-                            android:orientation="vertical">
-
-                            <com.base.common.widget.LsTextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/dish_rating"
-                                android:textColor="@color/hue_on_surface"
-                                android:textSize="@dimen/text_32sp"
-                                app:textFont="bold" />
-
-                            <com.base.common.widget.LsLinearView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginVertical="@dimen/_4dp"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <com.base.common.widget.LsImageView
-                                    android:layout_width="@dimen/_16dp"
-                                    android:layout_height="@dimen/_16dp"
-                                    android:importantForAccessibility="no"
-                                    android:src="@drawable/ic_star"
-                                    android:tint="@color/hue_secondary" />
-
-                                <com.base.common.widget.LsImageView
-                                    android:layout_width="@dimen/_16dp"
-                                    android:layout_height="@dimen/_16dp"
-                                    android:importantForAccessibility="no"
-                                    android:src="@drawable/ic_star"
-                                    android:tint="@color/hue_secondary" />
-
-                                <com.base.common.widget.LsImageView
-                                    android:layout_width="@dimen/_16dp"
-                                    android:layout_height="@dimen/_16dp"
-                                    android:importantForAccessibility="no"
-                                    android:src="@drawable/ic_star"
-                                    android:tint="@color/hue_secondary" />
-
-                                <com.base.common.widget.LsImageView
-                                    android:layout_width="@dimen/_16dp"
-                                    android:layout_height="@dimen/_16dp"
-                                    android:importantForAccessibility="no"
-                                    android:src="@drawable/ic_star"
-                                    android:tint="@color/hue_secondary" />
-
-                                <com.base.common.widget.LsImageView
-                                    android:layout_width="@dimen/_16dp"
-                                    android:layout_height="@dimen/_16dp"
-                                    android:importantForAccessibility="no"
-                                    android:src="@drawable/ic_star"
-                                    android:tint="@color/hue_secondary" />
-
-                            </com.base.common.widget.LsLinearView>
-
-                            <com.base.common.widget.LsTextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/dish_review_total"
-                                android:textColor="@color/hue_on_surface_variant"
-                                android:textSize="@dimen/text_11sp"
-                                app:textFont="regular" />
-
-                        </com.base.common.widget.LsLinearView>
-
-                        <com.base.common.widget.LsLinearView
-                            android:layout_width="@dimen/_0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginStart="@dimen/_16dp"
-                            android:orientation="vertical">
-
-                            <com.base.common.widget.LsLinearView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <com.base.common.widget.LsTextView
-                                    android:layout_width="@dimen/_8dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/dish_stars_5"
-                                    android:textColor="@color/hue_on_surface"
-                                    android:textSize="@dimen/text_11sp"
-                                    app:textFont="medium" />
-
-                                <com.base.common.widget.LsLinearView
-                                    android:layout_width="@dimen/_0dp"
-                                    android:layout_height="@dimen/_8dp"
-                                    android:layout_weight="1"
-                                    android:layout_marginStart="@dimen/_8dp"
-                                    android:background="@drawable/bg_shape_pill"
-                                    android:backgroundTint="@color/hue_surface_container_highest"
-                                    android:orientation="horizontal"
-                                    android:weightSum="100">
-
-                                    <com.base.common.widget.LsView
-                                        android:layout_width="@dimen/_0dp"
-                                        android:layout_height="match_parent"
-                                        android:layout_weight="92"
-                                        android:background="@drawable/bg_shape_pill"
-                                        android:backgroundTint="@color/hue_secondary_container" />
-
-                                </com.base.common.widget.LsLinearView>
-
-                                <com.base.common.widget.LsTextView
-                                    android:layout_width="@dimen/_28dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_8dp"
-                                    android:gravity="end"
-                                    android:text="@string/dish_stars_5_share"
-                                    android:textColor="@color/hue_on_surface_variant"
-                                    android:textSize="@dimen/text_11sp"
-                                    app:textFont="regular" />
-
-                            </com.base.common.widget.LsLinearView>
-
-                            <com.base.common.widget.LsLinearView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/_4dp"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <com.base.common.widget.LsTextView
-                                    android:layout_width="@dimen/_8dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/dish_stars_4"
-                                    android:textColor="@color/hue_on_surface"
-                                    android:textSize="@dimen/text_11sp"
-                                    app:textFont="medium" />
-
-                                <com.base.common.widget.LsLinearView
-                                    android:layout_width="@dimen/_0dp"
-                                    android:layout_height="@dimen/_8dp"
-                                    android:layout_weight="1"
-                                    android:layout_marginStart="@dimen/_8dp"
-                                    android:background="@drawable/bg_shape_pill"
-                                    android:backgroundTint="@color/hue_surface_container_highest"
-                                    android:orientation="horizontal"
-                                    android:weightSum="100">
-
-                                    <com.base.common.widget.LsView
-                                        android:layout_width="@dimen/_0dp"
-                                        android:layout_height="match_parent"
-                                        android:layout_weight="6"
-                                        android:background="@drawable/bg_shape_pill"
-                                        android:backgroundTint="@color/hue_secondary_container" />
-
-                                </com.base.common.widget.LsLinearView>
-
-                                <com.base.common.widget.LsTextView
-                                    android:layout_width="@dimen/_28dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_8dp"
-                                    android:gravity="end"
-                                    android:text="@string/dish_stars_4_share"
-                                    android:textColor="@color/hue_on_surface_variant"
-                                    android:textSize="@dimen/text_11sp"
-                                    app:textFont="regular" />
-
-                            </com.base.common.widget.LsLinearView>
-
-                            <com.base.common.widget.LsLinearView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/_4dp"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <com.base.common.widget.LsTextView
-                                    android:layout_width="@dimen/_8dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/dish_stars_3"
-                                    android:textColor="@color/hue_on_surface"
-                                    android:textSize="@dimen/text_11sp"
-                                    app:textFont="medium" />
-
-                                <com.base.common.widget.LsLinearView
-                                    android:layout_width="@dimen/_0dp"
-                                    android:layout_height="@dimen/_8dp"
-                                    android:layout_weight="1"
-                                    android:layout_marginStart="@dimen/_8dp"
-                                    android:background="@drawable/bg_shape_pill"
-                                    android:backgroundTint="@color/hue_surface_container_highest"
-                                    android:orientation="horizontal"
-                                    android:weightSum="100">
-
-                                    <com.base.common.widget.LsView
-                                        android:layout_width="@dimen/_0dp"
-                                        android:layout_height="match_parent"
-                                        android:layout_weight="2"
-                                        android:background="@drawable/bg_shape_pill"
-                                        android:backgroundTint="@color/hue_secondary_container" />
-
-                                </com.base.common.widget.LsLinearView>
-
-                                <com.base.common.widget.LsTextView
-                                    android:layout_width="@dimen/_28dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_8dp"
-                                    android:gravity="end"
-                                    android:text="@string/dish_stars_3_share"
-                                    android:textColor="@color/hue_on_surface_variant"
-                                    android:textSize="@dimen/text_11sp"
-                                    app:textFont="regular" />
-
-                            </com.base.common.widget.LsLinearView>
-
-                        </com.base.common.widget.LsLinearView>
-
-                    </com.base.common.widget.LsLinearView>
-
-                    <com.base.common.widget.LsLinearView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_16dp"
-                        android:orientation="vertical">
-
-                        <com.base.common.widget.LsLinearView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_shape_round_12"
-                            android:backgroundTint="@color/hue_surface_container_low"
-                            android:padding="@dimen/_12dp"
-                            android:orientation="vertical">
-
-                            <com.base.common.widget.LsLinearView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <com.base.common.widget.LsTextView
-                                    android:layout_width="@dimen/_32dp"
-                                    android:layout_height="@dimen/_32dp"
-                                    android:background="@drawable/bg_shape_circle"
-                                    android:backgroundTint="@color/hue_primary_fixed"
-                                    android:gravity="center"
-                                    android:text="@string/dish_review_1_initials"
-                                    android:textColor="@color/hue_primary"
-                                    android:textSize="@dimen/text_12sp"
-                                    app:textFont="bold" />
-
-                                <com.base.common.widget.LsLinearView
-                                    android:layout_width="@dimen/_0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:layout_marginStart="@dimen/_8dp"
-                                    android:orientation="vertical">
-
-                                    <com.base.common.widget.LsTextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:ellipsize="end"
-                                        android:maxLines="1"
-                                        android:text="@string/dish_review_1_name"
-                                        android:textColor="@color/hue_on_surface"
-                                        android:textSize="@dimen/text_14sp"
-                                        app:textFont="semi" />
-
-                                    <com.base.common.widget.LsTextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:ellipsize="end"
-                                        android:maxLines="1"
-                                        android:text="@string/dish_review_1_role"
-                                        android:textColor="@color/hue_primary"
-                                        android:textSize="@dimen/text_11sp"
-                                        app:textFont="medium" />
-
-                                </com.base.common.widget.LsLinearView>
-
-                                <com.base.common.widget.LsTextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_8dp"
-                                    android:text="@string/dish_review_1_date"
-                                    android:textColor="@color/hue_on_surface_variant"
-                                    android:textSize="@dimen/text_11sp"
-                                    app:textFont="regular" />
-
-                            </com.base.common.widget.LsLinearView>
-
-                            <com.base.common.widget.LsTextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/_6dp"
-                                android:lineSpacingMultiplier="1.3"
-                                android:text="@string/dish_review_1_body"
-                                android:textColor="@color/hue_on_surface_variant"
-                                android:textSize="@dimen/text_14sp"
-                                app:textFont="regular" />
-
-                        </com.base.common.widget.LsLinearView>
-
-                        <com.base.common.widget.LsLinearView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_12dp"
-                            android:background="@drawable/bg_shape_round_12"
-                            android:backgroundTint="@color/hue_surface_container_low"
-                            android:padding="@dimen/_12dp"
-                            android:orientation="vertical">
-
-                            <com.base.common.widget.LsLinearView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <com.base.common.widget.LsTextView
-                                    android:layout_width="@dimen/_32dp"
-                                    android:layout_height="@dimen/_32dp"
-                                    android:background="@drawable/bg_shape_circle"
-                                    android:backgroundTint="@color/hue_secondary_fixed"
-                                    android:gravity="center"
-                                    android:text="@string/dish_review_2_initials"
-                                    android:textColor="@color/hue_secondary"
-                                    android:textSize="@dimen/text_12sp"
-                                    app:textFont="bold" />
-
-                                <com.base.common.widget.LsLinearView
-                                    android:layout_width="@dimen/_0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:layout_marginStart="@dimen/_8dp"
-                                    android:orientation="vertical">
-
-                                    <com.base.common.widget.LsTextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:ellipsize="end"
-                                        android:maxLines="1"
-                                        android:text="@string/dish_review_2_name"
-                                        android:textColor="@color/hue_on_surface"
-                                        android:textSize="@dimen/text_14sp"
-                                        app:textFont="semi" />
-
-                                    <com.base.common.widget.LsTextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:ellipsize="end"
-                                        android:maxLines="1"
-                                        android:text="@string/dish_review_2_role"
-                                        android:textColor="@color/hue_on_surface_variant"
-                                        android:textSize="@dimen/text_11sp"
-                                        app:textFont="regular" />
-
-                                </com.base.common.widget.LsLinearView>
-
-                                <com.base.common.widget.LsTextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_8dp"
-                                    android:text="@string/dish_review_2_date"
-                                    android:textColor="@color/hue_on_surface_variant"
-                                    android:textSize="@dimen/text_11sp"
-                                    app:textFont="regular" />
-
-                            </com.base.common.widget.LsLinearView>
-
-                            <com.base.common.widget.LsTextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/_6dp"
-                                android:lineSpacingMultiplier="1.3"
-                                android:text="@string/dish_review_2_body"
-                                android:textColor="@color/hue_on_surface_variant"
-                                android:textSize="@dimen/text_14sp"
-                                app:textFont="regular" />
-
-                        </com.base.common.widget.LsLinearView>
-
-                    </com.base.common.widget.LsLinearView>
-
-                </com.base.common.widget.LsLinearView>
-
-            </com.base.common.widget.LsCardView>
-
-            <!-- 7. Food assistant prompt -->
+            <!-- 6. Food assistant prompt -->
             <com.base.common.widget.LsLinearView
                 android:id="@+id/aiCard"
                 android:layout_width="match_parent"
@@ -2075,7 +1653,8 @@
                 android:background="@drawable/bg_dish_ai_card"
                 android:padding="@dimen/_16dp"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:visibility="gone">
 
                 <com.base.common.widget.LsFrameView
                     android:layout_width="@dimen/_40dp"
@@ -2109,9 +1688,9 @@
                         app:textFont="bold" />
 
                     <com.base.common.widget.LsTextView
+                        android:id="@+id/aiQuestion"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/dish_ai_body"
                         android:textColor="@color/hue_on_surface_variant"
                         android:textSize="@dimen/text_12sp"
                         app:textFont="regular" />

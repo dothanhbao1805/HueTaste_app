@@ -54,6 +54,16 @@ data class MonAnChiTietDto(
     val anh: List<AnhDto>?,
     val tenHienThi: String? = null,
     val moTaHienThi: String? = null,
+    val dinhDuong: DinhDuongDto? = null,
+)
+
+data class DinhDuongDto(
+    val khoiLuongG: Int?,
+    val nangLuongKcal: Double?,
+    val damG: Double?,
+    val carbohydrateG: Double?,
+    val chatBeoG: Double?,
+    val loaiNguon: String?,
 )
 
 data class AnhDto(

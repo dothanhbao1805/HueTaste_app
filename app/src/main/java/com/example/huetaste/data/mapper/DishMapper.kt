@@ -7,6 +7,7 @@ import com.example.huetaste.data.remote.dto.MonAnDto
 import com.example.huetaste.domain.model.Dish
 import com.example.huetaste.domain.model.DishCategory
 import com.example.huetaste.domain.model.DishDetail
+import com.example.huetaste.domain.model.DishNutrition
 import com.example.huetaste.domain.model.GalleryImage
 import com.example.huetaste.domain.model.HomePlace
 import com.example.huetaste.domain.model.DishIngredient
@@ -56,6 +57,15 @@ fun MonAnChiTietDto.toDomain() = DishDetail(
     images = anh.orEmpty().map { GalleryImage(url = it.url, thumbnailUrl = it.urlThumbnail, source = it.nguon) }
         // Older rows only have the cover image; keep showing it when the gallery is empty.
         .ifEmpty { listOfNotNull(hinhAnh?.let { GalleryImage(url = it, thumbnailUrl = null, source = null) }) },
+    nutrition = dinhDuong?.takeIf { it.khoiLuongG == 100 }?.let {
+        DishNutrition(
+            energyKcal = it.nangLuongKcal,
+            proteinGrams = it.damG,
+            carbohydrateGrams = it.carbohydrateG,
+            fatGrams = it.chatBeoG,
+            isAiEstimate = it.loaiNguon == "uoc_tinh_ai",
+        )
+    },
 )
 
 fun DiaDiemDto.toDomain() = Place(

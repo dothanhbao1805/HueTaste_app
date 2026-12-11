@@ -125,20 +125,4 @@
 
     </com.base.common.widget.LsLinearView>
 
-    <com.base.common.widget.LsTextView
-        android:id="@+id/placeDirectionsButton"
-        android:foreground="@drawable/fg_ripple_pill"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="end"
-        android:layout_marginTop="@dimen/_8dp"
-        android:background="@drawable/bg_shape_pill"
-        android:backgroundTint="@color/hue_primary"
-        android:paddingHorizontal="@dimen/_12dp"
-        android:paddingVertical="@dimen/_6dp"
-        android:text="@string/dish_place_directions"
-        android:textColor="@color/hue_on_primary"
-        android:textSize="@dimen/text_12sp"
-        app:textFont="medium" />
-
 </com.base.common.widget.LsLinearView>

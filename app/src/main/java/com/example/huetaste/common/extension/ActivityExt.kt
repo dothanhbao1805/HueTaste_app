@@ -70,11 +70,15 @@ fun Context.startDishDetailActivity(dishId: String) = startActivityRtl(DishDetai
 
 fun Context.startScanDishDetailActivity(scanId: String) = startActivityRtl(DishDetailActivity.newScanIntent(this, scanId))
 
-fun Context.startPlaceDetailActivity(placeId: String) = startActivityRtl(PlaceDetailActivity.newIntent(this, placeId))
+fun Context.startPlaceDetailActivity(placeId: String, openMenu: Boolean = false) =
+    startActivityRtl(PlaceDetailActivity.newIntent(this, placeId, openMenu))
 
 /** Opens the assistant on [conversationId], or on a new conversation; an open chat is brought back to the front. */
 fun Context.startAiChatActivity(conversationId: String? = null) =
     startActivityRtl(AiChatActivity.newIntent(this, conversationId))
+
+fun Context.startAiChatWithDraft(question: String) =
+    startActivityRtl(AiChatActivity.newDraftIntent(this, question))
 
 fun Context.startChatHistoryActivity() = startActivityRtl(ChatHistoryActivity.newIntent(this))
 

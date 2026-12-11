@@ -4,10 +4,12 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.Rect
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -58,6 +60,7 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
     private var shownDetail: PlaceDetail? = null
     private var shownReviews: List<Review>? = null
     private var currentPlace: PlaceDetail? = null
+    private var pendingOpenMenu = false
 
     // Hero page to return to after recreation; applied once the gallery has been submitted.
     private var pendingHeroPage: Int? = null
@@ -68,6 +71,8 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
 
     override fun onCreate(savedInstanceState: Bundle?) {
         pendingHeroPage = savedInstanceState?.getInt(KEY_HERO_PAGE)
+        pendingOpenMenu = savedInstanceState?.getBoolean(KEY_OPEN_MENU)
+            ?: intent.getBooleanExtra(EXTRA_OPEN_MENU, false)
         // viewCreated() runs inside LsActivity.onCreate, so restored state must be read first.
         super.onCreate(savedInstanceState)
     }
@@ -257,6 +262,20 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
             val item = ItemPlaceMenuDishBinding.inflate(layoutInflater, binding.menuList, true)
             bindMenuItem(item, menuItem)
         }
+        if (!pendingOpenMenu) return
+        if (detail.menu.isEmpty()) {
+            pendingOpenMenu = false
+            return
+        }
+        val scroll = binding.placeScroll
+        val menu = binding.menuSection
+        scroll.doOnPreDraw {
+            val menuBounds = Rect()
+            menu.getDrawingRect(menuBounds)
+            scroll.offsetDescendantRectToMyCoords(menu, menuBounds)
+            scroll.scrollTo(0, menuBounds.top)
+            pendingOpenMenu = false
+        }
     }
 
     private fun bindMenuItem(item: ItemPlaceMenuDishBinding, menuItem: PlaceMenuItem) {
@@ -387,17 +406,22 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt(KEY_HERO_PAGE, binding.heroPager.currentItem)
+        outState.putBoolean(KEY_OPEN_MENU, pendingOpenMenu)
     }
 
     companion object {
         const val EXTRA_PLACE_ID = "place_id"
+        private const val EXTRA_OPEN_MENU = "open_menu"
         private const val KEY_HERO_PAGE = "place_hero_page"
+        private const val KEY_OPEN_MENU = "place_open_menu"
         private const val CURRENCY_SIGN = "₫"
         private const val MAX_PRICE_LEVEL = 4
         private const val ISO_DATE_LENGTH = 10
         private const val DISABLED_ALPHA = 0.5f
 
-        fun newIntent(context: Context, placeId: String): Intent =
-            Intent(context, PlaceDetailActivity::class.java).putExtra(EXTRA_PLACE_ID, placeId)
+        fun newIntent(context: Context, placeId: String, openMenu: Boolean = false): Intent =
+            Intent(context, PlaceDetailActivity::class.java)
+                .putExtra(EXTRA_PLACE_ID, placeId)
+                .putExtra(EXTRA_OPEN_MENU, openMenu)
     }
 }
