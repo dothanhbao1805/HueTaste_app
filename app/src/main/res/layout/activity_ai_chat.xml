@@ -165,14 +165,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerDivider" />
 
-    <!-- The list ends above whichever bottom bar is shown: the composer, or the sign-in bar for guests. -->
+    <!-- Keep the message list above the visible chat controls or guest sign-in bar. -->
     <androidx.constraintlayout.widget.Barrier
         android:id="@+id/bottomBarrier"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:barrierAllowsGoneWidgets="false"
         app:barrierDirection="top"
-        app:constraint_referenced_ids="composer,signInBar" />
+        app:constraint_referenced_ids="chatControls,signInBar" />
 
     <ProgressBar
         android:id="@+id/loadingProgress"
@@ -230,19 +230,14 @@
 
     </com.base.common.widget.LsLinearView>
 
-    <!-- Composer: the backend takes text only (max 1000 characters) plus an optional location. -->
     <com.base.common.widget.LsLinearView
-        android:id="@+id/composer"
+        android:id="@+id/chatControls"
         android:layout_width="@dimen/_0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/_10dp"
         android:layout_marginBottom="@dimen/_8dp"
-        android:background="@drawable/bg_chat_input"
-        android:elevation="@dimen/_4dp"
+        android:clipChildren="false"
         android:orientation="vertical"
-        android:outlineAmbientShadowColor="@color/hue_card_shadow"
-        android:outlineSpotShadowColor="@color/hue_card_shadow"
-        android:padding="@dimen/_8dp"
         app:layout_constraintBottom_toTopOf="@id/navigationBar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
@@ -251,6 +246,7 @@
             android:id="@+id/locationChip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_8dp"
             android:background="@drawable/bg_shape_pill"
             android:backgroundTint="@color/hue_surface_container_low"
             android:foreground="@drawable/fg_ripple_pill"
@@ -283,24 +279,28 @@
         <com.base.common.widget.LsLinearView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_8dp"
+            android:background="@drawable/bg_chat_input"
+            android:elevation="@dimen/_4dp"
             android:gravity="bottom"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:outlineAmbientShadowColor="@color/hue_card_shadow"
+            android:outlineSpotShadowColor="@color/hue_card_shadow">
 
             <com.base.common.widget.LsEditText
-                android:id="@+id/messageInput"
+                android:id="@+id/composer"
                 android:layout_width="@dimen/_0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="@drawable/bg_shape_pill"
-                android:backgroundTint="@color/hue_surface_container_low"
+                android:background="@null"
+                android:gravity="start|center_vertical"
                 android:hint="@string/ai_chat_input_hint"
                 android:importantForAutofill="no"
                 android:inputType="textMultiLine|textCapSentences"
                 android:maxLength="1000"
                 android:maxLines="4"
-                android:minHeight="@dimen/_44dp"
-                android:paddingHorizontal="@dimen/_14dp"
+                android:minHeight="@dimen/_56dp"
+                android:paddingStart="@dimen/_14dp"
+                android:paddingEnd="@dimen/_8dp"
                 android:paddingVertical="@dimen/_10dp"
                 android:textColor="@color/hue_on_surface"
                 android:textColorHint="@color/hue_on_surface_variant"
@@ -311,7 +311,8 @@
                 android:id="@+id/sendButton"
                 android:layout_width="@dimen/_44dp"
                 android:layout_height="@dimen/_44dp"
-                android:layout_marginStart="@dimen/_8dp"
+                android:layout_marginEnd="@dimen/_6dp"
+                android:layout_marginBottom="@dimen/_6dp"
                 android:background="@drawable/bg_shape_circle"
                 android:backgroundTint="@color/hue_primary"
                 android:contentDescription="@string/ai_chat_send"

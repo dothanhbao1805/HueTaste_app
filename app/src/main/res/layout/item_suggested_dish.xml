@@ -92,9 +92,10 @@
 
             <com.base.common.widget.LsLinearView
                 android:layout_width="@dimen/_0dp"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_12dp"
                 android:layout_weight="1"
+                android:minHeight="@dimen/_112dp"
                 android:orientation="vertical">
 
                 <com.base.common.widget.LsLinearView
@@ -149,8 +150,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_4dp"
-                    android:ellipsize="end"
-                    android:maxLines="1"
                     android:textColor="@color/hue_primary"
                     android:textSize="@dimen/text_16sp"
                     app:textFont="bold"

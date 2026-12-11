@@ -69,13 +69,13 @@ class AiChatActivity : LsActivity<ActivityAiChatBinding>(ActivityAiChatBinding::
         binding.backButton.clicks { handleBackPressed() }
         binding.historyButton.clicks { startChatHistoryActivity() }
         binding.newChatButton.clicks {
-            binding.messageInput.text?.clear()
+            binding.composer.text?.clear()
             viewModel.newConversation()
         }
         binding.locationChip.clicks { toggleLocation() }
         binding.sendButton.clicks { send() }
         binding.signInButton.clicks { startLoginActivity() }
-        binding.messageInput.doAfterTextChanged { showSendEnabled() }
+        binding.composer.doAfterTextChanged { showSendEnabled() }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -109,20 +109,20 @@ class AiChatActivity : LsActivity<ActivityAiChatBinding>(ActivityAiChatBinding::
         shownItemCount = state.items.size
         chatAdapter.submitList(state.items) { if (grew) scrollToLatest() }
         binding.loadingProgress.isVisible = state.isLoading
-        binding.composer.isVisible = !state.requiresSignIn
+        binding.chatControls.isVisible = !state.requiresSignIn
         binding.signInBar.isVisible = state.requiresSignIn
         showLocation(state.usesLocation)
         showSendEnabled()
     }
 
     private fun send() {
-        if (viewModel.send(binding.messageInput.text?.toString().orEmpty())) {
-            binding.messageInput.text?.clear()
+        if (viewModel.send(binding.composer.text?.toString().orEmpty())) {
+            binding.composer.text?.clear()
         }
     }
 
     private fun showSendEnabled() {
-        val enabled = !isSending && !binding.messageInput.text.isNullOrBlank()
+        val enabled = !isSending && !binding.composer.text.isNullOrBlank()
         binding.sendButton.isEnabled = enabled
         binding.sendButton.alpha = if (enabled) 1f else DISABLED_ALPHA
     }
@@ -142,9 +142,9 @@ class AiChatActivity : LsActivity<ActivityAiChatBinding>(ActivityAiChatBinding::
             PackageManager.PERMISSION_GRANTED
 
     private fun fillInput(text: String) {
-        binding.messageInput.setText(text)
-        binding.messageInput.setSelection(binding.messageInput.text?.length ?: 0)
-        binding.messageInput.requestFocus()
+        binding.composer.setText(text)
+        binding.composer.setSelection(binding.composer.text?.length ?: 0)
+        binding.composer.requestFocus()
     }
 
     /** The backend uses the location only to find places near the user; the chip shows whether it is sent. */
