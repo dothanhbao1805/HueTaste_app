@@ -40,6 +40,8 @@
     <string name="home_suggested_weather">%1$s الطقس و الذوق</string>
     <string name="home_suggested_taste">وفقا لذوقك</string>
     <string name="home_suggested_guest">الخصائص الخاصة لك</string>
+    <string name="home_suggested_guest_title">اكتشف أطباق هوي المميزة</string>
+    <string name="home_suggestions_list_empty">لا توجد أطباق مقترحة حاليًا.</string>
     <string name="home_match_format">مطابقة ذوقك بنسبة %1$d%%</string>
     <string name="home_suggestions_empty">لا يوجد شيء مناسب، حاول تغيير الميزانية أو ملاحظات.</string>
     <string name="home_suggestions_error">لم يجدوا نصيحة، فحاولوا مرة أخرى.</string>
@@ -100,8 +102,7 @@
     <string name="review_start">ابدأ بتقديم الاقتراح</string>
     <string name="dish_screen_title">تفاصيل الطعام</string>
     <string name="dish_share">مشاركة</string>
-    <string name="dish_share_chooser">تشارك الطعام</string>
-    <string name="dish_share_text">%1$s – %2$s</string>
+    <string name="dish_share_chooser">مشاركة الطبق</string>
     <string name="dish_hero_badge">مميزات الخصم #1</string>
     <string name="dish_tag_time">صباح و منتصف النهار</string>
     <string name="dish_tag_spicy">طعم الحلوى</string>
@@ -282,8 +283,7 @@
     <string name="place_report_dish_not_in_place">لا يوجد أي طعام آخر في قائمة المطعم.</string>
     <string name="place_favorite_failed">لا يوجد تحديث للمفضلة.</string>
     <string name="place_no_phone_app">لا يوجد تطبيق مكالمة.</string>
-    <string name="place_share_chooser">شارك المطعم</string>
-    <string name="place_share_text">%1$s – %2$s</string>
+    <string name="place_share_chooser">مشاركة المكان</string>
     <string name="splash_title_first">هوي</string>
     <string name="splash_title_second">طعم</string>
     <string name="splash_slogan">اكتشاف المكان الحقيقي في كل لحظة</string>
@@ -322,10 +322,6 @@
     <string name="register_strength_weak">ضعيف</string>
     <string name="register_strength_medium">متوسط</string>
     <string name="register_strength_strong">قوي</string>
-    <string name="register_terms">أنا أتفق مع %1$s و %2$s</string>
-    <string name="register_terms_link">شروط الاستخدام</string>
-    <string name="register_privacy_link">سياسة الخصوصية</string>
-    <string name="register_terms_checkbox">موافقة على الشروط</string>
     <string name="register_submit">إنشاء حساب</string>
     <string name="register_submitting">إنشاء حساب ...</string>
     <string name="register_have_account">هل لديك حساب؟</string>
@@ -341,8 +337,6 @@
     <string name="auth_error_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة</string>
     <string name="auth_error_network">لا يمكن الاتصال بالخادم، فحص الشبكة ثم حاول مرة أخرى.</string>
     <string name="auth_error_unknown">حدث خطأ، حاول مرة أخرى في وقت لاحق.</string>
-    <string name="auth_error_terms">يجب أن توافق على الشروط من أجل الاستمرار.</string>
-    <string name="auth_coming_soon">وقدرات قريبة من العين</string>
     <string name="change_old_label">كلمة المرور الحالية</string>
     <string name="change_old_hint">إدخال كلمة المرور المستخدمة</string>
     <string name="change_submitting">تبادل...</string>

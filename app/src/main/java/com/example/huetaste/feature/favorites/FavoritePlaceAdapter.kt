@@ -10,7 +10,6 @@ import com.example.huetaste.R
 import com.example.huetaste.common.extension.formatDistance
 import com.example.huetaste.common.extension.formatPriceRange
 import com.example.huetaste.common.extension.formatRating
-import com.example.huetaste.common.extension.loadWithShimmer
 import com.example.huetaste.databinding.ItemFavoritePlaceCardBinding
 
 /** The saved places. Missing data only hides its own line; the call button needs a phone number. */
@@ -25,7 +24,7 @@ class FavoritePlaceAdapter(
         val context = root.context
         val place = item.place
         placeImage.contentDescription = place.name
-        placeImage.loadWithShimmer(place.imageUrl)
+        placeImage.loadFavoriteImage(place.imageUrl)
 
         val isOpen = item.isOpen
         placeOpenDot.isVisible = isOpen != null

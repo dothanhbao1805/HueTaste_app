@@ -9,7 +9,6 @@ import com.example.huetaste.R
 import com.example.huetaste.common.extension.mealLabel
 import com.example.huetaste.common.extension.weatherLabel
 import com.example.huetaste.common.extension.formatPriceRange
-import com.example.huetaste.common.extension.loadWithShimmer
 import com.example.huetaste.databinding.ItemFavoriteDishCardBinding
 
 /** The saved dishes. Missing text only hides its own line, so cards in one row keep the same height. */
@@ -22,7 +21,7 @@ class FavoriteDishAdapter(
         val context = root.context
         val dish = item.dish
         dishImage.contentDescription = dish.name
-        dishImage.loadWithShimmer(dish.imageUrl)
+        dishImage.loadFavoriteImage(dish.imageUrl)
 
         val meals = dish.mealTimes.mapNotNull { mealLabel(it) }.joinToString(MEAL_SEPARATOR) { context.getString(it) }
         dishMeal.isVisible = meals.isNotEmpty()

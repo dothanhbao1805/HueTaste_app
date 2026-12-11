@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.base.common.widget.LsLinearView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_snap_tips_sheet"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/_16dp"
+    android:paddingTop="@dimen/_8dp"
+    android:paddingBottom="@dimen/_16dp">
+
+    <com.base.common.widget.LsLinearView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.base.common.widget.LsTextView
+            android:id="@+id/shareTitle"
+            android:layout_width="@dimen/_0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:textColor="@color/hue_on_surface"
+            android:textSize="@dimen/text_18sp"
+            app:textFont="semi" />
+
+        <com.base.common.widget.LsImageView
+            android:id="@+id/shareCloseButton"
+            android:layout_width="@dimen/_48dp"
+            android:layout_height="@dimen/_48dp"
+            android:contentDescription="@string/scan_close"
+            android:foreground="@drawable/fg_ripple_circle"
+            android:padding="@dimen/_12dp"
+            android:src="@drawable/ic_close_dark"
+            app:colorTint="none" />
+
+    </com.base.common.widget.LsLinearView>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/sharePreviewScroll"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_0dp"
+        android:layout_marginTop="@dimen/_8dp"
+        android:layout_marginBottom="@dimen/_12dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <com.base.common.widget.LsTextView
+            android:id="@+id/sharePreviewText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_shape_round_12"
+            android:backgroundTint="@color/hue_surface_lowest"
+            android:lineSpacingExtra="@dimen/_4dp"
+            android:padding="@dimen/_12dp"
+            android:textColor="@color/hue_on_surface"
+            android:textSize="@dimen/text_14sp"
+            app:textFont="regular" />
+
+    </androidx.core.widget.NestedScrollView>
+
+    <com.base.common.widget.LsTextView
+        android:id="@+id/shareChooseAppButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_shape_pill"
+        android:backgroundTint="@color/hue_primary"
+        android:foreground="@drawable/fg_ripple_pill"
+        android:gravity="center"
+        android:minHeight="@dimen/_48dp"
+        android:paddingHorizontal="@dimen/_16dp"
+        android:paddingVertical="@dimen/_8dp"
+        android:text="@string/share_choose_app"
+        android:textColor="@color/hue_on_primary"
+        android:textSize="@dimen/text_14sp"
+        app:textFont="semi" />
+
+    <com.base.common.widget.LsTextView
+        android:id="@+id/shareCopyButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_8dp"
+        android:background="@drawable/bg_shape_pill"
+        android:backgroundTint="@color/hue_surface_lowest"
+        android:foreground="@drawable/fg_ripple_pill"
+        android:gravity="center"
+        android:minHeight="@dimen/_48dp"
+        android:paddingHorizontal="@dimen/_16dp"
+        android:paddingVertical="@dimen/_8dp"
+        android:text="@string/share_copy_text"
+        android:textColor="@color/hue_primary"
+        android:textSize="@dimen/text_14sp"
+        app:textFont="semi" />
+
+</com.base.common.widget.LsLinearView>

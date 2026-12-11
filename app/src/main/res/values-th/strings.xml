@@ -40,6 +40,8 @@
     <string name="home_suggested_weather">ฐานะที่ %1$s และรสชาติ</string>
     <string name="home_suggested_taste">ขึ้นอยู่กับรสชาติของคุณ</string>
     <string name="home_suggested_guest">คุณสมบัติพิเศษสําหรับคุณ</string>
+    <string name="home_suggested_guest_title">สำรวจอาหารขึ้นชื่อของเว้</string>
+    <string name="home_suggestions_list_empty">ขณะนี้ยังไม่มีเมนูแนะนำ</string>
     <string name="home_match_format">ตรงกับรสชาติที่ชอบ %1$d%%</string>
     <string name="home_suggestions_empty">ไม่ได้มีอาหารที่เหมาะสมแล้วลองเปลี่ยนเงินทุนหรือบันทึก</string>
     <string name="home_suggestions_error">ไม่ได้ดาวน์โหลดข้อเสนอแล้วลองอีกครั้ง</string>
@@ -100,8 +102,7 @@
     <string name="review_start">เริ่มต้นการเสนอราคา</string>
     <string name="dish_screen_title">รายละเอียดอาหาร</string>
     <string name="dish_share">แชร์</string>
-    <string name="dish_share_chooser">แลกเปลี่ยนอาหาร</string>
-    <string name="dish_share_text">%1$s – %2$s</string>
+    <string name="dish_share_chooser">แชร์เมนู</string>
     <string name="dish_hero_badge">ความเชี่ยวชาญ #1</string>
     <string name="dish_tag_time">วันเช้าและกลางวัน</string>
     <string name="dish_tag_spicy">ร้อนแรง</string>
@@ -282,8 +283,7 @@
     <string name="place_report_dish_not_in_place">มีอาหารที่เลือกไม่ได้อยู่ในเมนูของร้าน</string>
     <string name="place_favorite_failed">ไม่สามารถปรับปรุงรายการโปรด</string>
     <string name="place_no_phone_app">ไม่พบแอปโทรศัพท์</string>
-    <string name="place_share_chooser">แบ่งปันอาหาร</string>
-    <string name="place_share_text">%1$s – %2$s</string>
+    <string name="place_share_chooser">แชร์สถานที่</string>
     <string name="splash_title_first">ฮิว</string>
     <string name="splash_title_second">ทาสต</string>
     <string name="splash_slogan">ค้นหาอาหารที่แท้จริงตามช่วงเวลาใด ๆ</string>
@@ -322,10 +322,6 @@
     <string name="register_strength_weak">ความอ่อนแอ</string>
     <string name="register_strength_medium">อัตรา</string>
     <string name="register_strength_strong">แรง</string>
-    <string name="register_terms">ฉันยอมรับ %1$s และ %2$s</string>
-    <string name="register_terms_link">ข้อกำหนดการใช้งาน</string>
-    <string name="register_privacy_link">นโยบายความเป็นส่วนตัว</string>
-    <string name="register_terms_checkbox">อนุมัติข้อกําหนด</string>
     <string name="register_submit">สมัครสมาชิก</string>
     <string name="register_submitting">สร้างบัญชี...</string>
     <string name="register_have_account">มีบัญชีหรือไม่</string>
@@ -341,8 +337,6 @@
     <string name="auth_error_credentials">อีเมลหรือรหัสผ่านที่ผิดพลาด</string>
     <string name="auth_error_network">ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้ ตรวจสอบเครือข่ายแล้วลองอีกครั้ง</string>
     <string name="auth_error_unknown">ข้อผิดพลาดเกิดขึ้นแล้วลองอีกครั้ง</string>
-    <string name="auth_error_terms">คุณต้องยอมรับข้อกําหนดเพื่อให้ดําเนินการต่อไป</string>
-    <string name="auth_coming_soon">ความสามารถจะมาถึง</string>
     <string name="change_old_label">รหัสผ่านปัจจุบัน</string>
     <string name="change_old_hint">ใส่รหัสผ่านที่ใช้</string>
     <string name="change_submitting">เปลี่ยน...</string>

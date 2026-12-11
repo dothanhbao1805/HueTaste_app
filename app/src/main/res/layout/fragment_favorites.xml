@@ -15,8 +15,8 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <!--
-        The header, tabs and filters all scroll away with the list, so the list gets the whole screen and no card
-        ends up hidden under a pinned bar. The 10dp side margin is applied once, here, as in the home screen.
+        The header and filters scroll away with the list and reappear when the scrolling content returns to the top.
+        The 10dp side margin is applied once here.
     -->
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/favoritesCoordinator"
@@ -42,7 +42,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_scrollFlags="scroll|enterAlways">
+                app:layout_scrollFlags="scroll">
 
                 <com.base.common.widget.LsTextView
                     android:layout_width="match_parent"
@@ -375,7 +375,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:paddingBottom="@dimen/_4dp"
-                app:layout_scrollFlags="scroll|enterAlways">
+                app:layout_scrollFlags="scroll">
 
                 <com.base.common.widget.LsLinearView
                     android:layout_width="match_parent"
@@ -609,87 +609,96 @@
         </com.google.android.material.appbar.AppBarLayout>
 
         <com.base.common.widget.scroll.LsRecyclerView
-            android:overScrollMode="always"
             android:id="@+id/favoritesList"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
+            android:overScrollMode="ifContentScrolls"
             android:paddingTop="@dimen/_8dp"
             android:paddingBottom="@dimen/_16dp"
             app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-        <!-- Loading, empty, no-result and error states share this block. -->
-        <com.base.common.widget.LsFrameView
+        <!-- Keep states below the filters. NestedScrollView enables nested scrolling after initializing its helper. -->
+        <androidx.core.widget.NestedScrollView
             android:id="@+id/stateContainer"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:overScrollMode="ifContentScrolls"
             android:visibility="gone"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <ProgressBar
-                android:id="@+id/favoritesLoading"
-                android:layout_width="@dimen/_40dp"
-                android:layout_height="@dimen/_40dp"
-                android:layout_gravity="center"
-                android:indeterminateTint="@color/hue_primary" />
-
-            <com.base.common.widget.LsLinearView
-                android:id="@+id/stateBlock"
+            <com.base.common.widget.LsFrameView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingHorizontal="@dimen/_24dp">
+                android:paddingTop="@dimen/_16dp"
+                android:paddingBottom="@dimen/_16dp">
 
-                <com.base.common.widget.LsImageView
-                    android:id="@+id/stateIcon"
-                    android:layout_width="@dimen/_72dp"
-                    android:layout_height="@dimen/_72dp"
-                    android:background="@drawable/bg_shape_circle"
-                    android:backgroundTint="@color/hue_primary_10"
-                    android:importantForAccessibility="no"
-                    android:padding="@dimen/_20dp"
-                    android:tint="@color/hue_primary" />
+                <ProgressBar
+                    android:id="@+id/favoritesLoading"
+                    android:layout_width="@dimen/_40dp"
+                    android:layout_height="@dimen/_40dp"
+                    android:layout_gravity="top|center_horizontal"
+                    android:indeterminateTint="@color/hue_primary" />
 
-                <com.base.common.widget.LsTextView
-                    android:id="@+id/stateTitle"
+                <com.base.common.widget.LsLinearView
+                    android:id="@+id/stateBlock"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_16dp"
-                    android:gravity="center"
-                    android:textColor="@color/hue_on_surface"
-                    android:textSize="@dimen/text_18sp"
-                    app:textFont="bold" />
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="@dimen/_16dp">
 
-                <com.base.common.widget.LsTextView
-                    android:id="@+id/stateMessage"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_8dp"
-                    android:gravity="center"
-                    android:textColor="@color/hue_on_surface_variant"
-                    android:textSize="@dimen/text_14sp"
-                    app:textFont="regular" />
+                    <com.base.common.widget.LsImageView
+                        android:id="@+id/stateIcon"
+                        android:layout_width="@dimen/_56dp"
+                        android:layout_height="@dimen/_56dp"
+                        android:background="@drawable/bg_shape_circle"
+                        android:backgroundTint="@color/hue_primary_10"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/_12dp"
+                        android:tint="@color/hue_primary" />
 
-                <com.base.common.widget.LsTextView
-                    android:id="@+id/stateButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_20dp"
-                    android:background="@drawable/bg_shape_pill"
-                    android:backgroundTint="@color/hue_primary"
-                    android:foreground="@drawable/fg_ripple_pill"
-                    android:gravity="center"
-                    android:minHeight="@dimen/_48dp"
-                    android:paddingHorizontal="@dimen/_24dp"
-                    android:textColor="@color/hue_on_primary"
-                    android:textSize="@dimen/text_14sp"
-                    app:textFont="semi" />
+                    <com.base.common.widget.LsTextView
+                        android:id="@+id/stateTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_12dp"
+                        android:gravity="center"
+                        android:textColor="@color/hue_on_surface"
+                        android:textSize="@dimen/text_18sp"
+                        app:textFont="bold" />
 
-            </com.base.common.widget.LsLinearView>
+                    <com.base.common.widget.LsTextView
+                        android:id="@+id/stateMessage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_8dp"
+                        android:gravity="center"
+                        android:textColor="@color/hue_on_surface_variant"
+                        android:textSize="@dimen/text_14sp"
+                        app:textFont="regular" />
 
-        </com.base.common.widget.LsFrameView>
+                    <com.base.common.widget.LsTextView
+                        android:id="@+id/stateButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_12dp"
+                        android:background="@drawable/bg_shape_pill"
+                        android:backgroundTint="@color/hue_primary"
+                        android:foreground="@drawable/fg_ripple_pill"
+                        android:gravity="center"
+                        android:minHeight="@dimen/_48dp"
+                        android:paddingHorizontal="@dimen/_24dp"
+                        android:paddingVertical="@dimen/_6dp"
+                        android:textColor="@color/hue_on_primary"
+                        android:textSize="@dimen/text_14sp"
+                        app:textFont="semi" />
+
+                </com.base.common.widget.LsLinearView>
+
+            </com.base.common.widget.LsFrameView>
+
+        </androidx.core.widget.NestedScrollView>
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

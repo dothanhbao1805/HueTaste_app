@@ -39,7 +39,7 @@ class RegisterViewModel @Inject constructor(
 
     private var job: Job? = null
 
-    fun submit(name: String, email: String, password: String, confirmation: String, termsAccepted: Boolean) {
+    fun submit(name: String, email: String, password: String, confirmation: String) {
         if (job?.isActive == true) return
         val checked = RegisterUiState(
             nameInvalid = !AuthValidator.isNameValid(name),
@@ -47,7 +47,7 @@ class RegisterViewModel @Inject constructor(
             passwordInvalid = !AuthValidator.isPasswordValid(password),
             confirmMismatch = !AuthValidator.passwordsMatch(password, confirmation),
         )
-        if (checked.hasFieldErrors || !termsAccepted) {
+        if (checked.hasFieldErrors) {
             _uiState.value = checked
             return
         }

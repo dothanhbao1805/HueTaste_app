@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_choose_app">アプリを選択</string>
+    <string name="share_copy_text">テキストをコピー</string>
+    <string name="share_text_copied">クリップボードにコピーしました。</string>
+    <string name="share_no_app">共有できるアプリが見つかりません。</string>
+    <string name="share_from_huetaste">HueTaste から共有</string>
+    <string name="share_dish_places">この料理を提供するお店</string>
+    <string name="share_map_line">Google マップで開く · %1$s</string>
+    <string name="share_price_line">参考価格 · %1$s</string>
+    <string name="share_address_line">住所 · %1$s</string>
+    <string name="share_phone_line">電話 · %1$s</string>
+    <string name="share_hours_title">営業時間</string>
+    <string name="share_menu_title">おすすめ料理</string>
+</resources>

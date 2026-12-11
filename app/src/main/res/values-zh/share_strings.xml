@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_choose_app">选择应用</string>
+    <string name="share_copy_text">复制内容</string>
+    <string name="share_text_copied">已复制到剪贴板。</string>
+    <string name="share_no_app">找不到可用于分享的应用。</string>
+    <string name="share_from_huetaste">来自 HueTaste 的分享</string>
+    <string name="share_dish_places">哪里可以品尝这道菜</string>
+    <string name="share_map_line">在 Google 地图中打开 · %1$s</string>
+    <string name="share_price_line">参考价格 · %1$s</string>
+    <string name="share_address_line">地址 · %1$s</string>
+    <string name="share_phone_line">电话 · %1$s</string>
+    <string name="share_hours_title">营业时间</string>
+    <string name="share_menu_title">招牌菜</string>
+</resources>

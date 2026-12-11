@@ -40,6 +40,8 @@
     <string name="home_suggested_weather">Погода %1$s и вкусы</string>
     <string name="home_suggested_taste">В зависимости от вашего вкуса.</string>
     <string name="home_suggested_guest">Специальные деньги для вас.</string>
+    <string name="home_suggested_guest_title">Откройте для себя блюда Хюэ</string>
+    <string name="home_suggestions_list_empty">Сейчас нет рекомендованных блюд.</string>
     <string name="home_match_format">Совпадение с вашим вкусом: %1$d%%</string>
     <string name="home_suggestions_empty">Нет подходящего блюда, попробуйте изменить бюджет или запись.</string>
     <string name="home_suggestions_error">Не получила предложения, попробуйте снова.</string>
@@ -100,8 +102,7 @@
     <string name="review_start">Начните с предложения.</string>
     <string name="dish_screen_title">Подробности о еде</string>
     <string name="dish_share">Поделиться</string>
-    <string name="dish_share_chooser">Поделиться едой.</string>
-    <string name="dish_share_text">%1$s – %2$s</string>
+    <string name="dish_share_chooser">Поделиться блюдом</string>
     <string name="dish_hero_badge">Особенности поведения #1</string>
     <string name="dish_tag_time">Утро и обед</string>
     <string name="dish_tag_spicy">Теплый кашель</string>
@@ -282,8 +283,7 @@
     <string name="place_report_dish_not_in_place">Выбранные блюда уже не в меню.</string>
     <string name="place_favorite_failed">Не обновляется любимая часть.</string>
     <string name="place_no_phone_app">Приложения звонка не найдено.</string>
-    <string name="place_share_chooser">Поделиться рестораном</string>
-    <string name="place_share_text">%1$s – %2$s</string>
+    <string name="place_share_chooser">Поделиться местом</string>
     <string name="splash_title_first">Хью</string>
     <string name="splash_title_second">вкусом</string>
     <string name="splash_slogan">Открыть город по любому моменту.</string>
@@ -322,10 +322,6 @@
     <string name="register_strength_weak">Слабый</string>
     <string name="register_strength_medium">Средний</string>
     <string name="register_strength_strong">Сильный</string>
-    <string name="register_terms">Я согласен с %1$s и %2$s</string>
-    <string name="register_terms_link">Условия использования</string>
-    <string name="register_privacy_link">Политика конфиденциальности</string>
-    <string name="register_terms_checkbox">Согласен с условиями</string>
     <string name="register_submit">Зарегистрироваться</string>
     <string name="register_submitting">Создание счета...</string>
     <string name="register_have_account">Есть ли счета?</string>
@@ -341,8 +337,6 @@
     <string name="auth_error_credentials">Электронная почта или пароль неверны.</string>
     <string name="auth_error_network">Не может быть подключено к серверу. проверьте сеть и попробуйте снова.</string>
     <string name="auth_error_unknown">Поражение произошло, попробуйте снова позже.</string>
-    <string name="auth_error_terms">Вы должны согласиться с условиями, чтобы продолжить.</string>
-    <string name="auth_coming_soon">Умение наступит в глазах.</string>
     <string name="change_old_label">Пароль текущий</string>
     <string name="change_old_hint">Введите пароль, который используется</string>
     <string name="change_submitting">Обменяется...</string>

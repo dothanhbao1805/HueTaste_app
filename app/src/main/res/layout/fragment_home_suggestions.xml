@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.base.common.widget.LsLinearView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/hue_surface"
+    android:orientation="vertical">
+
+    <com.base.common.widget.LsLinearView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/_64dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/_10dp"
+        android:paddingVertical="@dimen/_8dp">
+
+        <com.base.common.widget.LsImageView
+            android:id="@+id/backButton"
+            android:layout_width="@dimen/_48dp"
+            android:layout_height="@dimen/_48dp"
+            android:contentDescription="@string/context_back"
+            android:foreground="@drawable/fg_ripple_circle"
+            android:padding="@dimen/_12dp"
+            android:src="@drawable/ic_arrow_back"
+            android:tint="@color/hue_primary" />
+
+        <com.base.common.widget.LsLinearView
+            android:layout_width="@dimen/_0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <com.base.common.widget.LsTextView
+                android:id="@+id/screenTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:text="@string/home_suggested_title"
+                android:textColor="@color/hue_on_surface"
+                android:textSize="@dimen/text_18sp"
+                app:textFont="bold" />
+
+            <com.base.common.widget.LsTextView
+                android:id="@+id/screenSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2dp"
+                android:textColor="@color/hue_on_surface_variant"
+                android:textSize="@dimen/text_12sp"
+                app:textFont="regular" />
+
+        </com.base.common.widget.LsLinearView>
+
+    </com.base.common.widget.LsLinearView>
+
+    <com.base.common.widget.LsFrameView
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_0dp"
+        android:layout_weight="1">
+
+        <com.base.common.widget.scroll.LsRecyclerView
+            android:id="@+id/dishList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_10dp"
+            android:paddingTop="@dimen/_12dp"
+            android:paddingBottom="@dimen/_16dp"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+        <ProgressBar
+            android:id="@+id/loadingIndicator"
+            android:layout_width="@dimen/_32dp"
+            android:layout_height="@dimen/_32dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/hue_primary"
+            android:visibility="gone" />
+
+        <com.base.common.widget.LsLinearView
+            android:id="@+id/messageGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_10dp"
+            android:visibility="gone">
+
+            <com.base.common.widget.LsTextView
+                android:id="@+id/messageText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center"
+                android:textColor="@color/hue_on_surface_variant"
+                android:textSize="@dimen/text_14sp"
+                app:textFont="regular" />
+
+            <com.base.common.widget.LsTextView
+                android:id="@+id/retryButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12dp"
+                android:background="@drawable/bg_shape_pill"
+                android:backgroundTint="@color/hue_primary"
+                android:foreground="@drawable/fg_ripple_pill"
+                android:gravity="center"
+                android:minHeight="@dimen/_48dp"
+                android:paddingHorizontal="@dimen/_16dp"
+                android:paddingVertical="@dimen/_8dp"
+                android:text="@string/dish_retry"
+                android:textColor="@color/hue_on_primary"
+                android:textSize="@dimen/text_14sp"
+                app:textFont="semi" />
+
+        </com.base.common.widget.LsLinearView>
+
+    </com.base.common.widget.LsFrameView>
+
+</com.base.common.widget.LsLinearView>

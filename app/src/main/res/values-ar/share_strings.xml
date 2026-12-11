@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_choose_app">اختر تطبيقًا</string>
+    <string name="share_copy_text">نسخ النص</string>
+    <string name="share_text_copied">تم النسخ إلى الحافظة.</string>
+    <string name="share_no_app">لم يتم العثور على تطبيق للمشاركة.</string>
+    <string name="share_from_huetaste">تمت المشاركة من HueTaste</string>
+    <string name="share_dish_places">أماكن تقدم هذا الطبق</string>
+    <string name="share_map_line">فتح في خرائط Google · %1$s</string>
+    <string name="share_price_line">السعر التقريبي · %1$s</string>
+    <string name="share_address_line">العنوان · %1$s</string>
+    <string name="share_phone_line">الهاتف · %1$s</string>
+    <string name="share_hours_title">ساعات العمل</string>
+    <string name="share_menu_title">الأطباق المميزة</string>
+</resources>

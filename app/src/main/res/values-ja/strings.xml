@@ -40,6 +40,8 @@
     <string name="home_suggested_weather">天気 %1$s &amp; 味覚に基づいて</string>
     <string name="home_suggested_taste">あなたの味に基づいて</string>
     <string name="home_suggested_guest">あなたのために特別な財産</string>
+    <string name="home_suggested_guest_title">フエの名物料理を探す</string>
+    <string name="home_suggestions_list_empty">現在、おすすめの料理はありません。</string>
     <string name="home_match_format">好みに%1$d%%一致</string>
     <string name="home_suggestions_empty">予算を変更するか、ノートを変更するか、</string>
     <string name="home_suggestions_error">まだ提案が出来ないので、また試してみてください。</string>
@@ -100,8 +102,7 @@
     <string name="review_start">料理の提案を始める。</string>
     <string name="dish_screen_title">食事の詳細</string>
     <string name="dish_share">共有</string>
-    <string name="dish_share_chooser">食べ物を共有する。</string>
-    <string name="dish_share_text">%1$s – %2$s</string>
+    <string name="dish_share_chooser">料理を共有</string>
     <string name="dish_hero_badge">特典 特典 #1</string>
     <string name="dish_tag_time">朝&amp;昼</string>
     <string name="dish_tag_spicy">温かいカエル</string>
@@ -282,8 +283,7 @@
     <string name="place_report_dish_not_in_place">選ばれた料理は、もう店のメニューに載っていません。</string>
     <string name="place_favorite_failed">好きなものを更新することはできません。</string>
     <string name="place_no_phone_app">電話アプリは見つかりません。</string>
-    <string name="place_share_chooser">食堂を共有する</string>
-    <string name="place_share_text">%1$s – %2$s</string>
+    <string name="place_share_chooser">お店を共有</string>
     <string name="splash_title_first">ハウ</string>
     <string name="splash_title_second">味わい</string>
     <string name="splash_slogan">各瞬間の実現を発見する。</string>
@@ -322,10 +322,6 @@
     <string name="register_strength_weak">弱い</string>
     <string name="register_strength_medium">平均</string>
     <string name="register_strength_strong">強力</string>
-    <string name="register_terms">私は%1$sと%2$sに同意します。</string>
-    <string name="register_terms_link">利用規約</string>
-    <string name="register_privacy_link">プライバシーポリシー</string>
-    <string name="register_terms_checkbox">条件に同意する。</string>
     <string name="register_submit">新規登録</string>
     <string name="register_submitting">口座を作成する...</string>
     <string name="register_have_account">口座はありますか?</string>
@@ -341,8 +337,6 @@
     <string name="auth_error_credentials">メールやパスワードが間違っている。</string>
     <string name="auth_error_network">ネットワークに接続できないので、再度チェックしてみてください。</string>
     <string name="auth_error_unknown">間違いが発生しましたので、後で試してみてください。</string>
-    <string name="auth_error_terms">条件に同意して、続ける必要があります。</string>
-    <string name="auth_coming_soon">スキルが目に近づく。</string>
     <string name="change_old_label">現在のパスワード</string>
     <string name="change_old_hint">使用されているパスワードを入力します。</string>
     <string name="change_submitting">交換...</string>

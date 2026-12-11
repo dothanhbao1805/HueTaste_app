@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_choose_app">앱 선택</string>
+    <string name="share_copy_text">텍스트 복사</string>
+    <string name="share_text_copied">클립보드에 복사했습니다.</string>
+    <string name="share_no_app">공유할 수 있는 앱이 없습니다.</string>
+    <string name="share_from_huetaste">HueTaste에서 공유</string>
+    <string name="share_dish_places">이 요리를 맛볼 수 있는 곳</string>
+    <string name="share_map_line">Google 지도에서 열기 · %1$s</string>
+    <string name="share_price_line">참고 가격 · %1$s</string>
+    <string name="share_address_line">주소 · %1$s</string>
+    <string name="share_phone_line">전화 · %1$s</string>
+    <string name="share_hours_title">영업시간</string>
+    <string name="share_menu_title">대표 메뉴</string>
+</resources>

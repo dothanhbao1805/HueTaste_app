@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_choose_app">App auswählen</string>
+    <string name="share_copy_text">Text kopieren</string>
+    <string name="share_text_copied">In die Zwischenablage kopiert.</string>
+    <string name="share_no_app">Keine App zum Teilen gefunden.</string>
+    <string name="share_from_huetaste">Über HueTaste geteilt</string>
+    <string name="share_dish_places">Wo du das Gericht probieren kannst</string>
+    <string name="share_map_line">In Google Maps öffnen · %1$s</string>
+    <string name="share_price_line">Ungefährer Preis · %1$s</string>
+    <string name="share_address_line">Adresse · %1$s</string>
+    <string name="share_phone_line">Telefon · %1$s</string>
+    <string name="share_hours_title">Öffnungszeiten</string>
+    <string name="share_menu_title">Empfohlene Gerichte</string>
+</resources>

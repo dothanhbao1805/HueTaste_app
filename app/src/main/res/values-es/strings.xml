@@ -40,6 +40,8 @@
     <string name="home_suggested_weather">Baseado en el tiempo %1$s y el sabor</string>
     <string name="home_suggested_taste">Basado en tu gusto.</string>
     <string name="home_suggested_guest">Un salario especial para ti.</string>
+    <string name="home_suggested_guest_title">Descubre las especialidades de Huế</string>
+    <string name="home_suggestions_list_empty">Por ahora no hay platos sugeridos.</string>
     <string name="home_match_format">%1$d %% afín a tus gustos</string>
     <string name="home_suggestions_empty">No hay nada adecuado, trate de cambiar el presupuesto o notas.</string>
     <string name="home_suggestions_error">No hay sugerencias, intenta de nuevo.</string>
@@ -100,8 +102,7 @@
     <string name="review_start">Comienza con la sugerencia.</string>
     <string name="dish_screen_title">Detalles de la comida</string>
     <string name="dish_share">Compartir</string>
-    <string name="dish_share_chooser">Compartir comida</string>
-    <string name="dish_share_text">%1$s – %2$s</string>
+    <string name="dish_share_chooser">Compartir plato</string>
     <string name="dish_hero_badge">La especialidad #1</string>
     <string name="dish_tag_time">El mañana y el mediodía</string>
     <string name="dish_tag_spicy">El calor de la caja</string>
@@ -282,8 +283,7 @@
     <string name="place_report_dish_not_in_place">El producto que ya no está en el menú de la tienda.</string>
     <string name="place_favorite_failed">No se puede actualizar su favorito.</string>
     <string name="place_no_phone_app">No se encuentra la aplicación de llamadas.</string>
-    <string name="place_share_chooser">Compartir la comida</string>
-    <string name="place_share_text">%1$s – %2$s</string>
+    <string name="place_share_chooser">Compartir lugar</string>
     <string name="splash_title_first">Hue</string>
     <string name="splash_title_second">Taste</string>
     <string name="splash_slogan">Descubra la verdadera ciudad en cada momento</string>
@@ -322,10 +322,6 @@
     <string name="register_strength_weak">debilidad</string>
     <string name="register_strength_medium">Mediana</string>
     <string name="register_strength_strong">fuertes</string>
-    <string name="register_terms">Estoy de acuerdo con %1$s y %2$s</string>
-    <string name="register_terms_link">Condiciones de uso</string>
-    <string name="register_privacy_link">Política de privacidad</string>
-    <string name="register_terms_checkbox">Acuerdo Condiciones</string>
     <string name="register_submit">Registrarse</string>
     <string name="register_submitting">Creando una cuenta...</string>
     <string name="register_have_account">¿Hay una cuenta?</string>
@@ -341,8 +337,6 @@
     <string name="auth_error_credentials">Email o contraseña incorrecta</string>
     <string name="auth_error_network">No se puede conectar a la red y luego probarlo.</string>
     <string name="auth_error_unknown">Se ha cometido un error, vuelve a probarlo.</string>
-    <string name="auth_error_terms">Usted debe aceptar las condiciones para continuar.</string>
-    <string name="auth_coming_soon">La habilidad se acerca a los ojos.</string>
     <string name="change_old_label">La contraseña actual</string>
     <string name="change_old_hint">Introduce la contraseña que se utiliza.</string>
     <string name="change_submitting">Se está cambiando...</string>

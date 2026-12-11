@@ -19,11 +19,12 @@ import com.base.common.base.LsActivity
 import com.base.common.extension.clicks
 import com.example.huetaste.R
 import com.example.huetaste.common.extension.clicksComingSoon
+import com.example.huetaste.common.extension.googleMapsShareUrl
 import com.example.huetaste.common.extension.loadWithShimmer
 import com.example.huetaste.common.extension.openMap
 import com.example.huetaste.common.extension.startDishDetailActivity
 import com.example.huetaste.common.extension.startPlaceDetailActivity
-import com.example.huetaste.common.extension.startShareText
+import com.example.huetaste.common.ui.SharePreviewSheet
 import com.example.huetaste.common.ui.gallery.GalleryPagerAdapter
 import com.example.huetaste.common.ui.gallery.ImageViewerDialog
 import com.example.huetaste.databinding.ActivityDishDetailBinding
@@ -72,6 +73,7 @@ import java.util.Locale
         WindowCompat.setDecorFitsSystemWindows(window, false)
         binding.backButton.clicks { handleBackPressed() }
         binding.shareButton.clicks { shareDish() }
+        binding.shareButton.isEnabled = false
         binding.retryButton.clicks { viewModel.load() }
         // These entries have no destination yet; they still give the standard ripple and press animation.
         listOf(binding.placeMenuButton, binding.writeReviewButton, binding.aiChatButton).forEach { it.clicksComingSoon() }
@@ -97,6 +99,7 @@ import java.util.Locale
     }
 
     private fun render(state: DishDetailUiState) {
+        binding.shareButton.isEnabled = state is DishDetailUiState.Content
         binding.stateOverlay.isVisible = state is DishDetailUiState.Loading || state is DishDetailUiState.Error
         binding.loadingIndicator.isVisible = state is DishDetailUiState.Loading
         binding.retryButton.isVisible = state is DishDetailUiState.Error
@@ -295,13 +298,37 @@ import java.util.Locale
     }
 
     private fun shareDish() {
-        val dish = content
-        val text = if (dish != null) {
-            listOfNotNull(dish.name, dish.description?.takeIf { it.isNotBlank() }).joinToString(" – ")
-        } else {
-            getString(R.string.dish_share_text, getString(R.string.dish_name), getString(R.string.dish_story_tip))
-        }
-        startShareText(text, getString(R.string.dish_share_chooser))
+        val dish = content ?: return
+        val places = dish.places.asSequence()
+            .map { it.place }
+            .filter { it.name.isNotBlank() }
+            .distinctBy { it.id }
+            .take(2)
+            .toList()
+        val text = buildList {
+            add(dish.name)
+            formatPrice(dish.priceFrom, dish.priceTo)?.let { add(getString(R.string.share_price_line, it)) }
+            dish.description?.trim()?.takeIf { it.isNotEmpty() }?.let { description ->
+                val summary = description.replace(SHARE_WHITESPACE, " ")
+                val shortened = if (summary.length <= SHARE_DESCRIPTION_LIMIT) {
+                    summary
+                } else {
+                    summary.take(SHARE_DESCRIPTION_LIMIT).trimEnd { it.isWhitespace() || it.isHighSurrogate() } + "…"
+                }
+                add(shortened)
+            }
+            if (places.isNotEmpty()) {
+                add("")
+                add(getString(R.string.share_dish_places))
+                for (place in places) {
+                    add(listOfNotNull(place.name, place.address?.trim()?.takeIf { it.isNotEmpty() }).joinToString(" · "))
+                    place.googleMapsShareUrl()?.let { add(getString(R.string.share_map_line, it)) }
+                }
+            }
+            add("")
+            add(getString(R.string.share_from_huetaste))
+        }.joinToString("\n")
+        SharePreviewSheet.show(supportFragmentManager, getString(R.string.dish_share_chooser), text)
     }
 
     override fun onDestroy() {
@@ -322,6 +349,8 @@ import java.util.Locale
         private const val KEY_FAVORITE = "dish_favorite"
         private const val KEY_HAS_OWN_FAVORITE = "dish_has_own_favorite"
         private const val KEY_HERO_PAGE = "dish_hero_page"
+        private const val SHARE_DESCRIPTION_LIMIT = 240
+        private val SHARE_WHITESPACE = Regex("\\s+")
 
         /** Opens the sample dish shown by the static context suggestion screen. */
         fun newIntent(context: Context): Intent = Intent(context, DishDetailActivity::class.java)

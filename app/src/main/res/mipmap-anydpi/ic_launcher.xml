@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="@dimen/_48dp"
+        android:height="@dimen/_48dp"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="@color/hue_surface_lowest" />
+        </shape>
+    </item>
+    <item
+        android:width="@dimen/_34dp"
+        android:height="@dimen/_34dp"
+        android:drawable="@drawable/ic_logo"
+        android:gravity="center" />
+</layer-list>

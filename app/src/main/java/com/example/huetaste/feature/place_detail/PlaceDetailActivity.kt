@@ -17,11 +17,13 @@ import com.base.common.base.LsActivity
 import com.base.common.extension.clicks
 import com.base.common.extension.makeToast
 import com.example.huetaste.R
+import com.example.huetaste.common.extension.formatPriceRange
+import com.example.huetaste.common.extension.googleMapsShareUrl
 import com.example.huetaste.common.extension.loadWithShimmer
 import com.example.huetaste.common.extension.openMap
 import com.example.huetaste.common.extension.startDialer
 import com.example.huetaste.common.extension.startDishDetailActivity
-import com.example.huetaste.common.extension.startShareText
+import com.example.huetaste.common.ui.SharePreviewSheet
 import com.example.huetaste.common.ui.gallery.GalleryPagerAdapter
 import com.example.huetaste.common.ui.gallery.ImageViewerDialog
 import com.example.huetaste.databinding.ActivityPlaceDetailBinding
@@ -74,6 +76,7 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
         WindowCompat.setDecorFitsSystemWindows(window, false)
         binding.backButton.clicks { handleBackPressed() }
         binding.shareButton.clicks { sharePlace() }
+        binding.shareButton.isEnabled = false
         binding.retryButton.clicks { viewModel.load() }
 
         binding.headerFavoriteButton.clicks { viewModel.toggleFavorite() }
@@ -103,6 +106,7 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
     }
 
     private fun render(state: PlaceDetailUiState) {
+        binding.shareButton.isEnabled = state is PlaceDetailUiState.Content
         binding.stateOverlay.isVisible = state !is PlaceDetailUiState.Content
         binding.loadingIndicator.isVisible = state is PlaceDetailUiState.Loading
         binding.retryButton.isVisible = state is PlaceDetailUiState.Error
@@ -233,17 +237,18 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
 
     /** Price range from what the place charges, then its price level as repeated currency signs. */
     private fun showMeta(detail: PlaceDetail) {
-        val prices = detail.menu.mapNotNull { it.price }
-        val range = when {
-            prices.isEmpty() -> null
-            prices.min() == prices.max() -> getString(R.string.dish_price_value, priceFormat.format(prices.min()))
-            else -> getString(R.string.dish_price_range, priceFormat.format(prices.min()), priceFormat.format(prices.max()))
-        }
-        val level = detail.place.priceLevel?.takeIf { it > 0 }?.let { CURRENCY_SIGN.repeat(it.coerceAtMost(MAX_PRICE_LEVEL)) }
-        val parts = listOfNotNull(range, level)
+        val parts = listOfNotNull(menuPriceRange(detail), priceLevelLabel(detail))
         binding.placeMeta.isVisible = parts.isNotEmpty()
         binding.placeMeta.text = parts.joinToString(" • ")
     }
+
+    private fun menuPriceRange(detail: PlaceDetail): String? {
+        val prices = detail.menu.mapNotNull { it.price }
+        return formatPriceRange(prices.minOrNull(), prices.maxOrNull())
+    }
+
+    private fun priceLevelLabel(detail: PlaceDetail): String? =
+        detail.place.priceLevel?.takeIf { it > 0 }?.let { CURRENCY_SIGN.repeat(it.coerceAtMost(MAX_PRICE_LEVEL)) }
 
     private fun showMenu(detail: PlaceDetail) {
         binding.menuSection.isVisible = detail.menu.isNotEmpty()
@@ -339,8 +344,37 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
 
     private fun sharePlace() {
         val detail = currentPlace ?: return
-        val text = listOfNotNull(detail.place.name, detail.place.address?.takeIf { it.isNotBlank() }).joinToString(" – ")
-        startShareText(text, getString(R.string.place_share_chooser))
+        val place = detail.place
+        val hours = place.openingHours.map(String::trim).filter(String::isNotEmpty)
+        val featuredDishes = detail.menu
+            .filter { it.dish.name.isNotBlank() }
+            .sortedByDescending { it.isSignature }
+            .distinctBy { it.dish.id }
+            .take(3)
+        val text = buildList {
+            add(place.name)
+            place.address?.trim()?.takeIf { it.isNotEmpty() }?.let { add(getString(R.string.share_address_line, it)) }
+            detail.phone?.trim()?.takeIf { it.isNotEmpty() }?.let { add(getString(R.string.share_phone_line, it)) }
+            val price = menuPriceRange(detail) ?: priceLevelLabel(detail)
+            price?.let { add(getString(R.string.share_price_line, it)) }
+            if (hours.isNotEmpty()) {
+                add("")
+                add(getString(R.string.share_hours_title))
+                addAll(hours.map { getString(R.string.place_hours_bullet, it) })
+            }
+            if (featuredDishes.isNotEmpty()) {
+                add("")
+                add(getString(R.string.share_menu_title))
+                addAll(featuredDishes.map { "• ${it.dish.name}" })
+            }
+            place.googleMapsShareUrl()?.let {
+                add("")
+                add(getString(R.string.share_map_line, it))
+            }
+            add("")
+            add(getString(R.string.share_from_huetaste))
+        }.joinToString("\n")
+        SharePreviewSheet.show(supportFragmentManager, getString(R.string.place_share_chooser), text)
     }
 
     private fun colorList(color: Int) = ColorStateList.valueOf(ContextCompat.getColor(this, color))

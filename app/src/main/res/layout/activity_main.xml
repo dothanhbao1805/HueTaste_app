@@ -103,4 +103,14 @@
 
     </com.base.common.widget.LsLinearView>
 
+    <com.base.common.widget.LsFrameView
+        android:id="@+id/homeSuggestionsContainer"
+        android:layout_width="@dimen/_0dp"
+        android:layout_height="@dimen/_0dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="@id/statusBar"
+        app:layout_constraintBottom_toTopOf="@id/navigationBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
 </com.base.common.widget.LsConstraintView>

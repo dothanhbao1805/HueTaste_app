@@ -40,6 +40,8 @@
     <string name="home_suggested_weather">Based on the %1$s weather and your tastes</string>
     <string name="home_suggested_taste">Based on your tastes</string>
     <string name="home_suggested_guest">Huế specialties for you</string>
+    <string name="home_suggested_guest_title">Explore Huế specialties</string>
+    <string name="home_suggestions_list_empty">There are no suggested dishes right now.</string>
     <string name="home_match_format">%1$d%% taste match</string>
     <string name="home_suggestions_empty">No matching dishes. Try changing your budget or notes.</string>
     <string name="home_suggestions_error">Couldn’t load suggestions. Try again.</string>
@@ -100,8 +102,7 @@
     <string name="review_start">Start with the suggestion.</string>
     <string name="dish_screen_title">Details of food.</string>
     <string name="dish_share">Share</string>
-    <string name="dish_share_chooser">Sharing the food.</string>
-    <string name="dish_share_text">%1$s – %2$s</string>
+    <string name="dish_share_chooser">Share dish</string>
     <string name="dish_hero_badge">The Specialist #1</string>
     <string name="dish_tag_time">Morning and afternoon</string>
     <string name="dish_tag_spicy">The warm cage.</string>
@@ -282,8 +283,7 @@
     <string name="place_report_dish_not_in_place">There is a selected meal no longer in the menu of the bar.</string>
     <string name="place_favorite_failed">Not updated favorite item.</string>
     <string name="place_no_phone_app">No app calls were found.</string>
-    <string name="place_share_chooser">Sharing the dining room.</string>
-    <string name="place_share_text">%1$s – %2$s</string>
+    <string name="place_share_chooser">Share place</string>
     <string name="splash_title_first">Hue</string>
     <string name="splash_title_second">Taste</string>
     <string name="splash_slogan">Explore the real city in every moment.</string>
@@ -322,10 +322,6 @@
     <string name="register_strength_weak">Weak</string>
     <string name="register_strength_medium">Medium</string>
     <string name="register_strength_strong">Strong</string>
-    <string name="register_terms">I agree to the %1$s and %2$s</string>
-    <string name="register_terms_link">Terms of use</string>
-    <string name="register_privacy_link">Privacy policy</string>
-    <string name="register_terms_checkbox">Accept the terms</string>
     <string name="register_submit">Sign up</string>
     <string name="register_submitting">Creating your account…</string>
     <string name="register_have_account">Already have an account?</string>
@@ -341,8 +337,6 @@
     <string name="auth_error_credentials">Email or password is wrong.</string>
     <string name="auth_error_network">You can’t connect to the server. check the network and try it again.</string>
     <string name="auth_error_unknown">There is a mistake, try it again later.</string>
-    <string name="auth_error_terms">You need to agree to the terms to continue.</string>
-    <string name="auth_coming_soon">The ability is coming to the eye.</string>
     <string name="change_old_label">The current password.</string>
     <string name="change_old_hint">Enter the password that is being used.</string>
     <string name="change_submitting">is changing...</string>

@@ -141,6 +141,8 @@ class HomeViewModel @Inject constructor(
 
     private var dishesJob: Job? = null
     private var dishesLanguage: String? = null
+    private var favoritesJob: Job? = null
+    private val pendingFavoriteIds = mutableSetOf<String>()
     private var locationJob: Job? = null
     private var placesJob: Job? = null
 
@@ -254,14 +256,18 @@ class HomeViewModel @Inject constructor(
 
     /** Applied at once and undone if the backend refuses. */
     fun toggleFavorite(dishId: String) {
-        val favorite = dishId !in _uiState.value.favoriteIds
-        setFavoriteShown(dishId, favorite)
+        if (!_uiState.value.isSignedIn || !pendingFavoriteIds.add(dishId)) return
         viewModelScope.launch {
+            favoritesJob?.join()
+            val favorite = dishId !in _uiState.value.favoriteIds
+            setFavoriteShown(dishId, favorite)
             try {
                 setDishFavorite(dishId, favorite)
             } catch (e: AppError) {
                 setFavoriteShown(dishId, !favorite)
                 _events.send(HomeEvent.FavoriteFailed)
+            } finally {
+                pendingFavoriteIds.remove(dishId)
             }
         }
     }
@@ -307,7 +313,7 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun loadFavorites() {
-        viewModelScope.launch {
+        favoritesJob = viewModelScope.launch {
             try {
                 val ids = getFavoriteIds()
                 _uiState.update { it.copy(favoriteIds = ids) }

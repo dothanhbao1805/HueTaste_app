@@ -10,9 +10,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.base.common.base.LsFragment
 import com.base.common.extension.clicks
+import com.base.common.extension.hideKeyboard
 import com.base.common.extension.makeToast
 import com.example.huetaste.R
-import com.example.huetaste.common.extension.clicksComingSoon
 import com.example.huetaste.common.extension.startDishDetailActivity
 import com.example.huetaste.common.extension.startLoginActivity
 import com.example.huetaste.common.extension.startPlaceDetailActivity
@@ -39,7 +39,7 @@ import kotlin.math.roundToInt
 /** The greeting, suggested dishes and places come from the backend; the places follow the device's location. */
 @AndroidEntryPoint
 class HomeFragment : LsFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
-    private val viewModel by lazy { ViewModelProvider(this)[HomeViewModel::class.java] }
+    private val viewModel by lazy { ViewModelProvider(requireActivity())[HomeViewModel::class.java] }
 
     private val dishAdapter = HomeDishAdapter(
         onDishClick = { item -> requireActivity().startDishDetailActivity(item.dish.id) },
@@ -74,8 +74,11 @@ class HomeFragment : LsFragment<FragmentHomeBinding>(FragmentHomeBinding::inflat
             locationAccess.onAreaClicked(viewModel.uiState.value.location) { viewModel.refreshLocation() }
         }
 
-        // "Xem tất cả" has no destination yet; it still gives the standard ripple and press animation.
-        binding.seeAllDishes.clicksComingSoon()
+        binding.seeAllDishes.clicks {
+            binding.notesInput.clearFocus()
+            hideKeyboard()
+            (requireActivity() as MainActivity).showHomeSuggestions()
+        }
         bindNotificationBell(binding.header)
         bindProfileAvatar(binding.header)
 
@@ -101,7 +104,7 @@ class HomeFragment : LsFragment<FragmentHomeBinding>(FragmentHomeBinding::inflat
         binding.header.showArea(state.location, R.string.home_location_subtitle)
         showGreeting(state.user, dayPart)
         showContext(state.context, dayPart)
-        showSubtitle(state)
+        binding.suggestedSubtitle.text = state.suggestionsSubtitle(requireContext())
         showDishes(state)
         showPlaces(state)
 
@@ -132,15 +135,6 @@ class HomeFragment : LsFragment<FragmentHomeBinding>(FragmentHomeBinding::inflat
                 append(SEPARATOR)
                 append(getString(R.string.home_context_weather, temperature, weather))
             }
-        }
-    }
-
-    private fun showSubtitle(state: HomeUiState) {
-        val weather = weatherText(state.context?.weather)
-        binding.suggestedSubtitle.text = when {
-            !state.isSignedIn -> getString(R.string.home_suggested_guest)
-            weather != null -> getString(R.string.home_suggested_weather, weather)
-            else -> getString(R.string.home_suggested_taste)
         }
     }
 

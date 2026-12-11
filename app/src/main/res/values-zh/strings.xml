@@ -40,6 +40,8 @@
     <string name="home_suggested_weather">基于天气 %1$s &amp; 口味</string>
     <string name="home_suggested_taste">根据你的口味。</string>
     <string name="home_suggested_guest">特殊的房价为你</string>
+    <string name="home_suggested_guest_title">探索顺化特色美食</string>
+    <string name="home_suggestions_list_empty">暂无推荐菜品。</string>
     <string name="home_match_format">口味匹配度 %1$d%%</string>
     <string name="home_suggestions_empty">没什么好吃的,请尝试换预算或笔记。</string>
     <string name="home_suggestions_error">没收到推荐,再试吧。</string>
@@ -100,8 +102,7 @@
     <string name="review_start">开始推荐食物</string>
     <string name="dish_screen_title">食物的细节</string>
     <string name="dish_share">分享</string>
-    <string name="dish_share_chooser">分享食物</string>
-    <string name="dish_share_text">%1$s – %2$s</string>
+    <string name="dish_share_chooser">分享菜品</string>
     <string name="dish_hero_badge">特征 特征 #1</string>
     <string name="dish_tag_time">早晨和午餐</string>
     <string name="dish_tag_spicy">温暖的口味</string>
@@ -282,8 +283,7 @@
     <string name="place_report_dish_not_in_place">选择的菜单已经不在餐厅的菜单上。</string>
     <string name="place_favorite_failed">没有更新我最喜欢的内容。</string>
     <string name="place_no_phone_app">没有找到电话应用程序。</string>
-    <string name="place_share_chooser">分享餐厅</string>
-    <string name="place_share_text">%1$s – %2$s</string>
+    <string name="place_share_chooser">分享地点</string>
     <string name="splash_title_first">胡</string>
     <string name="splash_title_second">味道</string>
     <string name="splash_slogan">探索每刻的美食</string>
@@ -322,10 +322,6 @@
     <string name="register_strength_weak">弱点</string>
     <string name="register_strength_medium">平均</string>
     <string name="register_strength_strong">强大</string>
-    <string name="register_terms">我同意%1$s和%2$s</string>
-    <string name="register_terms_link">使用条款</string>
-    <string name="register_privacy_link">隐私政策</string>
-    <string name="register_terms_checkbox">同意条款</string>
     <string name="register_submit">注册</string>
     <string name="register_submitting">正在创建账户......</string>
     <string name="register_have_account">有账户吗?</string>
@@ -341,8 +337,6 @@
     <string name="auth_error_credentials">电子邮件或密码不正确</string>
     <string name="auth_error_network">无法连接到服务器,检查网,然后再试一次。</string>
     <string name="auth_error_unknown">错了,再试一次。</string>
-    <string name="auth_error_terms">你必须同意条款,以便继续。</string>
-    <string name="auth_coming_soon">才华即将出现</string>
     <string name="change_old_label">现行密码</string>
     <string name="change_old_hint">输入正在使用的密码</string>
     <string name="change_submitting">正在交换......</string>

@@ -12,7 +12,10 @@ import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.isInvisible
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
+import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -21,6 +24,7 @@ import com.base.common.base.LsActivity
 import com.base.common.base.LsPageAdapter
 import com.base.common.widget.scale.PushDownAnim
 import com.base.common.extension.clicks
+import com.example.huetaste.R
 import com.example.huetaste.common.extension.scrollFocusedIntoView
 import com.example.huetaste.common.extension.startAiChatActivity
 import com.example.huetaste.common.extension.startLoginActivity
@@ -28,6 +32,7 @@ import com.example.huetaste.databinding.ActivityMainBinding
 import com.example.huetaste.domain.model.AuthState
 import com.example.huetaste.domain.usecase.ClaimNotificationPromptUseCase
 import com.example.huetaste.domain.usecase.GetAuthStateUseCase
+import com.example.huetaste.feature.home.HomeSuggestionsFragment
 import com.example.huetaste.feature.notifications.NotificationScheduler
 import com.example.huetaste.feature.search.SearchFragment
 import dagger.hilt.android.AndroidEntryPoint
@@ -46,6 +51,9 @@ class MainActivity : LsActivity<ActivityMainBinding>(ActivityMainBinding::inflat
         override fun onPageSelected(position: Int) {
             selectMenuItem(position)
         }
+    }
+    private val suggestionsBackStackListener = FragmentManager.OnBackStackChangedListener {
+        updateSuggestionsVisibility(supportFragmentManager.findFragmentByTag(HOME_SUGGESTIONS)?.isAdded == true)
     }
 
     override fun viewCreated() {
@@ -75,7 +83,37 @@ class MainActivity : LsActivity<ActivityMainBinding>(ActivityMainBinding::inflat
         // The AI assistant is its own Activity, not a tab.
         binding.centerAiButton.clicks { startAiChatActivity() }
         selectMenuItem(binding.viewPager.currentItem)
+        supportFragmentManager.addOnBackStackChangedListener(suggestionsBackStackListener)
+        suggestionsBackStackListener.onBackStackChanged()
         returnToLoginWhenSessionEnds()
+    }
+
+    fun showHomeSuggestions() {
+        if (binding.homeSuggestionsContainer.isVisible || supportFragmentManager.isStateSaved) return
+        supportFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .add(R.id.homeSuggestionsContainer, HomeSuggestionsFragment(), HOME_SUGGESTIONS)
+            .addToBackStack(HOME_SUGGESTIONS)
+            .commit()
+        updateSuggestionsVisibility(true)
+    }
+
+    override fun handleBackPressed() {
+        if (binding.homeSuggestionsContainer.isVisible) closeHomeSuggestions()
+        else super.handleBackPressed()
+    }
+
+    private fun closeHomeSuggestions() {
+        if (binding.homeSuggestionsContainer.isVisible && !supportFragmentManager.isStateSaved) {
+            supportFragmentManager.popBackStack(HOME_SUGGESTIONS, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        }
+    }
+
+    private fun updateSuggestionsVisibility(show: Boolean) = with(binding) {
+        homeSuggestionsContainer.isVisible = show
+        viewPager.isInvisible = show
+        bottomBar.isInvisible = show
+        centerAiButton.isInvisible = show
     }
 
     override fun onKeyboardHeightChanged(keyboardHeight: Int) {
@@ -125,6 +163,7 @@ class MainActivity : LsActivity<ActivityMainBinding>(ActivityMainBinding::inflat
 
     /** Shows [tab] as if its bottom bar item was tapped, for screens that lead to another tab. */
     fun selectTab(tab: MainTab) {
+        closeHomeSuggestions()
         binding.bottomNavigation.selectedItemId = tab.menuItemId
     }
 
@@ -157,6 +196,7 @@ class MainActivity : LsActivity<ActivityMainBinding>(ActivityMainBinding::inflat
     }
 
     override fun onDestroy() {
+        supportFragmentManager.removeOnBackStackChangedListener(suggestionsBackStackListener)
         binding.bottomNavigation.setOnItemSelectedListener(null)
         binding.viewPager.unregisterOnPageChangeCallback(pageCallback)
         super.onDestroy()
@@ -173,5 +213,6 @@ class MainActivity : LsActivity<ActivityMainBinding>(ActivityMainBinding::inflat
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
 
         private const val EXTRA_TAB = "tab"
+        private const val HOME_SUGGESTIONS = "home_suggestions"
     }
 }

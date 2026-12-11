@@ -47,6 +47,8 @@
     <string name="home_suggested_weather">Dựa trên thời tiết %1$s &amp; khẩu vị</string>
     <string name="home_suggested_taste">Dựa trên khẩu vị của bạn</string>
     <string name="home_suggested_guest">Đặc sản Huế dành cho bạn</string>
+    <string name="home_suggested_guest_title">Khám phá đặc sản Huế</string>
+    <string name="home_suggestions_list_empty">Hiện chưa có món gợi ý.</string>
     <string name="home_match_format">%1$d%% hợp vị</string>
     <string name="home_suggestions_empty">Chưa có món phù hợp, bạn thử đổi ngân sách hoặc ghi chú nhé</string>
     <string name="home_suggestions_error">Chưa tải được món gợi ý, bạn thử lại nhé</string>
@@ -121,7 +123,6 @@
     <string name="dish_screen_title">Chi tiết món ăn</string>
     <string name="dish_share">Chia sẻ</string>
     <string name="dish_share_chooser">Chia sẻ món ăn</string>
-    <string name="dish_share_text">%1$s – %2$s</string>
     <string name="dish_hero_badge">Đặc sản Cố Đô #1</string>
     <string name="dish_tag_time">Sáng &amp; Trưa</string>
     <string name="dish_tag_spicy">Vị cay nồng ấm</string>
@@ -314,8 +315,7 @@
     <string name="place_report_dish_not_in_place">Có món đã chọn không còn trong thực đơn của quán.</string>
     <string name="place_favorite_failed">Không cập nhật được mục yêu thích.</string>
     <string name="place_no_phone_app">Không tìm thấy ứng dụng gọi điện.</string>
-    <string name="place_share_chooser">Chia sẻ quán ăn</string>
-    <string name="place_share_text">%1$s – %2$s</string>
+    <string name="place_share_chooser">Chia sẻ địa điểm</string>
 
     <!-- Splash -->
     <string name="splash_title_first">Hue</string>
@@ -360,10 +360,6 @@
     <string name="register_strength_weak">Yếu</string>
     <string name="register_strength_medium">Trung bình</string>
     <string name="register_strength_strong">Mạnh</string>
-    <string name="register_terms">Tôi đồng ý với %1$s và %2$s</string>
-    <string name="register_terms_link">Điều khoản sử dụng</string>
-    <string name="register_privacy_link">Chính sách bảo mật</string>
-    <string name="register_terms_checkbox">Đồng ý điều khoản</string>
     <string name="register_submit">Đăng ký</string>
     <string name="register_submitting">Đang tạo tài khoản…</string>
     <string name="register_have_account">Đã có tài khoản?</string>
@@ -381,8 +377,6 @@
     <string name="auth_error_credentials">Email hoặc mật khẩu không đúng</string>
     <string name="auth_error_network">Không thể kết nối tới máy chủ. Kiểm tra mạng rồi thử lại.</string>
     <string name="auth_error_unknown">Có lỗi xảy ra. Hãy thử lại sau.</string>
-    <string name="auth_error_terms">Bạn cần đồng ý với điều khoản để tiếp tục.</string>
-    <string name="auth_coming_soon">Tính năng sắp ra mắt</string>
 
     <string name="change_old_label">Mật khẩu hiện tại</string>
     <string name="change_old_hint">Nhập mật khẩu đang dùng</string>

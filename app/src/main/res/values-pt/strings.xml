@@ -40,6 +40,8 @@
     <string name="home_suggested_weather">Baseado no tempo %1$s &amp; sabor</string>
     <string name="home_suggested_taste">Com base no seu gosto.</string>
     <string name="home_suggested_guest">A propriedade especial para você.</string>
+    <string name="home_suggested_guest_title">Descubra as especialidades de Huế</string>
+    <string name="home_suggestions_list_empty">Não há pratos sugeridos no momento.</string>
     <string name="home_match_format">%1$d%% compatível com o seu gosto</string>
     <string name="home_suggestions_empty">Não há nada de bom, você pode mudar o orçamento ou notas.</string>
     <string name="home_suggestions_error">Não há sugestões, tente novamente.</string>
@@ -100,8 +102,7 @@
     <string name="review_start">Comece a sugerir.</string>
     <string name="dish_screen_title">Detalhes da comida</string>
     <string name="dish_share">Compartilhar</string>
-    <string name="dish_share_chooser">Compartilhe a comida</string>
-    <string name="dish_share_text">%1$s – %2$s</string>
+    <string name="dish_share_chooser">Compartilhar prato</string>
     <string name="dish_hero_badge">Apresentação de Dados #1</string>
     <string name="dish_tag_time">manhã e meio-dia</string>
     <string name="dish_tag_spicy">O Cadeia Quente</string>
@@ -282,8 +283,7 @@
     <string name="place_report_dish_not_in_place">O que já foi escolhido não está mais no menu do restaurante.</string>
     <string name="place_favorite_failed">Não há atualizações favoritas.</string>
     <string name="place_no_phone_app">Não encontramos aplicativos de chamada.</string>
-    <string name="place_share_chooser">Compartilhe a refeição</string>
-    <string name="place_share_text">%1$s – %2$s</string>
+    <string name="place_share_chooser">Compartilhar local</string>
     <string name="splash_title_first">Hue</string>
     <string name="splash_title_second">Taste</string>
     <string name="splash_slogan">Descubra a cidade de um momento em um momento.</string>
@@ -322,10 +322,6 @@
     <string name="register_strength_weak">fraco</string>
     <string name="register_strength_medium">média</string>
     <string name="register_strength_strong">forte</string>
-    <string name="register_terms">Eu concordo com %1$s e %2$s</string>
-    <string name="register_terms_link">Termos de uso</string>
-    <string name="register_privacy_link">Política de privacidade</string>
-    <string name="register_terms_checkbox">Concordo com a condição</string>
     <string name="register_submit">Cadastrar-se</string>
     <string name="register_submitting">Criando uma conta...</string>
     <string name="register_have_account">Tem uma conta?</string>
@@ -341,8 +337,6 @@
     <string name="auth_error_credentials">Email ou senha incorrecta</string>
     <string name="auth_error_network">Não se pode conectar ao servidor. Verifique a rede e tente novamente.</string>
     <string name="auth_error_unknown">Erro ocorre, tente novamente depois.</string>
-    <string name="auth_error_terms">Você precisa aceitar a condição para continuar.</string>
-    <string name="auth_coming_soon">A habilidade está à frente.</string>
     <string name="change_old_label">Password atual</string>
     <string name="change_old_hint">Introduza a senha que está sendo usada.</string>
     <string name="change_submitting">Estamos trocando...</string>

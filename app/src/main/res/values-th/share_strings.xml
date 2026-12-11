@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_choose_app">เลือกแอป</string>
+    <string name="share_copy_text">คัดลอกข้อความ</string>
+    <string name="share_text_copied">คัดลอกข้อความแล้ว</string>
+    <string name="share_no_app">ไม่พบแอปสำหรับแชร์</string>
+    <string name="share_from_huetaste">แชร์จาก HueTaste</string>
+    <string name="share_dish_places">ร้านที่มีเมนูนี้</string>
+    <string name="share_map_line">เปิดใน Google Maps · %1$s</string>
+    <string name="share_price_line">ราคาโดยประมาณ · %1$s</string>
+    <string name="share_address_line">ที่อยู่ · %1$s</string>
+    <string name="share_phone_line">โทรศัพท์ · %1$s</string>
+    <string name="share_hours_title">เวลาเปิดทำการ</string>
+    <string name="share_menu_title">เมนูแนะนำ</string>
+</resources>

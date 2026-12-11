@@ -2,11 +2,8 @@ package com.example.huetaste.feature.auth
 
 import android.content.Context
 import android.os.Build
-import android.os.Bundle
-import android.view.View
 import android.view.inputmethod.EditorInfo
 import androidx.activity.viewModels
-import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
@@ -16,7 +13,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.base.common.base.LsActivity
 import com.base.common.extension.clicks
-import com.base.common.extension.makeLinks
 import com.base.common.extension.makeToast
 import com.example.huetaste.R
 import com.example.huetaste.common.extension.startMainActivity
@@ -30,15 +26,7 @@ import kotlinx.coroutines.launch
 class RegisterActivity : LsActivity<ActivityRegisterBinding>(ActivityRegisterBinding::inflate) {
     private val viewModel: RegisterViewModel by viewModels()
 
-    private var termsAccepted = false
-
     private val strengthBars get() = listOf(binding.strengthBar1, binding.strengthBar2, binding.strengthBar3)
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        termsAccepted = savedInstanceState?.getBoolean(KEY_TERMS) ?: false
-        // viewCreated() runs inside LsActivity.onCreate, so restored state must be read first.
-        super.onCreate(savedInstanceState)
-    }
 
     override fun viewCreated() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -63,12 +51,6 @@ class RegisterActivity : LsActivity<ActivityRegisterBinding>(ActivityRegisterBin
             if (actionId == EditorInfo.IME_ACTION_DONE) submit().let { true } else false
         }
 
-        showTerms()
-        binding.termsBox.clicks {
-            termsAccepted = !termsAccepted
-            binding.termsCheckbox.isSelected = termsAccepted
-        }
-
         binding.submitButton.clicks { submit() }
         binding.loginLink.clicks { handleBackPressed() }
 
@@ -81,24 +63,12 @@ class RegisterActivity : LsActivity<ActivityRegisterBinding>(ActivityRegisterBin
     }
 
     private fun submit() {
-        if (!termsAccepted) makeToast(R.string.auth_error_terms)
         viewModel.submit(
             name = binding.nameInput.text?.toString().orEmpty(),
             email = binding.emailInput.text?.toString().orEmpty(),
             password = binding.passwordInput.text?.toString().orEmpty(),
             confirmation = binding.confirmInput.text?.toString().orEmpty(),
-            termsAccepted = termsAccepted,
         )
-    }
-
-    /** The terms and privacy policy have no page yet, so their links only say they are coming. */
-    private fun showTerms() {
-        binding.termsCheckbox.isSelected = termsAccepted
-        val terms = getString(R.string.register_terms_link)
-        val privacy = getString(R.string.register_privacy_link)
-        binding.termsText.text = getString(R.string.register_terms, terms, privacy)
-        val comingSoon = View.OnClickListener { makeToast(R.string.auth_coming_soon) }
-        binding.termsText.makeLinks(true, ContextCompat.getColor(this, R.color.hue_primary), terms to comingSoon, privacy to comingSoon)
     }
 
     private fun render(state: RegisterUiState) {
@@ -157,13 +127,7 @@ class RegisterActivity : LsActivity<ActivityRegisterBinding>(ActivityRegisterBin
         if (keyboardHeight > 0) binding.registerScroll.scrollToFocused(currentFocus)
     }
 
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        outState.putBoolean(KEY_TERMS, termsAccepted)
-    }
-
     companion object {
-        private const val KEY_TERMS = "register_terms_accepted"
         private const val LOADING_ALPHA = 0.8f
 
         fun newIntent(context: Context) = android.content.Intent(context, RegisterActivity::class.java)

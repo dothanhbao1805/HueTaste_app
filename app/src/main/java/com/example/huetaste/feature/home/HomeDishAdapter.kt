@@ -1,7 +1,10 @@
 package com.example.huetaste.feature.home
 
-import androidx.core.view.isInvisible
+import android.view.View
+import android.view.ViewGroup
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.DiffUtil
 import com.base.common.base.LsListAdapter
 import com.base.common.extension.clicks
@@ -10,11 +13,39 @@ import com.example.huetaste.common.extension.formatPriceRange
 import com.example.huetaste.common.extension.loadWithShimmer
 import com.example.huetaste.databinding.ItemHomeDishCardBinding
 
-/** The suggested dishes. Missing text only hides its own line, so every card keeps the same height. */
+/** Shows the same suggested dishes in the Home carousel and the full-width list. */
 class HomeDishAdapter(
     private val onDishClick: (HomeDishItem) -> Unit,
     private val onFavoriteClick: (HomeDishItem) -> Unit,
-) : LsListAdapter<HomeDishItem, ItemHomeDishCardBinding>(DiffCallback, ItemHomeDishCardBinding::inflate) {
+    private val fullWidth: Boolean = false,
+) : LsListAdapter<HomeDishItem, ItemHomeDishCardBinding>(
+    DiffCallback,
+    { inflater, parent, attach ->
+        ItemHomeDishCardBinding.inflate(inflater, parent, attach).apply {
+            if (fullWidth) {
+                root.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                    width = ViewGroup.LayoutParams.MATCH_PARENT
+                    marginEnd = 0
+                }
+                dishName.maxLines = 2
+                dishReason.maxLines = Int.MAX_VALUE
+                val resources = root.resources
+                val buttonSize = resources.getDimensionPixelSize(R.dimen._48dp)
+                val buttonPadding = resources.getDimensionPixelSize(R.dimen._12dp)
+                favoriteButton.updateLayoutParams {
+                    width = buttonSize
+                    height = buttonSize
+                }
+                favoriteButton.updatePadding(
+                    left = buttonPadding,
+                    top = buttonPadding,
+                    right = buttonPadding,
+                    bottom = buttonPadding,
+                )
+            }
+        }
+    },
+) {
 
     override fun bindItem(item: HomeDishItem, binding: ItemHomeDishCardBinding, position: Int) = with(binding) {
         val context = root.context
@@ -27,16 +58,22 @@ class HomeDishAdapter(
 
         favoriteButton.isVisible = item.canFavorite
         favoriteButton.isSelected = item.isFavorite
+        favoriteButton.contentDescription = if (item.isFavorite) {
+            context.getString(R.string.favorites_remove_cd, item.dish.name)
+        } else {
+            context.getString(R.string.home_add_favorite)
+        }
         favoriteButton.clicks { onFavoriteClick(item) }
 
-        categoryTag.isInvisible = item.categoryName == null
+        val missingTextVisibility = if (fullWidth) View.GONE else View.INVISIBLE
+        categoryTag.visibility = if (item.categoryName == null) missingTextVisibility else View.VISIBLE
         categoryTag.text = item.categoryName
         dishName.text = item.dish.name
-        dishReason.isInvisible = item.reason == null
+        dishReason.visibility = if (item.reason == null) missingTextVisibility else View.VISIBLE
         dishReason.text = item.reason
 
         val price = context.formatPriceRange(item.dish.priceFrom, item.dish.priceTo)
-        dishPrice.isInvisible = price == null
+        dishPrice.visibility = if (price == null) missingTextVisibility else View.VISIBLE
         dishPrice.text = price
 
         root.clicks { onDishClick(item) }

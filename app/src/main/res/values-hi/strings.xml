@@ -40,6 +40,8 @@
     <string name="home_suggested_weather">मौसम के आधार पर %1$s और स्वाद</string>
     <string name="home_suggested_taste">आपके स्वाद के आधार पर</string>
     <string name="home_suggested_guest">आपके लिए विशेषताएं</string>
+    <string name="home_suggested_guest_title">हुए के खास व्यंजन खोजें</string>
+    <string name="home_suggestions_list_empty">अभी सुझाए गए व्यंजन उपलब्ध नहीं हैं।</string>
     <string name="home_match_format">आपके स्वाद से %1$d%% मेल</string>
     <string name="home_suggestions_empty">कोई भी उपयुक्त भोजन नहीं है, आप बजट या नोट्स को बदलने की कोशिश करें</string>
     <string name="home_suggestions_error">कोई सुझाव नहीं मिला, फिर से कोशिश करें।</string>
@@ -100,8 +102,7 @@
     <string name="review_start">शुरू करें खाना पकाने की सलाह</string>
     <string name="dish_screen_title">भोजन के विवरण</string>
     <string name="dish_share">शेयर करें</string>
-    <string name="dish_share_chooser">भोजन साझा करें</string>
-    <string name="dish_share_text">%1$s – %2$s</string>
+    <string name="dish_share_chooser">व्यंजन शेयर करें</string>
     <string name="dish_hero_badge">विशेषताओं की संख्या #1</string>
     <string name="dish_tag_time">सुबह और दोपहर</string>
     <string name="dish_tag_spicy">गर्म कटोरे</string>
@@ -282,8 +283,7 @@
     <string name="place_report_dish_not_in_place">एक चुना गया भोजन अब मेनू में नहीं है।</string>
     <string name="place_favorite_failed">पसंदीदा विषयों को अपडेट नहीं किया गया है।</string>
     <string name="place_no_phone_app">कोई कॉल ऐप नहीं मिला।</string>
-    <string name="place_share_chooser">भोजन के साथ साझा करें</string>
-    <string name="place_share_text">%1$s – %2$s</string>
+    <string name="place_share_chooser">स्थान शेयर करें</string>
     <string name="splash_title_first">ह्यू</string>
     <string name="splash_title_second">स्वाद</string>
     <string name="splash_slogan">हर पल के लिए एक शानदार जगह का पता लगाएं।</string>
@@ -322,10 +322,6 @@
     <string name="register_strength_weak">कमजोर</string>
     <string name="register_strength_medium">औसत</string>
     <string name="register_strength_strong">मजबूत</string>
-    <string name="register_terms">मैं %1$s और %2$s से सहमत हूं</string>
-    <string name="register_terms_link">उपयोग की शर्तें</string>
-    <string name="register_privacy_link">निजता नीति</string>
-    <string name="register_terms_checkbox">शर्तों से सहमत</string>
     <string name="register_submit">साइन अप करें</string>
     <string name="register_submitting">एक खाता बना रहे हैं...</string>
     <string name="register_have_account">कोई खाता है?</string>
@@ -341,8 +337,6 @@
     <string name="auth_error_credentials">गलत ईमेल या पासवर्ड</string>
     <string name="auth_error_network">सर्वर से कनेक्ट नहीं किया जा सकता. नेटवर्क की जांच करें और फिर कोशिश करें.</string>
     <string name="auth_error_unknown">गलती हो गई है, फिर से कोशिश करें।</string>
-    <string name="auth_error_terms">आपको आगे बढ़ने के लिए शर्तों से सहमत होना चाहिए।</string>
-    <string name="auth_coming_soon">आंखों में आने वाली क्षमता</string>
     <string name="change_old_label">वर्तमान पासवर्ड</string>
     <string name="change_old_hint">पासवर्ड दर्ज करें जो उपयोग किया जाता है</string>
     <string name="change_submitting">बदले जा रहे हैं...</string>

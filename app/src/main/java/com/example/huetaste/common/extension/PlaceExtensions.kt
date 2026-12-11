@@ -52,3 +52,21 @@ fun Context.openMap(place: Place) {
         makeToast(R.string.dish_no_map_app)
     }
 }
+
+/** A public Maps link the recipient can open in a browser or a map app. */
+fun Place.googleMapsShareUrl(): String? {
+    val lat = latitude
+    val lng = longitude
+    val query = if (lat != null && lng != null && lat in -90.0..90.0 && lng in -180.0..180.0) {
+        "$lat,$lng"
+    } else {
+        val streetAddress = address?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+        listOfNotNull(name.trim().takeIf { it.isNotEmpty() }, streetAddress).joinToString(", ")
+    }
+    return Uri.parse("https://www.google.com/maps/search/").buildUpon()
+        .appendQueryParameter("api", "1")
+        .appendQueryParameter("query", query)
+        .build()
+        .toString()
+        .takeIf { it.length <= 2048 }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_choose_app">Выбрать приложение</string>
+    <string name="share_copy_text">Копировать текст</string>
+    <string name="share_text_copied">Текст скопирован.</string>
+    <string name="share_no_app">Нет приложений для отправки.</string>
+    <string name="share_from_huetaste">Поделились через HueTaste</string>
+    <string name="share_dish_places">Где попробовать это блюдо</string>
+    <string name="share_map_line">Открыть в Google Картах · %1$s</string>
+    <string name="share_price_line">Примерная стоимость · %1$s</string>
+    <string name="share_address_line">Адрес · %1$s</string>
+    <string name="share_phone_line">Телефон · %1$s</string>
+    <string name="share_hours_title">Часы работы</string>
+    <string name="share_menu_title">Рекомендуемые блюда</string>
+</resources>

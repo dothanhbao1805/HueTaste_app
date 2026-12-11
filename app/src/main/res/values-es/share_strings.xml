@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_choose_app">Elegir aplicación</string>
+    <string name="share_copy_text">Copiar texto</string>
+    <string name="share_text_copied">Texto copiado.</string>
+    <string name="share_no_app">No se encontró ninguna aplicación para compartir.</string>
+    <string name="share_from_huetaste">Compartido desde HueTaste</string>
+    <string name="share_dish_places">Dónde probar este plato</string>
+    <string name="share_map_line">Abrir en Google Maps · %1$s</string>
+    <string name="share_price_line">Precio orientativo · %1$s</string>
+    <string name="share_address_line">Dirección · %1$s</string>
+    <string name="share_phone_line">Teléfono · %1$s</string>
+    <string name="share_hours_title">Horario</string>
+    <string name="share_menu_title">Platos destacados</string>
+</resources>

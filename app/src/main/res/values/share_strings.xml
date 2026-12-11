@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_choose_app">Chọn ứng dụng</string>
+    <string name="share_copy_text">Sao chép nội dung</string>
+    <string name="share_text_copied">Đã sao chép nội dung.</string>
+    <string name="share_no_app">Không tìm thấy ứng dụng chia sẻ.</string>
+    <string name="share_from_huetaste">Chia sẻ từ HueTaste</string>
+    <string name="share_dish_places">Quán có bán món này</string>
+    <string name="share_map_line">Mở trên Google Maps · %1$s</string>
+    <string name="share_price_line">Giá tham khảo · %1$s</string>
+    <string name="share_address_line">Địa chỉ · %1$s</string>
+    <string name="share_phone_line">Điện thoại · %1$s</string>
+    <string name="share_hours_title">Giờ mở cửa</string>
+    <string name="share_menu_title">Món nổi bật</string>
+</resources>
