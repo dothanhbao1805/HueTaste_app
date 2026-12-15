@@ -549,6 +549,7 @@
     </androidx.core.widget.NestedScrollView>
 
     <!-- 6. Floating Action Button: Quét món -->
+    <!--
     <com.base.common.widget.LsLinearView
         android:id="@+id/scanDishButton"
         android:foreground="@drawable/fg_ripple_pill"
@@ -585,5 +586,6 @@
             app:textFont="bold" />
 
     </com.base.common.widget.LsLinearView>
+    -->
 
 </com.base.common.widget.LsConstraintView>

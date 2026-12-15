@@ -42,5 +42,11 @@ class NotificationRepositoryImpl @Inject constructor(
         unread.filter { it.id in fresh }
     }
 
+    override suspend fun wasLunarNoticeShown(date: String): Boolean =
+        withContext(ioDispatcher) { shownStore.wasLunarNoticeShown(date) }
+
+    override suspend fun markLunarNoticeShown(date: String) =
+        withContext(ioDispatcher) { shownStore.markLunarNoticeShown(date) }
+
     override suspend fun claimPermissionPrompt(): Boolean = withContext(ioDispatcher) { shownStore.claimPermissionPrompt() }
 }

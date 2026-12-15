@@ -30,7 +30,14 @@ class ShownNotificationStore @Inject constructor(@ApplicationContext context: Co
         first
     }
 
+    fun wasLunarNoticeShown(date: String) = preferences.getString(KEY_LUNAR_DATE, null) == date
+
+    fun markLunarNoticeShown(date: String) {
+        preferences.edit().putString(KEY_LUNAR_DATE, date).apply()
+    }
+
     private companion object {
+        const val KEY_LUNAR_DATE = "lunar_notice_date"
         const val FILE_NAME = "shown_notifications"
         const val KEY_PROMPT_CLAIMED = "permission_prompt_claimed"
         const val KEY_IDS = "ids"

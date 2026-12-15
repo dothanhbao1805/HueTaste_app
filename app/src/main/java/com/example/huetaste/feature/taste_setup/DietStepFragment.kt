@@ -34,7 +34,13 @@ class DietStepFragment : LsFragment<FragmentTasteDietBinding>(FragmentTasteDietB
             selected = state.selectedDietIds.isEmpty(),
         )
         val diets = state.diets.map { diet ->
-            TasteOption(diet.id, diet.name, diet.description, R.drawable.ic_eco, diet.id in state.selectedDietIds)
+            TasteOption(
+                key = diet.id,
+                title = if (diet.isVegetarian) getString(R.string.diet_vegetarian) else diet.name,
+                subtitle = if (diet.isVegetarian) getString(R.string.diet_vegetarian_hint) else diet.description,
+                icon = R.drawable.ic_eco,
+                selected = diet.id in state.selectedDietIds,
+            )
         }
         binding.dietList.bindOptions(listOf(normal) + diets) { option ->
             if (option.key == NORMAL_KEY) viewModel.selectNormalDiet() else viewModel.toggleDiet(option.key)

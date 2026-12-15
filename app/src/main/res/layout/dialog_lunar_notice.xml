@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.base.common.widget.LsConstraintView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/_20dp"
+    android:paddingVertical="@dimen/_12dp">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="@dimen/_0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_lunar_paper"
+        android:clipToOutline="true"
+        android:scrollbars="none"
+        app:layout_constrainedHeight="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="@dimen/_336dp">
+
+        <com.base.common.widget.LsLinearView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <com.base.common.widget.LsImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/illustration_lunar_hue" />
+
+            <com.base.common.widget.LsTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12dp"
+                android:letterSpacing="0.14"
+                android:text="@string/lunar_kicker"
+                android:textColor="@color/lunar_gold"
+                android:textSize="@dimen/text_12sp"
+                app:textFont="bold" />
+
+            <com.base.common.widget.LsTextView
+                android:id="@+id/title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_16dp"
+                android:layout_marginTop="@dimen/_6dp"
+                android:gravity="center"
+                android:textColor="@color/lunar_ink"
+                android:textSize="@dimen/text_24sp"
+                app:textFont="bold" />
+
+            <com.base.common.widget.LsTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_24dp"
+                android:layout_marginTop="@dimen/_8dp"
+                android:gravity="center"
+                android:lineSpacingExtra="@dimen/_4dp"
+                android:text="@string/lunar_description"
+                android:textColor="@color/lunar_text"
+                android:textSize="@dimen/text_14sp"
+                app:textFont="regular" />
+
+            <com.base.common.widget.LsTextView
+                android:id="@+id/confirmButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_22dp"
+                android:layout_marginTop="@dimen/_20dp"
+                android:layout_marginBottom="@dimen/_22dp"
+                android:background="@drawable/bg_shape_pill"
+                android:backgroundTint="@color/lunar_ink"
+                android:foreground="@drawable/fg_ripple_pill"
+                android:gravity="center"
+                android:minHeight="@dimen/_52dp"
+                android:paddingHorizontal="@dimen/_16dp"
+                android:paddingVertical="@dimen/_12dp"
+                android:text="@string/lunar_confirm"
+                android:textColor="@color/lunar_paper"
+                android:textSize="@dimen/text_16sp"
+                app:textFont="semi" />
+        </com.base.common.widget.LsLinearView>
+    </androidx.core.widget.NestedScrollView>
+</com.base.common.widget.LsConstraintView>

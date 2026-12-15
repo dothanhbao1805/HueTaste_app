@@ -75,7 +75,7 @@ class SuggestionReviewActivity : LsActivity<ActivitySuggestionReviewBinding>(Act
 
         rowTaste.rowSubtitle.text = shortList(profile.tastes) ?: getString(R.string.taste_summary_none)
         rowDiet.rowSubtitle.text = profile.diets.joinToString(", ").ifEmpty { getString(R.string.taste_diet_normal) }
-        rowNeed.rowSubtitle.text = needsSummary(profile.needs)
+        rowNeed.rowSubtitle.text = needsSummary(profile.needs, profile.vegetarianToday)
     }
 
     private fun showArgs(args: SuggestionArgs) = with(binding) {
@@ -103,10 +103,12 @@ class SuggestionReviewActivity : LsActivity<ActivitySuggestionReviewBinding>(Act
     }
 
     /** "Trưa, Tối · 30k – 60k · Tránh 2 nguyên liệu". The budget, note and ingredients are the same for every meal. */
-    private fun needsSummary(needs: List<DailyNeed>): String {
-        if (needs.isEmpty()) return getString(R.string.review_needs_none)
+    private fun needsSummary(needs: List<DailyNeed>, vegetarian: Boolean): String {
+        val diet = getString(R.string.diet_today).takeIf { vegetarian }
+        if (needs.isEmpty()) return diet ?: getString(R.string.review_needs_none)
         val first = needs.first()
         return listOfNotNull(
+            diet,
             needs.joinToString(", ") { getString(it.meal.shortLabel) },
             first.budget?.let { getString(it.label) },
             first.avoidIngredientIds.size.takeIf { it > 0 }?.let { getString(R.string.review_needs_avoid, it) },

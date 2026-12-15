@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="@dimen/_320dp"
+    android:height="@dimen/_160dp"
+    android:viewportWidth="320"
+    android:viewportHeight="160">
+    <!-- Dusk over the Perfume River -->
+    <path android:pathData="M0,0H320V160H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="0" android:startY="0" android:endX="0" android:endY="124"
+                android:startColor="#123F46" android:centerColor="#48847B" android:endColor="#F1C17C" />
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#15FFE5A4" android:pathData="M116,53a48,48 0,1 0,96 0a48,48 0,1 0,-96 0M126,53a38,38 0,1 0,76 0a38,38 0,1 0,-76 0" />
+    <path android:fillColor="#FFF1C3" android:pathData="M135,53a29,29 0,1 0,58 0a29,29 0,1 0,-58 0" />
+    <path android:fillColor="#FFDA91" android:pathData="M48,23l1,4 4,1 -4,1 -1,4 -1,-4 -4,-1 4,-1Z M221,19l1,5 4,1 -4,1 -1,5 -1,-5 -4,-1 4,-1Z M274,42l1,3 3,1 -3,1 -1,3 -1,-3 -3,-1 3,-1Z M109,34h2v2h-2Z M65,13h2v2h-2Z M289,20h2v2h-2Z M203,44h2v2h-2Z M25,46h2v2h-2Z M126,14h2v2h-2Z" />
+    <path android:fillColor="#80FFE6B1" android:pathData="M98,59Q103,55 111,56Q118,47 127,55Q135,54 142,58H158Q161,60 155,60H97Z M171,72Q176,69 189,69Q196,61 206,68Q214,67 222,71L247,72Z M222,50Q227,48 237,48Q245,40 252,47L269,50Z" />
+    <path android:fillColor="#60877A" android:pathData="M0,73Q43,57 94,86Q122,69 145,82Q161,94 184,84Q202,73 219,78Q247,55 270,62Q300,74 320,61V110H0Z" />
+    <path android:fillColor="#366D63" android:pathData="M0,67Q40,55 85,87Q114,79 137,93Q163,101 201,91Q227,81 240,87Q281,60 320,70V112H0Z" />
+    <!-- Seven-storey tower -->
+    <path android:fillColor="#D19A5A" android:pathData="M73,45L87,45L93,98H67Z" />
+    <path android:fillColor="#184847" android:pathData="M80,26L82,37Q86,42 91,41L88,44H72L69,41Q74,42 78,37Z M73,45H87L92,49L89,51H71L68,49Z M72,52H88L93,56L90,58H70L67,56Z M71,59H89L94,63L91,65H69L66,63Z M70,66H90L95,70L92,72H68L65,70Z M69,73H91L97,77L93,79H67L63,77Z M68,80H92L99,85L94,87H66L61,85Z M67,88H93V99H67Z" />
+    <path android:fillColor="#FFE3A0" android:pathData="M79,46h2v3h-2Z M79,53h2v3h-2Z M78,60h4v3h-4Z M78,67h4v3h-4Z M78,74h4v3h-4Z M78,81h4v4h-4Z M77,96V91Q80,87 83,91V96Z" />
+    <path android:fillColor="#174541" android:pathData="M0,72Q12,58 28,78Q40,70 45,80Q58,75 59,91L88,95Q101,80 112,94Q123,91 144,103H0Z M320,73Q306,66 294,81Q279,80 271,92Q255,86 240,99L199,104H320Z" />
+    <path android:pathData="M0,102Q126,98 188,102T320,99V160H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="0" android:startY="101" android:endX="0" android:endY="160"
+                android:startColor="#77A899" android:centerColor="#B8CEAC" android:endColor="@color/lunar_paper" />
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FFE5A0" android:pathData="M139,103H193L182,105H148Z M150,107H181L176,109H140Z M156,111H188L175,113H147Z M134,116H172L167,118H142Z M159,121H184L176,123H155Z M139,128H170L163,130H144Z M163,134H183L176,135H156Z" />
+    <path android:fillColor="#39796C" android:pathData="M5,106H78L63,108H0Z M245,105H320V108Z M24,117H113L85,119Z M183,126H225L196,128Z M20,134H74L57,136Z" />
+    <path android:fillColor="#163F3D" android:pathData="M179,113Q200,117 223,112L215,118H188Z M191,114Q194,103 201,106Q206,107 208,114H205Q200,102 194,114Z M211,110L213,103L215,110V115H210Z M209,105L213,101L217,105Z" />
+    <!-- Lotus on the near bank -->
+    <path android:fillColor="#538E73" android:pathData="M0,122Q34,94 64,132L31,130L62,138Q28,156 0,139Z M320,108Q288,101 272,131L297,126L275,136Q303,146 320,135Z M171,147Q203,125 241,145L215,146L233,151Q203,158 171,147Z" />
+    <path android:fillColor="#1D6256" android:pathData="M320,132Q293,121 249,144L285,143L261,148Q293,162 320,145Z M38,143Q70,119 112,141L76,141L100,146Q70,155 38,143Z" />
+    <group android:translateX="250" android:translateY="144">
+        <path android:fillColor="#D87562" android:pathData="M0,0Q-28,0 -39,-19Q-11,-21 0,-4Q12,-23 39,-19Q26,0 0,0Z" />
+        <path android:fillColor="#FFA384" android:pathData="M0,-1Q-25,-10 -25,-33Q-4,-27 0,-8Q5,-28 25,-33Q24,-7 0,-1Z" />
+        <path android:fillColor="#FFE1B3" android:pathData="M0,-4Q-18,-23 0,-43Q18,-23 0,-4Z" />
+        <path android:fillColor="#FFC394" android:pathData="M0,0Q-20,-3 -29,-23Q-8,-21 0,-6Q9,-22 29,-23Q20,-3 0,0Z" />
+        <path android:fillColor="#FFF0CB" android:pathData="M0,0Q-13,-12 0,-27Q13,-12 0,0Z" />
+    </group>
+    <path android:fillColor="#F19A79" android:pathData="M46,130Q31,122 39,103Q57,112 46,130Z" />
+    <path android:fillColor="#FFE2B0" android:pathData="M46,130Q33,120 39,103Q47,112 46,130Z" />
+    <path android:pathData="M0,128H320V160H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="0" android:startY="128" android:endX="0" android:endY="159"
+                android:startColor="#00FFFAEF" android:endColor="@color/lunar_paper" />
+        </aapt:attr>
+    </path>
+</vector>

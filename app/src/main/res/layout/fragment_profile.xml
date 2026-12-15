@@ -275,6 +275,7 @@
                     android:clipToOutline="true"
                     android:orientation="vertical">
 
+                    <!--
                     <include
                         android:id="@+id/rowScanHistory"
                         layout="@layout/item_profile_row" />
@@ -284,6 +285,7 @@
                         android:layout_height="@dimen/_1dp"
                         android:layout_marginHorizontal="@dimen/_16dp"
                         android:background="@color/hue_surface_container_high" />
+                    -->
 
                     <include
                         android:id="@+id/rowReports"

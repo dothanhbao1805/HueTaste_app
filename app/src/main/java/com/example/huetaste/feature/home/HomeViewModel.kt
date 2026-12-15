@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.base.data.Prefs
 import com.example.huetaste.common.extension.appLanguageCode
 import com.example.huetaste.common.navigation.SuggestionArgs
+import com.example.huetaste.domain.model.DeviceDay
 import com.example.huetaste.domain.model.AppError
 import com.example.huetaste.domain.model.AuthState
 import com.example.huetaste.domain.model.DeviceArea
@@ -140,6 +141,9 @@ class HomeViewModel @Inject constructor(
     val events = _events.receiveAsFlow()
 
     private var dishesJob: Job? = null
+    private var loadedDietRevision = 0L
+    private var loadedDay: String? = null
+
     private var dishesLanguage: String? = null
     private var favoritesJob: Job? = null
     private val pendingFavoriteIds = mutableSetOf<String>()
@@ -173,7 +177,9 @@ class HomeViewModel @Inject constructor(
 
     /** A session starts with a new ViewModel, or when the app comes back after being away for a long while. */
     fun onScreenStarted() {
-        if (dishesLanguage != null && dishesLanguage != prefs.appLanguageCode()) loadDishes()
+        val dietChanged = _uiState.value.isSignedIn &&
+            (loadedDietRevision != getSuggestions.dietRevision || loadedDay != DeviceDay.today().isoDate)
+        if (dishesLanguage != null && (dishesLanguage != prefs.appLanguageCode() || dietChanged)) loadDishes()
         if (locatedAt != 0L && SystemClock.elapsedRealtime() - locatedAt >= SESSION_GAP_MS) loadLocation()
     }
 
@@ -280,6 +286,10 @@ class HomeViewModel @Inject constructor(
 
     private fun loadDishes() {
         dishesJob?.cancel()
+        loadedDietRevision = getSuggestions.dietRevision
+        val today = DeviceDay.today().isoDate
+        if (today != loadedDay) _uiState.update { it.copy(context = null) }
+        loadedDay = today
         dishesLanguage = prefs.appLanguageCode()
         _uiState.update { it.copy(dishes = HomeDishesState.Loading) }
         dishesJob = viewModelScope.launch {

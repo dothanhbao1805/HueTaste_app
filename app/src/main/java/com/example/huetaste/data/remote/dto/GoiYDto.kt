@@ -2,6 +2,7 @@ package com.example.huetaste.data.remote.dto
 
 /** Field names mirror the backend `/goi-y` schemas. Null fields are left out of the request, so saved needs stay. */
 data class GoiYBody(
+    val ngayThietBi: String,
     val buaAn: String?,
     val nganSach: Int?,
     val ghiChu: String?,

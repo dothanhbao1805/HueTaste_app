@@ -27,6 +27,7 @@ data class SuggestionProfile(
     val tastes: List<String>,
     val diets: List<String>,
     val needs: List<DailyNeed>,
+    val vegetarianToday: Boolean,
 )
 
 data class SuggestionReviewUiState(
@@ -72,12 +73,14 @@ class SuggestionReviewViewModel @Inject constructor(
         val options = async { getOptions() }
         val tastes = async { getMyTastes() }
         val dietIds = async { getMyDietIds() }
+        val diet = async { getTodayNeeds.dailyDiet() }
         val needs = async { getTodayNeeds() }
         val tagNames = options.await().tags.associate { it.id to it.name }
         val dietNames = options.await().diets.associate { it.id to it.name }
         SuggestionProfile(
             tastes = tastes.await().sortedByDescending { it.level }.mapNotNull { tagNames[it.tagId] },
             diets = dietIds.await().mapNotNull { dietNames[it] },
+            vegetarianToday = diet.await().vegetarian,
             needs = needs.await().sortedBy { it.meal.ordinal },
         )
     }

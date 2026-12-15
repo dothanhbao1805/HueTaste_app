@@ -624,7 +624,14 @@
     <string name="discard_changes_stay">Stay on continue.</string>
     <string name="discard_changes_confirm">Leave the change.</string>
     <string name="diet_prefs_subtitle">We will suggest the best and most suitable for you.</string>
-    <string name="diet_prefs_info">The unsuitable dishes will be hidden or labeled warnings in the dishes and search results for the city’s delicious restaurant.</string>
+    <string name="diet_vegetarian">Vegetarian</string>
+    <string name="diet_vegetarian_hint">Only suggest vegetarian dishes</string>
+    <string name="diet_today">Vegetarian today</string>
+    <string name="diet_today_hint">Applies to every meal today.</string>
+    <string name="diet_today_profile">Enabled in Profile → Diet.</string>
+    <string name="diet_enabled">On</string>
+    <string name="diet_disabled">Off</string>
+    <string name="diet_prefs_info">HueTaste only suggests dishes that match all your selected diets.</string>
     <string name="diet_prefs_saved">have kept the diet.</string>
     <string name="daily_needs_kicker">Depending on the rhythm of eating.</string>
     <string name="daily_needs_title">How do you eat today?</string>
@@ -738,4 +745,10 @@
     <string name="search_radius_value">%1$d km</string>
     <string name="language_title">Language</string>
     <string name="language_confirm">Apply language</string>
+    <string name="lunar_special_day">A peaceful vegetarian day</string>
+    <string name="lunar_kicker">A NOTE FROM HUẾ</string>
+    <string name="lunar_first_day">A new lunar month</string>
+    <string name="lunar_full_moon">Today is the full moon</string>
+    <string name="lunar_description">HueTaste will give vegetarian dishes priority in your suggestions today. Have a peaceful day!</string>
+    <string name="lunar_confirm">Got it</string>
 </resources>

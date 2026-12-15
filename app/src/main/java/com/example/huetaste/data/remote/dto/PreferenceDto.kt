@@ -9,6 +9,9 @@ data class SoThichOutDto(
     val mucDo: Int?,
 )
 
+data class AnChayDto(val ngay: String, val anChay: Boolean, val theoHoSo: Boolean)
+data class AnChayBody(val ngay: String, val anChay: Boolean)
+
 data class CheDoAnOutDto(
     val idCheDoAn: String,
     val tenCheDo: String,

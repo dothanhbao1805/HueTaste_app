@@ -194,7 +194,7 @@
     <string name="dish_ai_chat">Trò chuyện</string>
     <string name="dish_bottom_label">Gợi ý thưởng thức</string>
     <string name="dish_bottom_title">Khám phá ngay</string>
-    <string name="dish_directions">Chỉ đường / Đặt bàn</string>
+    <string name="dish_directions">Chỉ đường</string>
 
     <!-- Scan -->
     <string name="scan_title">Quét món ăn</string>
@@ -684,7 +684,14 @@
 
     <!-- Diet preferences (edit from Profile) -->
     <string name="diet_prefs_subtitle">Chúng tôi sẽ gợi ý món chuẩn vị và phù hợp nhất với bạn.</string>
-    <string name="diet_prefs_info">Các món không phù hợp sẽ được ẩn hoặc gắn nhãn cảnh báo trong gợi ý món và kết quả tìm kiếm quán ngon cố đô.</string>
+    <string name="diet_vegetarian">Ăn chay</string>
+    <string name="diet_vegetarian_hint">Chỉ gợi ý các món chay</string>
+    <string name="diet_today">Ăn chay hôm nay</string>
+    <string name="diet_today_hint">Áp dụng cho tất cả các bữa hôm nay.</string>
+    <string name="diet_today_profile">Đã bật trong Cá nhân → Chế độ ăn.</string>
+    <string name="diet_enabled">Đã bật</string>
+    <string name="diet_disabled">Đã tắt</string>
+    <string name="diet_prefs_info">HueTaste chỉ gợi ý những món đáp ứng tất cả chế độ ăn bạn chọn.</string>
     <string name="diet_prefs_saved">Đã lưu chế độ ăn</string>
 
     <!-- Daily needs (edit from Profile) -->
@@ -821,4 +828,10 @@
     <string name="language_italian" translatable="false">Italiano</string>
     <string name="language_hindi" translatable="false">हिन्दी</string>
     <string name="language_arabic" translatable="false">العربية</string>
+    <string name="lunar_special_day">Một ngày chay an lành</string>
+    <string name="lunar_kicker">GỢI Ý TỪ HUẾ</string>
+    <string name="lunar_first_day">Hôm nay là mùng 1 âm lịch</string>
+    <string name="lunar_full_moon">Hôm nay là ngày rằm</string>
+    <string name="lunar_description">HueTaste sẽ ưu tiên gợi ý các món chay trong hôm nay. Chúc bạn một ngày an lành!</string>
+    <string name="lunar_confirm">Mình hiểu rồi</string>
 </resources>

@@ -7,11 +7,13 @@ import com.example.huetaste.data.mapper.toDomain
 import com.example.huetaste.data.mapper.toDomainOrNull
 import com.example.huetaste.data.remote.HueTasteApi
 import com.example.huetaste.data.remote.apiCall
+import com.example.huetaste.data.remote.dto.AnChayBody
 import com.example.huetaste.data.remote.dto.CapNhatCheDoAnBody
 import com.example.huetaste.data.remote.dto.CapNhatSoThichBody
 import com.example.huetaste.data.remote.dto.CheDoAnNguoiDungBody
 import com.example.huetaste.data.remote.dto.SoThichNguoiDungBody
 import com.example.huetaste.di.IoDispatcher
+import com.example.huetaste.domain.model.DailyDiet
 import com.example.huetaste.domain.model.DailyNeed
 import com.example.huetaste.domain.model.DietOption
 import com.example.huetaste.domain.model.Ingredient
@@ -21,6 +23,7 @@ import com.example.huetaste.domain.repository.PreferenceRepository
 import com.google.gson.Gson
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 
 class PreferenceRepositoryImpl @Inject constructor(
@@ -31,8 +34,21 @@ class PreferenceRepositoryImpl @Inject constructor(
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : PreferenceRepository {
 
+    private val revision = AtomicLong()
+    override val dietRevision get() = revision.get()
+
+    override suspend fun getDailyDiet(): DailyDiet = withContext(ioDispatcher) {
+        apiCall(gson) { api.getDailyDiet().let { DailyDiet(it.ngay, it.anChay, it.theoHoSo) } }
+    }
+
+    override suspend fun setDailyDiet(date: String, vegetarian: Boolean) = withContext(ioDispatcher) {
+        apiCall(gson) { api.setDailyDiet(AnChayBody(date, vegetarian)) }
+        revision.incrementAndGet()
+        Unit
+    }
+
     override suspend fun getDietOptions(): List<DietOption> = withContext(ioDispatcher) {
-        apiCall(gson) { api.getDietOptions().map { it.toDomain() } }
+        apiCall(gson) { api.getDietOptions().map { it.toDomain() }.sortedByDescending { it.isVegetarian } }
     }
 
     override suspend fun getTasteTags(): List<TasteTag> = withContext(ioDispatcher) {
@@ -49,6 +65,8 @@ class PreferenceRepositoryImpl @Inject constructor(
 
     override suspend fun saveMyDiets(dietIds: List<String>) = withContext(ioDispatcher) {
         apiCall(gson) { api.saveMyDiets(CapNhatCheDoAnBody(dietIds.map(::CheDoAnNguoiDungBody))) }
+        revision.incrementAndGet()
+        Unit
     }
 
     override suspend fun getMyTastes(): List<TastePreference> = withContext(ioDispatcher) {

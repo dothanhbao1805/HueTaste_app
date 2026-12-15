@@ -16,7 +16,7 @@ import com.example.huetaste.R
 import com.example.huetaste.common.extension.startDishDetailActivity
 import com.example.huetaste.common.extension.startLoginActivity
 import com.example.huetaste.common.extension.startPlaceDetailActivity
-import com.example.huetaste.common.extension.startScanActivity
+// import com.example.huetaste.common.extension.startScanActivity
 import com.example.huetaste.common.extension.startSuggestionReviewActivity
 import com.example.huetaste.common.extension.weatherText
 import com.example.huetaste.common.ui.LocationAccess
@@ -69,7 +69,7 @@ class HomeFragment : LsFragment<FragmentHomeBinding>(FragmentHomeBinding::inflat
         binding.suggestButton.clicks { suggest() }
         binding.homeDishesRetry.clicks { viewModel.retry() }
         binding.homePlacesRetry.clicks { viewModel.retryPlaces() }
-        binding.scanDishButton.clicks { requireContext().startScanActivity() }
+        // binding.scanDishButton.clicks { requireContext().startScanActivity() }
         binding.header.locationGroup.clicks {
             locationAccess.onAreaClicked(viewModel.uiState.value.location) { viewModel.refreshLocation() }
         }

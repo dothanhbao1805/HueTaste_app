@@ -51,7 +51,7 @@ class DailyNeedsActivity : LsActivity<ActivityDailyNeedsBinding>(ActivityDailyNe
         binding.clearButton.clicks { viewModel.clearAll() }
         binding.status.root.clicks { viewModel.load() }
         binding.noteNoSpicy.clicks { viewModel.appendToNote(getString(R.string.daily_needs_note_no_spicy)) }
-        binding.noteVegetarian.clicks { viewModel.appendToNote(getString(R.string.daily_needs_note_vegetarian)) }
+        binding.vegetarianRow.clicks { viewModel.toggleVegetarian() }
         budgetTiles.forEach { (budget, tile) ->
             tile.budgetLabel.setText(budget.label)
             tile.budgetHint.setText(budget.hint)
@@ -102,6 +102,16 @@ class DailyNeedsActivity : LsActivity<ActivityDailyNeedsBinding>(ActivityDailyNe
             TasteOption(meal.name, getString(meal.label), getString(meal.hint), meal.icon, meal in state.meals)
         }
         mealList.bindOptions(meals) { option -> viewModel.toggleMeal(MealType.valueOf(option.key)) }
+        val fromProfile = state.diet?.fromProfile == true
+        vegetarianRow.isEnabled = !fromProfile && !state.isSaving
+        vegetarianSwitch.isChecked = fromProfile || state.vegetarian
+        vegetarianSwitch.isEnabled = vegetarianRow.isEnabled
+        vegetarianHint.setText(if (fromProfile) R.string.diet_today_profile else R.string.diet_today_hint)
+        vegetarianRow.contentDescription = listOf(
+            getString(R.string.diet_today),
+            getString(if (vegetarianSwitch.isChecked) R.string.diet_enabled else R.string.diet_disabled),
+            vegetarianHint.text,
+        ).joinToString(", ")
         mealCount.text = getString(R.string.taste_meals_count, state.meals.size)
 
         budgetTiles.forEach { (budget, tile) ->

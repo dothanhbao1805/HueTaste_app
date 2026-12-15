@@ -21,7 +21,7 @@ import com.example.huetaste.common.extension.startEditProfileActivity
 import com.example.huetaste.common.extension.startLanguageActivity
 import com.example.huetaste.common.extension.startLoginActivity
 import com.example.huetaste.common.extension.startMyReportsActivity
-import com.example.huetaste.common.extension.startScanHistoryActivity
+// import com.example.huetaste.common.extension.startScanHistoryActivity
 import com.example.huetaste.common.extension.startTastePreferencesActivity
 import com.example.huetaste.common.ui.MainHeader
 import com.example.huetaste.databinding.FragmentProfileBinding
@@ -47,7 +47,7 @@ class ProfileFragment : LsFragment<FragmentProfileBinding>(FragmentProfileBindin
             bindRow(rowTaste, R.drawable.ic_restaurant, R.color.hue_primary_fixed, R.color.hue_primary, R.string.profile_taste_title, R.string.profile_taste_subtitle)
             bindRow(rowDiet, R.drawable.ic_eco, R.color.hue_secondary_fixed, R.color.hue_on_secondary_fixed, R.string.profile_diet_title, R.string.profile_diet_subtitle)
             bindRow(rowNeed, R.drawable.ic_tune, R.color.hue_tertiary_fixed, R.color.hue_tertiary, R.string.profile_need_title, R.string.profile_need_subtitle)
-            bindRow(rowScanHistory, R.drawable.ic_document_scanner, R.color.hue_surface_container, R.color.hue_on_surface_variant, R.string.profile_scan_history_title, R.string.profile_scan_history_subtitle)
+            // bindRow(rowScanHistory, R.drawable.ic_document_scanner, R.color.hue_surface_container, R.color.hue_on_surface_variant, R.string.profile_scan_history_title, R.string.profile_scan_history_subtitle)
             bindRow(rowReports, R.drawable.ic_flag, R.color.hue_surface_container, R.color.hue_on_surface_variant, R.string.profile_reports_title, R.string.profile_reports_subtitle)
             bindRow(rowPassword, R.drawable.ic_lock, R.color.hue_surface_container, R.color.hue_on_surface_variant, R.string.profile_password_title)
             bindRow(rowLogout, R.drawable.ic_logout, R.color.hue_error_container, R.color.hue_error, R.string.profile_logout_title)
@@ -61,7 +61,7 @@ class ProfileFragment : LsFragment<FragmentProfileBinding>(FragmentProfileBindin
             rowTaste.root.clicks(withAnim = false) { requireContext().startTastePreferencesActivity() }
             rowDiet.root.clicks(withAnim = false) { requireContext().startDietPreferencesActivity() }
             rowNeed.root.clicks(withAnim = false) { requireContext().startDailyNeedsActivity() }
-            rowScanHistory.root.clicks(withAnim = false) { requireContext().startScanHistoryActivity() }
+            // rowScanHistory.root.clicks(withAnim = false) { requireContext().startScanHistoryActivity() }
             rowReports.root.clicks(withAnim = false) { requireContext().startMyReportsActivity() }
             rowLogout.root.clicks(withAnim = false) { LogoutDialog.show(childFragmentManager) }
             rowLanguage.root.clicks(withAnim = false) { requireContext().startLanguageActivity() }

@@ -5,7 +5,11 @@ data class DietOption(
     val id: String,
     val name: String,
     val description: String?,
-)
+) {
+    val isVegetarian get() = name.equals("Ăn chay", ignoreCase = true)
+}
+
+data class DailyDiet(val date: String, val vegetarian: Boolean, val fromProfile: Boolean)
 
 enum class TasteTagType { FLAVOR, STYLE }
 

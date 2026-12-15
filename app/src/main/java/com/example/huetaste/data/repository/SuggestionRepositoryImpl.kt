@@ -5,6 +5,7 @@ import com.example.huetaste.data.remote.HueTasteApi
 import com.example.huetaste.data.remote.apiCall
 import com.example.huetaste.data.remote.dto.GoiYBody
 import com.example.huetaste.di.IoDispatcher
+import com.example.huetaste.domain.model.DeviceDay
 import com.example.huetaste.domain.model.SuggestionRequest
 import com.example.huetaste.domain.model.SuggestionResult
 import com.example.huetaste.domain.repository.SuggestionRepository
@@ -23,6 +24,7 @@ class SuggestionRepositoryImpl @Inject constructor(
         apiCall(gson) {
             api.getSuggestions(
                 GoiYBody(
+                    ngayThietBi = DeviceDay.today().isoDate,
                     buaAn = request.meal?.apiValue,
                     nganSach = request.budget,
                     ghiChu = request.note,

@@ -3,6 +3,8 @@ package com.example.huetaste.data.remote
 import com.example.huetaste.data.remote.dto.BaoAnhHongBody
 import com.example.huetaste.data.remote.dto.BaoCaoDto
 import com.example.huetaste.data.remote.dto.CapNhatThongTinBody
+import com.example.huetaste.data.remote.dto.AnChayBody
+import com.example.huetaste.data.remote.dto.AnChayDto
 import com.example.huetaste.data.remote.dto.CapNhatCheDoAnBody
 import com.example.huetaste.data.remote.dto.GuiBaoCaoBody
 import com.example.huetaste.data.remote.dto.TrangBaoCaoDto
@@ -153,6 +155,12 @@ interface HueTasteApi {
 
     @PUT("users/me/so-thich")
     suspend fun saveMyTastes(@Body body: CapNhatSoThichBody)
+
+    @GET("users/me/nhu-cau/an-chay")
+    suspend fun getDailyDiet(): AnChayDto
+
+    @PUT("users/me/nhu-cau/an-chay")
+    suspend fun setDailyDiet(@Body body: AnChayBody)
 
     @PUT("users/me/nhu-cau")
     suspend fun saveDailyNeed(@Body body: NhuCauBody)

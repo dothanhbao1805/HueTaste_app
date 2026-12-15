@@ -93,4 +93,8 @@
     <color name="hue_success">#0D6832</color>
     <color name="hue_success_container">#D1F4E0</color>
     <color name="hue_success_container_soft">#E6F7EE</color>
+    <color name="lunar_paper">#FFFAEF</color>
+    <color name="lunar_ink">#143F3B</color>
+    <color name="lunar_text">#405B53</color>
+    <color name="lunar_gold">#935117</color>
 </resources>

@@ -29,7 +29,9 @@ import com.example.huetaste.common.extension.scrollFocusedIntoView
 import com.example.huetaste.common.extension.startAiChatActivity
 import com.example.huetaste.common.extension.startLoginActivity
 import com.example.huetaste.databinding.ActivityMainBinding
+import com.example.huetaste.domain.model.DeviceDay
 import com.example.huetaste.domain.model.AuthState
+import com.example.huetaste.domain.usecase.LunarNoticeUseCase
 import com.example.huetaste.domain.usecase.ClaimNotificationPromptUseCase
 import com.example.huetaste.domain.usecase.GetAuthStateUseCase
 import com.example.huetaste.feature.home.HomeSuggestionsFragment
@@ -41,6 +43,7 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : LsActivity<ActivityMainBinding>(ActivityMainBinding::inflate) {
+    @Inject lateinit var lunarNotice: LunarNoticeUseCase
     @Inject lateinit var getAuthState: GetAuthStateUseCase
     @Inject lateinit var claimNotificationPrompt: ClaimNotificationPromptUseCase
 
@@ -86,6 +89,24 @@ class MainActivity : LsActivity<ActivityMainBinding>(ActivityMainBinding::inflat
         supportFragmentManager.addOnBackStackChangedListener(suggestionsBackStackListener)
         suggestionsBackStackListener.onBackStackChanged()
         returnToLoginWhenSessionEnds()
+        observeLunarNotice()
+    }
+
+    private fun observeLunarNotice() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                val today = DeviceDay.today()
+                val day = today.lunarDay
+                if (day != 1 && day != 15) return@repeatOnLifecycle
+                val manager = supportFragmentManager
+                if (manager.findFragmentByTag(LunarNoticeDialog.TAG) != null) return@repeatOnLifecycle
+                if (lunarNotice.wasShown(today.isoDate) || manager.isStateSaved || isFinishing) {
+                    return@repeatOnLifecycle
+                }
+                LunarNoticeDialog.create(day, today.isoDate).showNow(manager, LunarNoticeDialog.TAG)
+                lunarNotice.markShown(today.isoDate)
+            }
+        }
     }
 
     fun showHomeSuggestions() {

@@ -9,7 +9,10 @@ import com.example.huetaste.domain.model.PlaceSuggestion
 import com.example.huetaste.domain.model.SuggestionContext
 import com.example.huetaste.domain.model.SuggestionResult
 
-fun NguCanhDto.toDomain() = SuggestionContext(weather = thoiTiet, temperature = nhietDo)
+fun NguCanhDto.toDomain() = SuggestionContext(
+    weather = thoiTiet,
+    temperature = nhietDo,
+)
 
 fun MonGoiYDto.toDomain() = DishSuggestion(
     dish = monAn.toDomain(),

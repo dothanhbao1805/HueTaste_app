@@ -18,4 +18,7 @@ interface NotificationRepository {
 
     /** True only the first time it is called on this device. */
     suspend fun claimPermissionPrompt(): Boolean
+
+    suspend fun wasLunarNoticeShown(date: String): Boolean
+    suspend fun markLunarNoticeShown(date: String)
 }
