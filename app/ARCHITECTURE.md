@@ -110,7 +110,7 @@ The backend only answers signed-in users, so guests (and users whose session end
 
 ## Backend access
 
-`NetworkModule` builds one OkHttp/Retrofit client for the HueTaste FastAPI backend. Its base URL comes from `BuildConfig.API_BASE_URL`, read from `huetaste.apiBaseUrl` in the untracked `local.properties` and defaulting to `http://10.0.2.2:8000/api/v1/` (the emulator's host). Debug builds allow cleartext HTTP through `src/debug/AndroidManifest.xml`. `AuthInterceptor` adds the signed-in user's token (see Launch and sign-in). `apiCall` turns HTTP failures with the backend `{code, message}` body and I/O failures into the domain `AppError`; repositories run on the injected IO dispatcher.
+Both Retrofit clients use `BuildConfig.API_BASE_URL`. The `vps` flavor uses `https://huetaste.duckdns.org/api/v1/`. The debug-only `local` flavor has its own application ID suffix (`.local`), launcher label (HueTaste Local), and HTTP exception for `127.0.0.1`. Neither reads `huetaste.apiBaseUrl` from local.properties. Install `vpsDebug` and `localDebug` side by side. With FastAPI listening on the laptop's port 8000, authorize USB debugging and run `adb reverse tcp:8000 tcp:8000` after connecting the phone. Open `http://127.0.0.1:8000/health` on the phone to verify forwarding. Switch apps to change servers. Each app stores a separate session. `AuthInterceptor` adds the signed-in user's token (see Launch and sign-in). `apiCall` turns HTTP failures with the backend `{code, message}` body and I/O failures into the domain `AppError`; repositories run on the injected IO dispatcher.
 
 ## Scan screen
 

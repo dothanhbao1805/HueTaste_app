@@ -1,5 +1,3 @@
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.hilt)
@@ -22,13 +20,21 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
 
-        // Override per machine with huetaste.apiBaseUrl in local.properties; the default targets the emulator host.
-        val localProperties = Properties().apply {
-            rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+    flavorDimensions += "environment"
+    productFlavors {
+        create("vps") {
+            dimension = "environment"
+            buildConfigField("String", "API_BASE_URL", "\"https://huetaste.duckdns.org/api/v1/\"")
         }
-        val apiBaseUrl = localProperties.getProperty("huetaste.apiBaseUrl") ?: "http://10.0.2.2:8000/api/v1/"
-        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
+        create("local") {
+            dimension = "environment"
+            applicationIdSuffix = ".local"
+            versionNameSuffix = "-local"
+            // adb reverse tcp:8000 tcp:8000 forwards device loopback to the laptop.
+            buildConfigField("String", "API_BASE_URL", "\"http://127.0.0.1:8000/api/v1/\"")
+        }
     }
 
     buildTypes {
@@ -45,6 +51,12 @@ android {
     buildFeatures {
         viewBinding = true
         buildConfig = true
+    }
+}
+
+androidComponents {
+    beforeVariants(selector().withBuildType("release").withFlavor("environment" to "local")) {
+        it.enable = false
     }
 }
 
