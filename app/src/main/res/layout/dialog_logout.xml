@@ -12,7 +12,8 @@
         android:backgroundTint="@color/hue_surface_lowest"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="@dimen/_24dp">
+        android:paddingHorizontal="@dimen/_12dp"
+        android:paddingVertical="@dimen/_24dp">
 
         <com.base.common.widget.LsImageView
             android:layout_width="@dimen/_48dp"
@@ -28,6 +29,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_14dp"
+            android:layout_marginHorizontal="@dimen/_12dp"
             android:gravity="center"
             android:text="@string/profile_logout_dialog_title"
             android:textColor="@color/hue_on_surface"
@@ -38,6 +40,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_8dp"
+            android:layout_marginHorizontal="@dimen/_12dp"
             android:gravity="center"
             android:text="@string/profile_logout_dialog_message"
             android:textColor="@color/hue_on_surface_variant"
@@ -48,33 +51,44 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_24dp"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <com.base.common.widget.LsTextView
                 android:id="@+id/cancelButton"
                 android:layout_width="@dimen/_0dp"
-                android:layout_height="@dimen/_44dp"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@drawable/bg_dialog_cancel"
+                android:foreground="@drawable/fg_ripple_pill"
                 android:gravity="center"
+                android:maxLines="1"
+                android:minHeight="@dimen/_48dp"
                 android:paddingHorizontal="@dimen/_12dp"
+                android:paddingVertical="@dimen/_6dp"
                 android:text="@string/profile_logout_cancel"
                 android:textColor="@color/hue_primary"
                 android:textSize="@dimen/text_14sp"
+                app:autoSizeMaxTextSize="@dimen/text_14sp"
+                app:autoSizeMinTextSize="@dimen/text_10sp"
+                app:autoSizeTextType="uniform"
                 app:textFont="semi" />
 
             <com.base.common.widget.LsLinearView
                 android:id="@+id/confirmButton"
                 android:layout_width="@dimen/_0dp"
-                android:layout_height="@dimen/_44dp"
+                android:layout_height="match_parent"
                 android:layout_marginStart="@dimen/_10dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_shape_pill"
                 android:backgroundTint="@color/hue_error"
                 android:foreground="@drawable/fg_ripple_pill"
                 android:gravity="center"
+                android:minHeight="@dimen/_48dp"
                 android:orientation="horizontal"
-                android:paddingHorizontal="@dimen/_12dp">
+                android:paddingHorizontal="@dimen/_12dp"
+                android:paddingVertical="@dimen/_6dp">
 
                 <com.base.common.widget.LsImageView
                     android:layout_width="@dimen/_18dp"
@@ -87,9 +101,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_6dp"
+                    android:gravity="center"
+                    android:maxLines="1"
                     android:text="@string/profile_logout_confirm"
                     android:textColor="@color/hue_on_primary"
                     android:textSize="@dimen/text_14sp"
+                    app:autoSizeMaxTextSize="@dimen/text_14sp"
+                    app:autoSizeMinTextSize="@dimen/text_10sp"
+                    app:autoSizeTextType="uniform"
                     app:textFont="semi" />
 
             </com.base.common.widget.LsLinearView>

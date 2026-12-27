@@ -60,6 +60,23 @@ androidComponents {
     }
 }
 
+// Android Studio assembles the selected variant before deploying it.
+val sdkAdb = androidComponents.sdkComponents.adb
+val reverseLocalBackend = tasks.register<Exec>("reverseLocalBackend") {
+    description = "Forward the device's port 8000 to the local HueTaste backend."
+    commandLine(sdkAdb.get().asFile.absolutePath, "reverse", "tcp:8000", "tcp:8000")
+    isIgnoreExitValue = true
+    doLast {
+        if ((this as Exec).executionResult.get().exitValue != 0) {
+            logger.warn("HueTaste Local: adb reverse failed. Connect one authorized device or run adb -s <serial> reverse tcp:8000 tcp:8000.")
+        }
+    }
+}
+
+tasks.matching { it.name == "assembleLocalDebug" }.configureEach {
+    dependsOn(reverseLocalBackend)
+}
+
 dependencies {
     implementation(project(":base"))
     implementation(libs.androidx.activity.ktx)

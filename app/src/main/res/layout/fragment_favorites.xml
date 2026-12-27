@@ -327,7 +327,8 @@
                     android:id="@+id/collectionsSection"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:visibility="gone">
 
                     <com.base.common.widget.LsLinearView
                         android:layout_width="match_parent"
@@ -609,13 +610,25 @@
         </com.google.android.material.appbar.AppBarLayout>
 
         <com.base.common.widget.scroll.LsRecyclerView
-            android:id="@+id/favoritesList"
+            android:id="@+id/dishList"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:overScrollMode="ifContentScrolls"
             android:paddingTop="@dimen/_8dp"
             android:paddingBottom="@dimen/_16dp"
+            android:visibility="gone"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+        <com.base.common.widget.scroll.LsRecyclerView
+            android:id="@+id/placeList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="ifContentScrolls"
+            android:paddingTop="@dimen/_8dp"
+            android:paddingBottom="@dimen/_16dp"
+            android:visibility="gone"
             app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
         <!-- Keep states below the filters. NestedScrollView enables nested scrolling after initializing its helper. -->

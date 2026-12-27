@@ -1,14 +1,14 @@
 package com.example.huetaste.feature.favorites
 
 import android.content.ActivityNotFoundException
-import android.os.Parcelable
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
-import android.view.animation.DecelerateInterpolator
 import android.widget.PopupMenu
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.content.ContextCompat
+import androidx.core.view.doOnNextLayout
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Lifecycle
@@ -34,6 +34,7 @@ import com.example.huetaste.databinding.FragmentFavoritesBinding
 import com.example.huetaste.domain.model.AppError
 import com.example.huetaste.feature.main.MainActivity
 import com.example.huetaste.feature.main.MainTab
+import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
@@ -77,12 +78,7 @@ class FavoritesFragment : LsFragment<FragmentFavoritesBinding>(FragmentFavorites
     /** What the state button of the empty, no-result and error blocks does right now. */
     private var stateAction: (() -> Unit)? = null
 
-    /** The tab the list on screen is built for, so switching tabs swaps the layout manager only once. */
     private var shownTab: FavoritesTab? = null
-
-    /** Each tab keeps its own scroll position while the other one is shown. */
-    private val scrollStates = mutableMapOf<FavoritesTab, Parcelable?>()
-    private var pendingScrollState: Parcelable? = null
 
     private var removedSnackbar: Snackbar? = null
 
@@ -98,10 +94,23 @@ class FavoritesFragment : LsFragment<FragmentFavoritesBinding>(FragmentFavorites
             chipPlaceOpen.clicks { viewModel.selectPlaceFilter(PlaceFilter.OPEN_NOW) }
             sortButton.clicks { showSortMenu() }
             randomButton.clicks { viewModel.pickRandomDish() }
-            collectionList.adapter = collectionAdapter
-            // The cards are swapped wholesale on a tab change; the fade above replaces the per-item animations.
-            collectionList.itemAnimator = null
-            (favoritesList.itemAnimator as? SimpleItemAnimator)?.supportsChangeAnimations = false
+            if (SHOW_COLLECTIONS) {
+                collectionList.adapter = collectionAdapter
+                collectionList.itemAnimator = null
+            }
+            val gap = resources.getDimensionPixelSize(R.dimen._12dp)
+            dishList.apply {
+                layoutManager = GridLayoutManager(requireContext(), DISH_COLUMNS)
+                addItemDecoration(ListSpacingDecoration(DISH_COLUMNS, gap))
+                adapter = dishAdapter
+                (itemAnimator as? SimpleItemAnimator)?.supportsChangeAnimations = false
+            }
+            placeList.apply {
+                layoutManager = LinearLayoutManager(requireContext())
+                addItemDecoration(ListSpacingDecoration(1, gap))
+                adapter = placeAdapter
+                (itemAnimator as? SimpleItemAnimator)?.supportsChangeAnimations = false
+            }
             stateButton.clicks { stateAction?.invoke() }
             guestLoginButton.clicks { requireActivity().startLoginActivity() }
             searchClear.clicks { searchInput.setText("") }
@@ -135,7 +144,7 @@ class FavoritesFragment : LsFragment<FragmentFavoritesBinding>(FragmentFavorites
             withContext<Unit>(Dispatchers.Default) {
                 state.openCount
                 if (state.load == FavoritesLoad.Loaded) {
-                    state.collections
+                    if (SHOW_COLLECTIONS) state.collections
                     when (state.tab) {
                         FavoritesTab.DISHES -> state.dishItems
                         FavoritesTab.PLACES -> state.placeItems
@@ -152,8 +161,11 @@ class FavoritesFragment : LsFragment<FragmentFavoritesBinding>(FragmentFavorites
         if (isGuest) return
 
         val tabChanged = shownTab != null && shownTab != state.tab
-        showTab(state.tab)
-        if (tabChanged) fadeInTabContent()
+        if (tabChanged) {
+            val outgoing = if (shownTab == FavoritesTab.DISHES) binding.dishList else binding.placeList
+            outgoing.stopScroll()
+        }
+        shownTab = state.tab
         showHeader(state)
         showFilters(state)
         showCollections(state)
@@ -166,66 +178,41 @@ class FavoritesFragment : LsFragment<FragmentFavoritesBinding>(FragmentFavorites
             else -> state.placeItems.size
         }
         val hasList = shown > 0
-        if (!hasList && (!binding.stateContainer.isVisible || tabChanged)) {
+        if (hasList && tabChanged) {
+            keepTabRowPosition(state.tab)
+        } else if (!hasList && (!binding.stateContainer.isVisible || tabChanged)) {
             binding.favoritesAppBar.setExpanded(true, false)
             binding.stateContainer.scrollTo(0, 0)
         }
         binding.stateContainer.isVisible = !hasList
-        binding.favoritesList.isVisible = hasList
+        binding.dishList.isVisible = hasList && isDishes
+        binding.placeList.isVisible = hasList && !isDishes
         when {
             state.load == FavoritesLoad.Loading -> showLoading()
             state.load is FavoritesLoad.Error -> showError(state.load.error)
             total == 0 -> showEmpty(isDishes)
             shown == 0 -> showNoResult()
         }
-        val restore = Runnable {
-            if (hasList && shownTab == state.tab && binding.favoritesList.isVisible) {
-                pendingScrollState?.let { binding.favoritesList.layoutManager?.onRestoreInstanceState(it) }
-                pendingScrollState = null
-            }
-        }
         if (isDishes) {
-            dishAdapter.submitList(if (hasList) state.dishItems else emptyList(), restore)
+            dishAdapter.submitList(if (hasList) state.dishItems else emptyList())
         } else {
-            placeAdapter.submitList(if (hasList) state.placeItems else emptyList(), restore)
+            placeAdapter.submitList(if (hasList) state.placeItems else emptyList())
         }
     }
 
-    private fun showTab(tab: FavoritesTab) {
-        if (shownTab == tab) return
-        with(binding.favoritesList) {
-            if (isVisible && (adapter?.itemCount ?: 0) > 0) {
-                shownTab?.let { scrollStates[it] = layoutManager?.onSaveInstanceState() }
+    // The random card changes the height above the tabs. Anchor the row after the new header is measured.
+    private fun keepTabRowPosition(tab: FavoritesTab) = with(binding) {
+        val params = favoritesAppBar.layoutParams as CoordinatorLayout.LayoutParams
+        val behavior = params.behavior as? AppBarLayout.Behavior ?: return@with
+        val offset = behavior.topAndBottomOffset
+        if (offset == 0) return@with
+        val rowTop = offset + favoritesHeader.bottom
+        favoritesCoordinator.doOnNextLayout {
+            if (shownTab != tab || stateContainer.isVisible) return@doOnNextLayout
+            val target = (rowTop - favoritesHeader.bottom).coerceIn(-favoritesAppBar.totalScrollRange, 0)
+            if (behavior.setTopAndBottomOffset(target)) {
+                favoritesCoordinator.dispatchDependentViewsChanged(favoritesAppBar)
             }
-            adapter = null
-            while (itemDecorationCount > 0) removeItemDecorationAt(0)
-            val gap = resources.getDimensionPixelSize(R.dimen._12dp)
-            when (tab) {
-                FavoritesTab.DISHES -> {
-                    layoutManager = GridLayoutManager(requireContext(), DISH_COLUMNS)
-                    addItemDecoration(ListSpacingDecoration(DISH_COLUMNS, gap))
-                    adapter = dishAdapter
-                }
-                FavoritesTab.PLACES -> {
-                    layoutManager = LinearLayoutManager(requireContext())
-                    addItemDecoration(ListSpacingDecoration(1, gap))
-                    adapter = placeAdapter
-                }
-            }
-        }
-        pendingScrollState = scrollStates[tab]
-        shownTab = tab
-    }
-
-    /**
-     * Switching tabs rebuilds the collection cards and the list, so they fade in together instead of popping in
-     * one by one as their photos arrive.
-     */
-    private fun fadeInTabContent() = with(binding) {
-        listOf(collectionsSection, favoritesList, randomCard).forEach { view ->
-            view.animate().cancel()
-            view.alpha = 0f
-            view.animate().alpha(1f).setDuration(TAB_FADE_MS).setInterpolator(DecelerateInterpolator()).start()
         }
     }
 
@@ -258,6 +245,7 @@ class FavoritesFragment : LsFragment<FragmentFavoritesBinding>(FragmentFavorites
     private fun showCollections(state: FavoritesUiState) = with(binding) {
         val loaded = state.load == FavoritesLoad.Loaded
         randomCard.isVisible = loaded && state.tab == FavoritesTab.DISHES && state.dishes.isNotEmpty()
+        if (!SHOW_COLLECTIONS) return@with
         val collections = if (loaded) state.collections else emptyList()
         collectionsSection.isVisible = collections.isNotEmpty()
         collectionAdapter.submitList(collections)
@@ -365,15 +353,16 @@ class FavoritesFragment : LsFragment<FragmentFavoritesBinding>(FragmentFavorites
     override fun onDestroyView() {
         removedSnackbar?.dismiss()
         removedSnackbar = null
-        binding.favoritesList.adapter = null
+        binding.dishList.adapter = null
+        binding.placeList.adapter = null
         binding.collectionList.adapter = null
         shownTab = null
-        pendingScrollState = null
         super.onDestroyView()
     }
 
     private companion object {
+        // Temporarily disabled to isolate stalls when switching tabs.
+        const val SHOW_COLLECTIONS = false
         const val DISH_COLUMNS = 2
-        const val TAB_FADE_MS = 220L
     }
 }
