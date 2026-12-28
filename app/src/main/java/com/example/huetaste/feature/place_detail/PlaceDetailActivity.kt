@@ -285,7 +285,7 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
         item.menuDishSignature.isVisible = menuItem.isSignature
         item.menuDishDescription.isVisible = !dish.description.isNullOrBlank()
         item.menuDishDescription.text = dish.description
-        val price = menuItem.price ?: dish.priceFrom
+        val price = menuItem.price
         item.menuDishPrice.isVisible = price != null
         item.menuDishPrice.text = price?.let { getString(R.string.dish_price_value, priceFormat.format(it)) }
         item.root.clicks { startDishDetailActivity(dish.id) }
