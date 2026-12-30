@@ -221,7 +221,6 @@
     <string name="place_closed_now">تم إغلاق</string>
     <string name="place_hours_bullet">• %1$s</string>
     <string name="place_hours_today">اليوم: %1$s</string>
-    <string name="place_rating_count">( %1$d تقييم)</string>
     <string name="place_call_now">اتصل على الفور</string>
     <string name="place_directions">الاتجاهات</string>
     <string name="place_menu_title">قائمة مخصصة</string>
@@ -229,10 +228,10 @@
     <string name="place_map_title">موقع الخريطة</string>
     <string name="place_open_map">افتح الخريطة</string>
     <string name="place_reviews_title">تقييم من الضيوف</string>
-    <string name="place_reviews_count">%1$d تعليق</string>
+    <string name="place_reviews_count">التقييمات · %1$d</string>
     <string name="place_reviews_empty">لا توجد تقييمات، كن أول من يقدم!</string>
     <string name="place_reviews_more">انظر المزيد من التقييمات</string>
-    <string name="place_review_overview_note">متوسط النقاط التي تم جمعها من Google وتقييمها في التطبيق.</string>
+    <string name="place_reviews_load_error">تعذر تحميل التقييمات.</string>
     <string name="place_review_anonymous">الضيوف</string>
     <string name="place_write_review">اكتب تقييم</string>
     <string name="place_review_sheet_title">اكتب تقييم</string>

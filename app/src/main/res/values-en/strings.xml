@@ -221,7 +221,6 @@
     <string name="place_closed_now">has closed.</string>
     <string name="place_hours_bullet">• %1$s</string>
     <string name="place_hours_today">Today: %1$s</string>
-    <string name="place_rating_count">( %1$d reviews )</string>
     <string name="place_call_now">Call right now.</string>
     <string name="place_directions">Directions</string>
     <string name="place_menu_title">The special menu.</string>
@@ -229,10 +228,10 @@
     <string name="place_map_title">Location of the map.</string>
     <string name="place_open_map">Open the map.</string>
     <string name="place_reviews_title">The assessment of guests.</string>
-    <string name="place_reviews_count">%1$d comments</string>
+    <string name="place_reviews_count">Reviews · %1$d</string>
     <string name="place_reviews_empty">No reviews yet. be the first!</string>
     <string name="place_reviews_more">See more assessments.</string>
-    <string name="place_review_overview_note">The average score from Google and the app reviews.</string>
+    <string name="place_reviews_load_error">Couldn’t load reviews.</string>
     <string name="place_review_anonymous">The guest</string>
     <string name="place_write_review">Write an assessment.</string>
     <string name="place_review_sheet_title">Write an assessment.</string>

@@ -221,7 +221,6 @@
     <string name="place_closed_now">Se ha cerrado</string>
     <string name="place_hours_bullet">• %1$s</string>
     <string name="place_hours_today">Hoy: %1$s</string>
-    <string name="place_rating_count">( %1$d comentarios)</string>
     <string name="place_call_now">llame ahora</string>
     <string name="place_directions">Cómo llegar</string>
     <string name="place_menu_title">Menú especial de la sala.</string>
@@ -229,10 +228,10 @@
     <string name="place_map_title">Ubicación del mapa</string>
     <string name="place_open_map">Abre el mapa</string>
     <string name="place_reviews_title">La evaluación de los invitados.</string>
-    <string name="place_reviews_count">%1$d comentarios</string>
+    <string name="place_reviews_count">Reseñas · %1$d</string>
     <string name="place_reviews_empty">No hay comentarios, ¡Sí ser el primero!</string>
     <string name="place_reviews_more">Ver más evaluaciones</string>
-    <string name="place_review_overview_note">Punto promedio agregado de Google y evaluación en la aplicación.</string>
+    <string name="place_reviews_load_error">No se pudieron cargar las reseñas.</string>
     <string name="place_review_anonymous">Los invitados</string>
     <string name="place_write_review">Escribe evaluación</string>
     <string name="place_review_sheet_title">Escribe evaluación</string>

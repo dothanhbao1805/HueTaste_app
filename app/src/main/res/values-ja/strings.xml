@@ -221,7 +221,6 @@
     <string name="place_closed_now">閉鎖された。</string>
     <string name="place_hours_bullet">• %1$s</string>
     <string name="place_hours_today">今日: %1$s</string>
-    <string name="place_rating_count">( 評価 %1$d 件)</string>
     <string name="place_call_now">すぐに電話</string>
     <string name="place_directions">経路案内</string>
     <string name="place_menu_title">特別メニュー ホール</string>
@@ -229,10 +228,10 @@
     <string name="place_map_title">地図の位置</string>
     <string name="place_open_map">地図を開く</string>
     <string name="place_reviews_title">客からの評価</string>
-    <string name="place_reviews_count">%1$d コメント</string>
+    <string name="place_reviews_count">クチコミ %1$d 件</string>
     <string name="place_reviews_empty">評価はまだありません! 最初に!</string>
     <string name="place_reviews_more">もっと評価を見る</string>
-    <string name="place_review_overview_note">Googleから収集された平均点とアプリ内の評価。</string>
+    <string name="place_reviews_load_error">クチコミを読み込めませんでした。</string>
     <string name="place_review_anonymous">ゲスト</string>
     <string name="place_write_review">評価を書く</string>
     <string name="place_review_sheet_title">評価を書く</string>

@@ -258,7 +258,7 @@
                             app:textFont="bold" />
 
                         <com.base.common.widget.LsTextView
-                            android:id="@+id/heroRatingCount"
+                            android:id="@+id/heroRatingSource"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/_4dp"
@@ -596,31 +596,14 @@
                     android:orientation="horizontal"
                     android:gravity="center_vertical">
 
-                    <com.base.common.widget.LsLinearView
+                    <com.base.common.widget.LsTextView
                         android:layout_width="@dimen/_0dp"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_weight="1">
-
-                        <com.base.common.widget.LsTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/place_reviews_title"
-                            android:textColor="@color/hue_on_surface"
-                            android:textSize="@dimen/text_16sp"
-                            app:textFont="semi" />
-
-                        <com.base.common.widget.LsTextView
-                            android:id="@+id/reviewsCount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_2dp"
-                            android:text=""
-                            android:textColor="@color/hue_on_surface_variant"
-                            android:textSize="@dimen/text_11sp"
-                            app:textFont="regular" />
-
-                    </com.base.common.widget.LsLinearView>
+                        android:layout_weight="1"
+                        android:text="@string/place_reviews_title"
+                        android:textColor="@color/hue_on_surface"
+                        android:textSize="@dimen/text_16sp"
+                        app:textFont="semi" />
 
                     <com.base.common.widget.LsLinearView
                         android:foreground="@drawable/fg_ripple_pill"
@@ -664,82 +647,22 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:layout_marginTop="@dimen/_12dp"
-                    android:background="@drawable/bg_shape_round_12"
-                    android:backgroundTint="@color/hue_surface_container_low"
-                    android:gravity="center_vertical"
-                    android:padding="@dimen/_16dp"
-                    android:visibility="gone">
+                    android:baselineAligned="false">
 
-                    <com.base.common.widget.LsLinearView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:gravity="center_horizontal">
-
-                        <com.base.common.widget.LsTextView
-                            android:id="@+id/reviewAverage"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text=""
-                            android:textColor="@color/hue_primary"
-                            android:textSize="@dimen/text_32sp"
-                            app:textFont="bold" />
-
-                        <com.base.common.widget.LsLinearView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:layout_marginTop="@dimen/_4dp">
-
-                            <com.base.common.widget.LsImageView
-                                android:id="@+id/overviewStar1"
-                                android:layout_width="@dimen/_16dp"
-                                android:layout_height="@dimen/_16dp"
-                                android:src="@drawable/ic_star"
-                                android:importantForAccessibility="no" />
-
-                            <com.base.common.widget.LsImageView
-                                android:id="@+id/overviewStar2"
-                                android:layout_width="@dimen/_16dp"
-                                android:layout_height="@dimen/_16dp"
-                                android:src="@drawable/ic_star"
-                                android:importantForAccessibility="no" />
-
-                            <com.base.common.widget.LsImageView
-                                android:id="@+id/overviewStar3"
-                                android:layout_width="@dimen/_16dp"
-                                android:layout_height="@dimen/_16dp"
-                                android:src="@drawable/ic_star"
-                                android:importantForAccessibility="no" />
-
-                            <com.base.common.widget.LsImageView
-                                android:id="@+id/overviewStar4"
-                                android:layout_width="@dimen/_16dp"
-                                android:layout_height="@dimen/_16dp"
-                                android:src="@drawable/ic_star"
-                                android:importantForAccessibility="no" />
-
-                            <com.base.common.widget.LsImageView
-                                android:id="@+id/overviewStar5"
-                                android:layout_width="@dimen/_16dp"
-                                android:layout_height="@dimen/_16dp"
-                                android:src="@drawable/ic_star"
-                                android:importantForAccessibility="no" />
-
-                        </com.base.common.widget.LsLinearView>
-
-                    </com.base.common.widget.LsLinearView>
-
-                    <com.base.common.widget.LsTextView
-                        android:id="@+id/reviewOverviewNote"
+                    <include
+                        android:id="@+id/googleRatingCard"
+                        layout="@layout/item_place_rating"
                         android:layout_width="@dimen/_0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="@dimen/_16dp"
-                        android:text=""
-                        android:textColor="@color/hue_on_surface_variant"
-                        android:textSize="@dimen/text_12sp"
-                        app:textFont="regular" />
+                        android:layout_height="match_parent"
+                        android:layout_weight="1" />
+
+                    <include
+                        android:id="@+id/hueTasteRatingCard"
+                        layout="@layout/item_place_rating"
+                        android:layout_width="@dimen/_0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/_10dp"
+                        android:layout_weight="1" />
 
                 </com.base.common.widget.LsLinearView>
 
@@ -751,7 +674,6 @@
                     android:gravity="center"
                     android:padding="@dimen/_16dp"
                     android:visibility="gone"
-                    android:text="@string/place_reviews_empty"
                     android:textColor="@color/hue_on_surface_variant"
                     android:textSize="@dimen/text_14sp"
                     app:textFont="regular" />
@@ -775,7 +697,8 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:visibility="gone"
-                    android:text="@string/place_reviews_more"
+                    android:paddingHorizontal="@dimen/_12dp"
+                    android:paddingVertical="@dimen/_6dp"
                     android:textColor="@color/hue_primary"
                     android:textSize="@dimen/text_12sp"
                     app:textFont="semi" />

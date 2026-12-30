@@ -25,12 +25,14 @@ data class Review(
     val authorAvatarUrl: String?,
 )
 
-/** One page of reviews. [total] counts only reviews written in the app; [averageRating] also includes Google. */
+/** [total] and [hueTasteRating] cover all active in-app reviews, independent of pagination. */
 data class ReviewPage(
     val reviews: List<Review>,
     val total: Int,
     val page: Int,
-    val averageRating: Double?,
+    val googleRating: Double?,
+    val googleCount: Int?,
+    val hueTasteRating: Double?,
 ) {
     val hasMore get() = page * PAGE_SIZE < total
 

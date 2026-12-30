@@ -30,6 +30,7 @@ import com.example.huetaste.common.ui.gallery.GalleryPagerAdapter
 import com.example.huetaste.common.ui.gallery.ImageViewerDialog
 import com.example.huetaste.databinding.ActivityPlaceDetailBinding
 import com.example.huetaste.databinding.ItemPlaceMenuDishBinding
+import com.example.huetaste.databinding.ItemPlaceRatingBinding
 import com.example.huetaste.databinding.ItemPlaceReviewBinding
 import com.example.huetaste.domain.model.OpeningHours
 import com.example.huetaste.domain.model.PlaceDetail
@@ -64,10 +65,6 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
 
     // Hero page to return to after recreation; applied once the gallery has been submitted.
     private var pendingHeroPage: Int? = null
-
-    private val stars get() = with(binding) {
-        listOf(overviewStar1, overviewStar2, overviewStar3, overviewStar4, overviewStar5)
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         pendingHeroPage = savedInstanceState?.getInt(KEY_HERO_PAGE)
@@ -296,36 +293,51 @@ class PlaceDetailActivity : LsActivity<ActivityPlaceDetailBinding>(ActivityPlace
     }
 
     private fun showReviews(content: PlaceDetailContent) {
+        val page = content.reviewPage
+        val appRating = content.hueTasteRating
         binding.reviewsSection.isVisible = true
-        val average = content.averageRating
-        binding.reviewsCount.isVisible = content.reviewTotal > 0
-        binding.reviewsCount.text = getString(R.string.place_reviews_count, content.reviewTotal)
-
-        binding.reviewOverview.isVisible = average != null
-        if (average != null) {
-            binding.reviewAverage.text = String.format(Locale.US, "%.1f", average)
-            bindStars(stars, average)
-            binding.reviewOverviewNote.setText(R.string.place_review_overview_note)
-        }
-        binding.heroRatingPill.isVisible = average != null
-        if (average != null) {
-            binding.heroRatingText.text = String.format(Locale.US, "%.1f", average)
-            binding.heroRatingCount.isVisible = content.reviewTotal > 0
-            binding.heroRatingCount.text = getString(R.string.place_rating_count, content.reviewTotal)
+        binding.reviewOverview.isVisible = page != null
+        if (page != null) {
+            bindRating(binding.googleRatingCard, R.string.place_google_maps, page.googleRating, page.googleCount)
+            bindRating(binding.hueTasteRatingCard, R.string.app_name, appRating, page.total)
         }
 
-        binding.reviewsEmpty.isVisible = content.reviews.isEmpty()
-        if (shownReviews != content.reviews) {
-            shownReviews = content.reviews
+        val heroRating = appRating ?: page?.googleRating
+        binding.heroRatingPill.isVisible = heroRating != null
+        if (heroRating != null) {
+            binding.heroRatingText.text = formatRating(heroRating)
+            binding.heroRatingSource.setText(if (appRating != null) R.string.app_name else R.string.place_google_maps)
+        }
+
+        val reviews = page?.reviews.orEmpty()
+        binding.reviewsEmpty.isVisible = reviews.isEmpty() && !content.isLoadingReviews
+        binding.reviewsEmpty.setText(
+            if (page == null) R.string.place_reviews_load_error else R.string.place_reviews_empty
+        )
+        if (shownReviews != reviews) {
+            shownReviews = reviews
             binding.reviewsList.removeAllViews()
-            content.reviews.forEach { review ->
+            reviews.forEach { review ->
                 bindReview(ItemPlaceReviewBinding.inflate(layoutInflater, binding.reviewsList, true), review)
             }
         }
-        binding.loadMoreReviewsButton.isVisible = content.hasMoreReviews
-        binding.loadMoreReviewsButton.isEnabled = !content.isLoadingMoreReviews
-        binding.loadMoreReviewsButton.alpha = if (content.isLoadingMoreReviews) DISABLED_ALPHA else 1f
+        binding.loadMoreReviewsButton.apply {
+            isVisible = page == null || page.hasMore
+            setText(if (page == null) R.string.dish_retry else R.string.place_reviews_more)
+            isEnabled = !content.isLoadingReviews
+            alpha = if (content.isLoadingReviews) DISABLED_ALPHA else 1f
+        }
     }
+
+    private fun bindRating(card: ItemPlaceRatingBinding, source: Int, rating: Double?, count: Int?) = with(card) {
+        ratingSource.setText(source)
+        ratingValue.text = rating?.let(::formatRating) ?: getString(R.string.place_rating_unavailable)
+        bindStars(listOf(star1, star2, star3, star4, star5), rating ?: 0.0)
+        ratingCount.isVisible = count != null
+        ratingCount.text = count?.let { getString(R.string.place_reviews_count, it) }
+    }
+
+    private fun formatRating(rating: Double) = String.format(Locale.US, "%.1f", rating)
 
     private fun bindReview(item: ItemPlaceReviewBinding, review: Review) {
         val name = review.authorName?.takeIf { it.isNotBlank() } ?: getString(R.string.place_review_anonymous)

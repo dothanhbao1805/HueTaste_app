@@ -54,7 +54,9 @@ fun DanhGiaDto.toDomain() = Review(
 
 fun TrangDanhGiaDto.toDomain() = ReviewPage(
     reviews = items.orEmpty().map { it.toDomain() },
-    total = total ?: 0,
+    total = total ?: items.orEmpty().size,
     page = page ?: 1,
-    averageRating = diemTrungBinh,
+    googleRating = diemGoogle,
+    googleCount = soDanhGiaGoogle,
+    hueTasteRating = diemHueTaste,
 )

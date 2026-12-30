@@ -253,7 +253,6 @@
     <string name="place_closed_now">Đã đóng cửa</string>
     <string name="place_hours_bullet">• %1$s</string>
     <string name="place_hours_today">Hôm nay: %1$s</string>
-    <string name="place_rating_count">(%1$d đánh giá)</string>
     <string name="place_call_now">Gọi ngay</string>
     <string name="place_directions">Chỉ đường</string>
     <string name="place_menu_title">Thực đơn đặc sản quán</string>
@@ -261,10 +260,12 @@
     <string name="place_map_title">Vị trí bản đồ</string>
     <string name="place_open_map">Mở bản đồ</string>
     <string name="place_reviews_title">Đánh giá từ thực khách</string>
-    <string name="place_reviews_count">%1$d lượt nhận xét</string>
+    <string name="place_google_maps" translatable="false">Google Maps</string>
+    <string name="place_rating_unavailable" translatable="false">—</string>
+    <string name="place_reviews_count">%1$d lượt đánh giá</string>
     <string name="place_reviews_empty">Chưa có đánh giá nào. Hãy là người đầu tiên!</string>
     <string name="place_reviews_more">Xem thêm đánh giá</string>
-    <string name="place_review_overview_note">Điểm trung bình gộp từ Google và đánh giá trong ứng dụng.</string>
+    <string name="place_reviews_load_error">Không tải được đánh giá.</string>
     <string name="place_review_anonymous">Thực khách</string>
     <string name="place_write_review">Viết đánh giá</string>
     <string name="place_review_sheet_title">Viết đánh giá</string>

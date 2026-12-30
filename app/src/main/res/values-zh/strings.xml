@@ -221,7 +221,6 @@
     <string name="place_closed_now">已关闭</string>
     <string name="place_hours_bullet">• %1$s</string>
     <string name="place_hours_today">今天: %1$s</string>
-    <string name="place_rating_count">(共 %1$d 条评论)</string>
     <string name="place_call_now">立即打电话</string>
     <string name="place_directions">路线</string>
     <string name="place_menu_title">餐厅特色菜单</string>
@@ -229,10 +228,10 @@
     <string name="place_map_title">地图位置</string>
     <string name="place_open_map">打开地图</string>
     <string name="place_reviews_title">客人评估</string>
-    <string name="place_reviews_count">%1$d 评论</string>
+    <string name="place_reviews_count">%1$d 条评价</string>
     <string name="place_reviews_empty">没有评论!成为第一个!</string>
     <string name="place_reviews_more">查看更多评估</string>
-    <string name="place_review_overview_note">来自谷歌的平均点和应用中的评分。</string>
+    <string name="place_reviews_load_error">无法加载评价。</string>
     <string name="place_review_anonymous">客人</string>
     <string name="place_write_review">写评估</string>
     <string name="place_review_sheet_title">写评估</string>

@@ -221,7 +221,6 @@
     <string name="place_closed_now">Закрыто</string>
     <string name="place_hours_bullet">• %1$s</string>
     <string name="place_hours_today">Сегодня: %1$s</string>
-    <string name="place_rating_count">( %1$d отзывов )</string>
     <string name="place_call_now">Звоните прямо сейчас</string>
     <string name="place_directions">Маршрут</string>
     <string name="place_menu_title">Специальный меню кафе.</string>
@@ -229,10 +228,10 @@
     <string name="place_map_title">Местоположение карты</string>
     <string name="place_open_map">Откройте карту</string>
     <string name="place_reviews_title">Оценка от гостей.</string>
-    <string name="place_reviews_count">%1$d комментарий</string>
+    <string name="place_reviews_count">Отзывов · %1$d</string>
     <string name="place_reviews_empty">Нет отзывов, будьте первыми!</string>
     <string name="place_reviews_more">Смотреть еще Оценки</string>
-    <string name="place_review_overview_note">Средний балл, полученный от Google и оценки в приложениях.</string>
+    <string name="place_reviews_load_error">Не удалось загрузить отзывы.</string>
     <string name="place_review_anonymous">Гости</string>
     <string name="place_write_review">Напишите оценку</string>
     <string name="place_review_sheet_title">Напишите оценку</string>

@@ -221,7 +221,6 @@
     <string name="place_closed_now">ปิด</string>
     <string name="place_hours_bullet">• %1$s</string>
     <string name="place_hours_today">วันนี้: %1$s</string>
-    <string name="place_rating_count">( %1$d รีวิว)</string>
     <string name="place_call_now">โทรทันที</string>
     <string name="place_directions">เส้นทาง</string>
     <string name="place_menu_title">อาหารเสริมอาหารพิเศษ</string>
@@ -229,10 +228,10 @@
     <string name="place_map_title">ตําแหน่งของแผนที่</string>
     <string name="place_open_map">เปิดแผนที่</string>
     <string name="place_reviews_title">การประเมินจากผู้เข้าชม</string>
-    <string name="place_reviews_count">%1$d ครั้งที่เข้าดู</string>
+    <string name="place_reviews_count">%1$d รีวิว</string>
     <string name="place_reviews_empty">ไม่มีคะแนน. เป็นคนแรก!</string>
     <string name="place_reviews_more">ดูเพิ่มเติมการประเมิน</string>
-    <string name="place_review_overview_note">จุดเฉลี่ยที่รวมจาก Google และคะแนนในแอพ</string>
+    <string name="place_reviews_load_error">โหลดรีวิวไม่ได้</string>
     <string name="place_review_anonymous">ผู้เข้าพัก</string>
     <string name="place_write_review">เขียนคํานวณ</string>
     <string name="place_review_sheet_title">เขียนคํานวณ</string>

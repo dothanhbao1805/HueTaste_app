@@ -23,13 +23,15 @@ data class MonTaiQuanDto(
     val laMonDacTrung: Boolean?,
 )
 
-/** Backend `TrangDanhGiaOut`: one page of reviews plus the place's combined average. */
+/** Source-specific scores from TrangDanhGiaOut. The legacy combined score is not a Google rating. */
 data class TrangDanhGiaDto(
     val items: List<DanhGiaDto>?,
     val total: Int?,
     val page: Int?,
     val size: Int?,
-    val diemTrungBinh: Double?,
+    val diemGoogle: Double?,
+    val soDanhGiaGoogle: Int?,
+    val diemHueTaste: Double?,
 )
 
 data class DanhGiaDto(

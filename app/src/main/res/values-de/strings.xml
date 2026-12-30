@@ -221,7 +221,6 @@
     <string name="place_closed_now">ist geschlossen</string>
     <string name="place_hours_bullet">• %1$s</string>
     <string name="place_hours_today">Heute: %1$s</string>
-    <string name="place_rating_count">( %1$d Bewertungen)</string>
     <string name="place_call_now">Anrufen Sie sofort</string>
     <string name="place_directions">Wegbeschreibung</string>
     <string name="place_menu_title">Speichermahl der Speichermahl.</string>
@@ -229,10 +228,10 @@
     <string name="place_map_title">Lage der Karte</string>
     <string name="place_open_map">Öffnen Sie die Karte</string>
     <string name="place_reviews_title">Bewertung von Gast</string>
-    <string name="place_reviews_count">%1$d Bewertungen</string>
+    <string name="place_reviews_count">Bewertungen · %1$d</string>
     <string name="place_reviews_empty">Keine Bewertung, sei der erste!</string>
     <string name="place_reviews_more">Sehen Sie mehr Bewertungen</string>
-    <string name="place_review_overview_note">Durchschnittliche Punkte von Google und Bewertungen in der Anwendung.</string>
+    <string name="place_reviews_load_error">Bewertungen konnten nicht geladen werden.</string>
     <string name="place_review_anonymous">Gäste</string>
     <string name="place_write_review">Schreiben Sie eine Bewertung</string>
     <string name="place_review_sheet_title">Schreiben Sie eine Bewertung</string>

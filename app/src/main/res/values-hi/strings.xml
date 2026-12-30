@@ -221,7 +221,6 @@
     <string name="place_closed_now">बंद हो गया है।</string>
     <string name="place_hours_bullet">• %1$s</string>
     <string name="place_hours_today">आज: %1$s</string>
-    <string name="place_rating_count">( %1$d समीक्षाएं)</string>
     <string name="place_call_now">तुरंत कॉल करें</string>
     <string name="place_directions">दिशा-निर्देश</string>
     <string name="place_menu_title">विशेष मेनू</string>
@@ -229,10 +228,10 @@
     <string name="place_map_title">नक्शे की स्थिति</string>
     <string name="place_open_map">नक्शे खोलना</string>
     <string name="place_reviews_title">मेहमानों की समीक्षा</string>
-    <string name="place_reviews_count">%1$d टिप्पणियाँ</string>
+    <string name="place_reviews_count">समीक्षाएँ · %1$d</string>
     <string name="place_reviews_empty">कोई समीक्षा नहीं है. पहले व्यक्ति बनें!</string>
     <string name="place_reviews_more">और अधिक समीक्षा देखें</string>
-    <string name="place_review_overview_note">Google से एकत्रित औसत अंक और अनुप्रयोगों में मूल्यांकन।</string>
+    <string name="place_reviews_load_error">समीक्षाएँ लोड नहीं हो सकीं।</string>
     <string name="place_review_anonymous">मेहमानों</string>
     <string name="place_write_review">मूल्यांकन लिखें</string>
     <string name="place_review_sheet_title">मूल्यांकन लिखें</string>

@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.huetaste.domain.model.AppError
 import com.example.huetaste.domain.model.PlaceDetail
-import com.example.huetaste.domain.model.Review
 import com.example.huetaste.domain.model.ReviewPage
 import com.example.huetaste.domain.usecase.GetPlaceDetailUseCase
 import com.example.huetaste.domain.usecase.GetPlaceReviewsUseCase
@@ -30,14 +29,19 @@ import javax.inject.Inject
 data class PlaceDetailContent(
     val detail: PlaceDetail,
     val isFavorite: Boolean,
-    val reviews: List<Review>,
-    /** Reviews written in the app; the combined average also counts Google. */
-    val reviewTotal: Int,
-    val averageRating: Double?,
-    val hasMoreReviews: Boolean,
-    val isLoadingMoreReviews: Boolean,
-    val nextReviewPage: Int,
-)
+    /** Latest page with the reviews accumulated so far. Null indicates a failed first-page request. */
+    val reviewPage: ReviewPage?,
+    val isLoadingReviews: Boolean = false,
+) {
+    // Older servers omit the separate averages. Never average just a subset of the reviews.
+    val hueTasteRating: Double?
+        get() {
+            val page = reviewPage ?: return null
+            page.hueTasteRating?.let { return it }
+            if (page.total == 0 || page.reviews.size != page.total) return null
+            return page.reviews.sumOf { it.rating }.toDouble() / page.total
+        }
+}
 
 sealed interface PlaceDetailUiState {
     data object Loading : PlaceDetailUiState
@@ -97,7 +101,7 @@ class PlaceDetailViewModel @Inject constructor(
     val events = _events.receiveAsFlow()
 
     private var loadJob: Job? = null
-    private var moreReviewsJob: Job? = null
+    private var reviewsJob: Job? = null
     private var favoriteJob: Job? = null
     private var submitJob: Job? = null
     private var reportJob: Job? = null
@@ -125,8 +129,9 @@ class PlaceDetailViewModel @Inject constructor(
                 coroutineScope {
                     val detail = async { getPlaceDetail(placeId) }
                     // The reviews are secondary: the place still shows when they cannot be loaded.
-                    val reviews = async { runCatching { getPlaceReviews(placeId, FIRST_PAGE) }.getOrNull() }
-                    PlaceDetailUiState.Content(detail.await().toContent(reviews.await()))
+                    val reviews = async { firstReviewPage() }
+                    val place = detail.await()
+                    PlaceDetailUiState.Content(PlaceDetailContent(place, place.isFavorite, reviews.await()))
                 }
             } catch (e: AppError) {
                 PlaceDetailUiState.Error(e)
@@ -136,22 +141,22 @@ class PlaceDetailViewModel @Inject constructor(
 
     fun loadMoreReviews() {
         val content = currentContent() ?: return
-        if (!content.hasMoreReviews || content.isLoadingMoreReviews || moreReviewsJob?.isActive == true) return
-        updateContent { it.copy(isLoadingMoreReviews = true) }
-        moreReviewsJob = viewModelScope.launch {
+        if (content.isLoadingReviews) return
+        val previous = content.reviewPage
+        if (previous == null) {
+            refreshReviews()
+            return
+        }
+        if (!previous.hasMore) return
+        updateContent { it.copy(isLoadingReviews = true) }
+        reviewsJob = viewModelScope.launch {
             try {
-                val page = getPlaceReviews(placeId, content.nextReviewPage)
-                updateContent {
-                    it.copy(
-                        reviews = it.reviews + page.reviews.filter { new -> it.reviews.none { old -> old.id == new.id } },
-                        hasMoreReviews = page.hasMore,
-                        isLoadingMoreReviews = false,
-                        nextReviewPage = page.page + 1,
-                    )
-                }
+                val next = getPlaceReviews(placeId, previous.page + 1)
+                val merged = (previous.reviews + next.reviews).distinctBy { it.id }
+                updateContent { it.copy(reviewPage = next.copy(reviews = merged), isLoadingReviews = false) }
             } catch (e: AppError) {
-                // The button stays available so the user can try again.
-                updateContent { it.copy(isLoadingMoreReviews = false) }
+                // Keep the existing page and let the user retry pagination.
+                updateContent { it.copy(isLoadingReviews = false) }
             }
         }
     }
@@ -213,34 +218,21 @@ class PlaceDetailViewModel @Inject constructor(
         if (_reportState.value !is ReportSubmitState.Submitting) _reportState.value = ReportSubmitState.Idle
     }
 
-    private suspend fun refreshReviews() {
-        val page = try {
-            getPlaceReviews(placeId, FIRST_PAGE)
-        } catch (e: AppError) {
-            return
-        }
-        updateContent {
-            it.copy(
-                reviews = page.reviews,
-                reviewTotal = page.total,
-                averageRating = page.averageRating ?: it.detail.place.rating,
-                hasMoreReviews = page.hasMore,
-                isLoadingMoreReviews = false,
-                nextReviewPage = page.page + 1,
-            )
-        }
+    private suspend fun firstReviewPage(): ReviewPage? = try {
+        getPlaceReviews(placeId, FIRST_PAGE)
+    } catch (e: AppError) {
+        null
     }
 
-    private fun PlaceDetail.toContent(firstPage: ReviewPage?) = PlaceDetailContent(
-        detail = this,
-        isFavorite = isFavorite,
-        reviews = firstPage?.reviews.orEmpty(),
-        reviewTotal = firstPage?.total ?: 0,
-        averageRating = firstPage?.averageRating ?: place.rating,
-        hasMoreReviews = firstPage?.hasMore ?: false,
-        isLoadingMoreReviews = false,
-        nextReviewPage = (firstPage?.page ?: FIRST_PAGE) + 1,
-    )
+    private fun refreshReviews() {
+        // A page requested before the POST must not overwrite the new scores or reviews.
+        reviewsJob?.cancel()
+        updateContent { it.copy(isLoadingReviews = true) }
+        reviewsJob = viewModelScope.launch {
+            val page = firstReviewPage()
+            updateContent { it.copy(reviewPage = page, isLoadingReviews = false) }
+        }
+    }
 
     private fun currentContent(): PlaceDetailContent? = (_uiState.value as? PlaceDetailUiState.Content)?.content
 
